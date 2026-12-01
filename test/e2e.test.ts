@@ -85,7 +85,9 @@ describe('the protocol against a simulated unit', () => {
     const h = await harness();
     await waitFor(() => h.device.available, { message: 'the device to come online' });
     await waitFor(() => h.ac.registered, { message: 'the AC to hold a registration' });
-    expect(h.device.crypto.established).toBe(true);
+    // The 202 answer to local_reg already marks the device available; the unit
+    // starts its key exchange only after sending it, so wait for that too.
+    await waitFor(() => h.device.crypto.established, { message: 'the key exchange to complete' });
   });
 
   test('a queued command reaches the unit and the echo updates our state', async () => {
