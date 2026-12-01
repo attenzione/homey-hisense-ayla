@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "8 °C heating"
+  },
+  "uiComponent": "button",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "desc": {
+    "en": "Frost protection: keep the room just above freezing."
+  },
+  "icon": "/assets/capabilities/eight_heat.svg"
+}

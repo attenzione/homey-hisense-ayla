@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Sleep"
+  },
+  "uiComponent": "button",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "icon": "/assets/capabilities/sleep.svg",
+  "desc": {
+    "en": "Overnight curve that shifts the target temperature while you sleep: +1 °C after an hour and +1 °C more after two, then steady for six hours. Units with several sleep profiles expose them as a picker instead."
+  }
+}

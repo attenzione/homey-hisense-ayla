@@ -1,0 +1,240 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Connection"
+    },
+    "children": [
+      {
+        "id": "ip",
+        "type": "text",
+        "label": {
+          "en": "IP address"
+        },
+        "value": "",
+        "hint": {
+          "en": "The unit is identified by this address. Give it a DHCP reservation so it never changes."
+        }
+      },
+      {
+        "id": "port",
+        "type": "number",
+        "label": {
+          "en": "Device port"
+        },
+        "value": 80,
+        "min": 1,
+        "max": 65535,
+        "hint": {
+          "en": "The HTTP port of the WiFi module. Real modules use 80; change this only for testing."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Unit"
+    },
+    "children": [
+      {
+        "id": "temp_type",
+        "type": "dropdown",
+        "label": {
+          "en": "Temperature unit used by the unit"
+        },
+        "value": "C",
+        "values": [
+          {
+            "id": "C",
+            "label": {
+              "en": "Celsius"
+            }
+          },
+          {
+            "id": "F",
+            "label": {
+              "en": "Fahrenheit"
+            }
+          }
+        ],
+        "hint": {
+          "en": "How the unit reports temperatures internally. Homey always shows Celsius. Change this if temperatures look wrong."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Controls this unit has"
+    },
+    "children": [
+      {
+        "id": "has_swing_vertical",
+        "type": "checkbox",
+        "label": {
+          "en": "Vertical swing"
+        },
+        "value": true,
+        "hint": {
+          "en": "Turn off anything your unit does not have. The control disappears from the device instead of silently doing nothing. Air conditioners do not report which features they support, so this cannot be detected automatically."
+        }
+      },
+      {
+        "id": "has_swing_horizontal",
+        "type": "checkbox",
+        "label": {
+          "en": "Horizontal swing"
+        },
+        "value": true
+      },
+      {
+        "id": "has_swing_angle",
+        "type": "checkbox",
+        "label": {
+          "en": "Louvre angle"
+        },
+        "value": true
+      },
+      {
+        "id": "has_mode_auto",
+        "type": "checkbox",
+        "label": {
+          "en": "Automatic mode"
+        },
+        "value": true,
+        "hint": {
+          "en": "Turn off if your unit has no Auto or Smart mode. It is removed from the mode picker, so it cannot be selected by mistake."
+        }
+      },
+      {
+        "id": "sleep_mode",
+        "type": "dropdown",
+        "label": {
+          "en": "Sleep mode"
+        },
+        "value": "modes",
+        "values": [
+          {
+            "id": "modes",
+            "label": {
+              "en": "Four profiles"
+            }
+          },
+          {
+            "id": "toggle",
+            "label": {
+              "en": "Single on/off button"
+            }
+          },
+          {
+            "id": "none",
+            "label": {
+              "en": "Not supported"
+            }
+          }
+        ],
+        "hint": {
+          "en": "Pick \"Single on/off button\" if your remote has one Sleep button rather than numbered profiles."
+        }
+      },
+      {
+        "id": "has_quiet",
+        "type": "checkbox",
+        "label": {
+          "en": "Quiet"
+        },
+        "value": true
+      },
+      {
+        "id": "has_eco",
+        "type": "checkbox",
+        "label": {
+          "en": "Eco"
+        },
+        "value": true
+      },
+      {
+        "id": "has_turbo",
+        "type": "checkbox",
+        "label": {
+          "en": "Turbo"
+        },
+        "value": true
+      },
+      {
+        "id": "has_display",
+        "type": "checkbox",
+        "label": {
+          "en": "Display"
+        },
+        "value": true
+      },
+      {
+        "id": "has_eight_heat",
+        "type": "checkbox",
+        "label": {
+          "en": "8 °C heating"
+        },
+        "value": true
+      },
+      {
+        "id": "has_humidity",
+        "type": "checkbox",
+        "label": {
+          "en": "Measured humidity"
+        },
+        "value": true
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Device information"
+    },
+    "children": [
+      {
+        "id": "model",
+        "type": "label",
+        "label": {
+          "en": "Model"
+        },
+        "value": ""
+      },
+      {
+        "id": "mac",
+        "type": "label",
+        "label": {
+          "en": "MAC address"
+        },
+        "value": ""
+      },
+      {
+        "id": "dsn",
+        "type": "label",
+        "label": {
+          "en": "Ayla DSN"
+        },
+        "value": ""
+      },
+      {
+        "id": "app_code",
+        "type": "label",
+        "label": {
+          "en": "App code"
+        },
+        "value": ""
+      },
+      {
+        "id": "lanip_key_id",
+        "type": "label",
+        "label": {
+          "en": "LAN key ID"
+        },
+        "value": ""
+      }
+    ]
+  }
+]

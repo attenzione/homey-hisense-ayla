@@ -1,0 +1,235 @@
+{
+  "name": {
+    "en": "Air Conditioner"
+  },
+  "class": "airconditioning",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "capabilities": [
+    "onoff",
+    "thermostat_mode",
+    "target_temperature",
+    "measure_temperature",
+    "fan_mode",
+    "fan_speed",
+    "oscillating",
+    "swing_mode",
+    "ac_swing_angle",
+    "ac_quiet",
+    "ac_eco",
+    "power_boost",
+    "ac_sleep",
+    "ac_sleep_on",
+    "ac_display",
+    "ac_eight_heat",
+    "measure_humidity",
+    "alarm_generic.filter",
+    "alarm_problem"
+  ],
+  "capabilitiesOptions": {
+    "onoff": {
+      "uiComponent": "button"
+    },
+    "thermostat_mode": {
+      "title": {
+        "en": "Mode"
+      },
+      "values": [
+        {
+          "id": "off",
+          "title": {
+            "en": "Off"
+          }
+        },
+        {
+          "id": "auto",
+          "title": {
+            "en": "Automatic"
+          }
+        },
+        {
+          "id": "cool",
+          "title": {
+            "en": "Cool"
+          }
+        },
+        {
+          "id": "heat",
+          "title": {
+            "en": "Heat"
+          }
+        },
+        {
+          "id": "dry",
+          "title": {
+            "en": "Dry"
+          }
+        },
+        {
+          "id": "fan",
+          "title": {
+            "en": "Fan only"
+          }
+        }
+      ]
+    },
+    "target_temperature": {
+      "min": 16,
+      "max": 30,
+      "step": 1
+    },
+    "fan_mode": {
+      "title": {
+        "en": "Fan"
+      },
+      "values": [
+        {
+          "id": "auto",
+          "title": {
+            "en": "Automatic"
+          }
+        },
+        {
+          "id": "on",
+          "title": {
+            "en": "Manual"
+          }
+        }
+      ]
+    },
+    "oscillating": {
+      "title": {
+        "en": "Swing"
+      },
+      "uiComponent": "button"
+    },
+    "swing_mode": {
+      "title": {
+        "en": "Swing direction"
+      }
+    },
+    "power_boost": {
+      "title": {
+        "en": "Turbo"
+      },
+      "uiComponent": "button"
+    },
+    "alarm_generic.filter": {
+      "title": {
+        "en": "Filter needs cleaning"
+      },
+      "insightsTitleTrue": {
+        "en": "The filter needs cleaning"
+      },
+      "insightsTitleFalse": {
+        "en": "The filter is clean"
+      }
+    },
+    "alarm_problem": {
+      "title": {
+        "en": "Fault"
+      }
+    }
+  },
+  "energy": {
+    "approximation": {
+      "usageOn": 1200,
+      "usageOff": 2
+    }
+  },
+  "images": {
+    "small": "/drivers/ayla/assets/images/small.png",
+    "large": "/drivers/ayla/assets/images/large.png",
+    "xlarge": "/drivers/ayla/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "start"
+    },
+    {
+      "id": "cloud_app",
+      "navigation": {
+        "prev": "start",
+        "next": "login_credentials"
+      }
+    },
+    {
+      "id": "login_credentials",
+      "template": "login_credentials",
+      "options": {
+        "title": {
+          "en": "Sign in"
+        },
+        "usernameLabel": {
+          "en": "Email"
+        },
+        "usernamePlaceholder": {
+          "en": "The email you sign in to the app with"
+        }
+      },
+      "navigation": {
+        "prev": "cloud_app",
+        "next": "loading"
+      }
+    },
+    {
+      "id": "loading",
+      "template": "loading",
+      "navigation": {
+        "next": "list_devices"
+      }
+    },
+    {
+      "id": "manual",
+      "navigation": {
+        "prev": "start"
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices",
+      "navigation": {
+        "next": "done"
+      }
+    },
+    {
+      "id": "done",
+      "template": "done"
+    }
+  ],
+  "repair": [
+    {
+      "id": "login_credentials",
+      "template": "login_credentials",
+      "options": {
+        "title": {
+          "en": "Sign in again"
+        },
+        "usernameLabel": {
+          "en": "Email"
+        },
+        "usernamePlaceholder": {
+          "en": "The email you sign in to the app with"
+        }
+      },
+      "navigation": {
+        "next": "done"
+      }
+    },
+    {
+      "id": "done",
+      "template": "done"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<style>
+  /* Put the action at the bottom of the dialog, where Homey's own Next sits. */
+  html, body { height: 100%; }
+  .pair-view { display: flex; flex-direction: column; min-height: 100%; }
+  .pair-actions { margin-top: auto; padding-top: 24px; }
+</style>
+
+<script type="application/javascript">
+  /**
+   * Wire the view. Called once, with the DOM parsed and a usable Homey.
+   */
+  function setupView(Homey) {
+    document.getElementById('continue').addEventListener('click', async () => {
+      const choice = document.querySelector('input[name="method"]:checked');
+      const view = choice && choice.value === 'manual' ? 'manual' : 'cloud_app';
+      try {
+        await Homey.showView(view);
+      } catch (err) {
+        await Homey.alert((err && err.message) || String(err));
+      }
+    });
+  }
+
+  (function boot() {
+    // Athom's docs show pairing views written both ways: most run inline
+    // against a global Homey, one goes through onHomeyReady(Homey). Accept
+    // either, run once, and tell the app log which path fired — a view whose
+    // script never runs still renders perfectly, because the text comes from
+    // the data-i18n attributes, so silence here is invisible otherwise.
+    let started = false;
+
+    function start(homey, via) {
+      if (started || !homey) return;
+      started = true;
+      // Part of the settings API, not necessarily present here.
+      try {
+        if (typeof homey.ready === 'function') homey.ready();
+      } catch (err) { /* ignored on purpose */ }
+      try {
+        setupView(homey);
+        homey.emit('view_log', 'start.html wired via ' + via);
+      } catch (err) {
+        const message = (err && err.message) || String(err);
+        try { homey.emit('view_log', 'start.html FAILED via ' + via + ': ' + message); } catch (e) {}
+        try { homey.alert(message); } catch (e) {}
+      }
+    }
+
+    function whenDom(fn) {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+      else fn();
+    }
+
+    window.onHomeyReady = (homey) => whenDom(() => start(homey, 'onHomeyReady'));
+    whenDom(() => start(typeof Homey === 'undefined' ? null : Homey, 'global'));
+  })();
+</script>
+
+<form class="homey-form pair-view">
+  <p class="homey-subtitle" data-i18n="pair.start.intro"></p>
+
+  <div class="homey-form-group">
+    <div class="homey-form-radio-set">
+      <span class="homey-form-radio-set-title" data-i18n="pair.start.method"></span>
+
+      <label class="homey-form-radio">
+        <input class="homey-form-radio-input" type="radio" name="method" value="cloud" checked />
+        <span class="homey-form-radio-checkmark"></span>
+        <span class="homey-form-radio-text" data-i18n="pair.start.cloud_title"></span>
+      </label>
+      <p class="homey-subtitle" data-i18n="pair.start.cloud_body"></p>
+
+      <label class="homey-form-radio">
+        <input class="homey-form-radio-input" type="radio" name="method" value="manual" />
+        <span class="homey-form-radio-checkmark"></span>
+        <span class="homey-form-radio-text" data-i18n="pair.start.manual_title"></span>
+      </label>
+      <p class="homey-subtitle" data-i18n="pair.start.manual_body"></p>
+    </div>
+  </div>
+
+  <div class="pair-actions">
+    <button type="button" class="homey-button-primary-full" id="continue"
+            data-i18n="pair.start.continue"></button>
+  </div>
+</form>

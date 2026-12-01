@@ -1,0 +1,54 @@
+{
+  "id": "in.semar.hisense-ayla",
+  "version": "0.1.0",
+  "compatibility": ">=12.11.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "esm": true,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Hisense Air Conditioner (LAN)"
+  },
+  "description": {
+    "en": "Control HiSense and Ayla air conditioners entirely over your local network."
+  },
+  "brandColor": "#1C7778",
+  "category": [
+    "climate"
+  ],
+  "tags": {
+    "en": [
+      "hisense",
+      "ayla",
+      "air conditioner",
+      "airco",
+      "fglair",
+      "fujitsu",
+      "beko",
+      "york",
+      "tornado",
+      "westinghouse",
+      "winia",
+      "aeh-w4b1",
+      "aeh-w4e1"
+    ]
+  },
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "attenzione",
+    "email": "homey@semar.in"
+  },
+  "source": "https://github.com/attenzione/homey-hisense-ayla",
+  "homepage": "https://github.com/attenzione/homey-hisense-ayla",
+  "support": "https://github.com/attenzione/homey-hisense-ayla/issues",
+  "bugs": {
+    "url": "https://github.com/attenzione/homey-hisense-ayla/issues"
+  }
+}

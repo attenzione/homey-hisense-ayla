@@ -1,0 +1,5 @@
+{
+  "0.1.0": {
+    "en": "First version. Local control of Hisense and other Ayla-based air conditioners (AEH-W4B1 and AEH-W4E1 modules): power, mode, temperature, fan, swing, louvre angle, quiet, eco, turbo, sleep, display, 8 °C heating, filter and fault alarms, with Flow cards. Pair by signing in once to the unit's mobile app account, or enter the LAN key yourself. Switch off controls your unit lacks in the device settings."
+  }
+}

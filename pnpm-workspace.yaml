@@ -1,0 +1,10 @@
+# pnpm refuses to run a dependency's install scripts until the repo says so.
+# All four are transitive dependencies of the Homey CLI, and none of them needs
+# to build here: sharp and cpu-features ship prebuilt binaries for this
+# platform, protobufjs's postinstall only patches itself for ancient Node, and
+# npm never ran any of these scripts either.
+allowBuilds:
+  cpu-features: false
+  protobufjs: false
+  sharp: false
+  ssh2: false

@@ -1,0 +1,163 @@
+<style>
+  /* Push the action to the bottom of the dialog, where Homey's own Next sits. */
+  html, body { height: 100%; }
+  .pair-view { display: flex; flex-direction: column; min-height: 100%; }
+  .pair-actions { margin-top: auto; padding-top: 24px; }
+</style>
+
+<script type="application/javascript">
+  function setupView(Homey) {
+    // No Homey.__ in pairing views: text comes from the data-i18n attributes.
+    // Wire the controls first so nothing can leave the view rendered but dead.
+    const appSelect = document.getElementById('app');
+    const tempType = document.getElementById('tempType');
+    const submit = document.getElementById('submit');
+
+    submit.addEventListener('click', async () => {
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        app: appSelect.value,
+        ip: document.getElementById('ip').value.trim(),
+        mac: document.getElementById('mac').value.trim(),
+        lanipKey: document.getElementById('lanipKey').value.trim(),
+        lanipKeyId: document.getElementById('lanipKeyId').value.trim(),
+        model: document.getElementById('model').value.trim(),
+        tempType: tempType.value,
+      };
+
+      submit.classList.add('is-loading');
+      submit.disabled = true;
+      try {
+        await Homey.emit('manual_device', payload);
+        await Homey.showView('list_devices');
+      } catch (err) {
+        await Homey.alert(err.message || String(err));
+      } finally {
+        submit.classList.remove('is-loading');
+        submit.disabled = false;
+      }
+    });
+
+    fillApps(Homey, appSelect, tempType);
+  }
+
+  async function fillApps(Homey, appSelect, tempType) {
+    try {
+      // Homey.emit resolves with the handler's result; the legacy
+      // (err, result) callback form is silently ignored.
+      const apps = await Homey.emit('list_apps');
+      for (const app of apps) {
+        const option = document.createElement('option');
+        option.value = app.id;
+        option.textContent = app.label;
+        appSelect.appendChild(option);
+      }
+      appSelect.value = 'hisense-eu';
+      tempType.value = 'C';
+      // Follow the app code's usual unit until the user overrides it.
+      appSelect.addEventListener('change', () => {
+        const match = apps.find((entry) => entry.id === appSelect.value);
+        if (match) tempType.value = match.tempType;
+      });
+    } catch (err) {
+      await Homey.alert(err.message || String(err));
+    }
+  }
+  (function boot() {
+    // Athom's docs show pairing views written both ways: most run inline
+    // against a global Homey, one goes through onHomeyReady(Homey). Accept
+    // either, run once, and tell the app log which path fired — a view whose
+    // script never runs still renders perfectly, because the text comes from
+    // the data-i18n attributes, so silence here is invisible otherwise.
+    let started = false;
+
+    function start(homey, via) {
+      if (started || !homey) return;
+      started = true;
+      // Part of the settings API, not necessarily present here.
+      try {
+        if (typeof homey.ready === 'function') homey.ready();
+      } catch (err) { /* ignored on purpose */ }
+      try {
+        setupView(homey);
+        homey.emit('view_log', 'manual.html wired via ' + via);
+      } catch (err) {
+        const message = (err && err.message) || String(err);
+        try { homey.emit('view_log', 'manual.html FAILED via ' + via + ': ' + message); } catch (e) {}
+        try { homey.alert(message); } catch (e) {}
+      }
+    }
+
+    function whenDom(fn) {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+      else fn();
+    }
+
+    window.onHomeyReady = (homey) => whenDom(() => start(homey, 'onHomeyReady'));
+    whenDom(() => start(typeof Homey === 'undefined' ? null : Homey, 'global'));
+  })();
+</script>
+
+<form class="homey-form pair-view">
+  <p class="homey-subtitle" data-i18n="pair.manual.intro"></p>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="pair.manual.legend_device"></legend>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="name" data-i18n="pair.manual.name"></label>
+      <input class="homey-form-input" id="name" type="text" placeholder="Living room" />
+    </div>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="app" data-i18n="pair.cloud.app"></label>
+      <select class="homey-form-select" id="app"></select>
+    </div>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="model" data-i18n="pair.manual.model"></label>
+      <input class="homey-form-input" id="model" type="text" placeholder="AEH-W4E1" />
+    </div>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="tempType" data-i18n="pair.manual.temp_type"></label>
+      <select class="homey-form-select" id="tempType">
+        <option value="C" data-i18n="pair.manual.temp_type_celsius"></option>
+        <option value="F" data-i18n="pair.manual.temp_type_fahrenheit"></option>
+      </select>
+    </div>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="pair.manual.legend_network"></legend>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="ip" data-i18n="pair.manual.ip"></label>
+      <input class="homey-form-input" id="ip" type="text" placeholder="192.168.1.50" />
+    </div>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="mac" data-i18n="pair.manual.mac"></label>
+      <input class="homey-form-input" id="mac" type="text" placeholder="aa:bb:cc:dd:ee:ff" />
+    </div>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="pair.manual.legend_key"></legend>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="lanipKey" data-i18n="pair.manual.lanip_key"></label>
+      <input class="homey-form-input" id="lanipKey" type="text" />
+    </div>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="lanipKeyId" data-i18n="pair.manual.lanip_key_id"></label>
+      <input class="homey-form-input" id="lanipKeyId" type="number" />
+    </div>
+  </fieldset>
+
+  <div class="pair-actions">
+    <button type="button" class="homey-button-primary-full" id="submit"
+            data-i18n="pair.manual.submit"></button>
+  </div>
+</form>

@@ -1,0 +1,6 @@
+node_modules/
+.homeybuild/
+
+.claude/settings.local.json
+env.json
+*.log

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Homey renders this as a monochrome mask: only filled geometry survives, so
+  every shape here is a solid fill and the vents are real holes punched with
+  fill-rule="evenodd". Stroke-only artwork masks to nothing at all.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Air conditioner</title>
+  <g fill="#000">
+    <path fill-rule="evenodd" d="
+      M11,10 H53 A6,6 0 0 1 59,16 V30 A6,6 0 0 1 53,36 H11 A6,6 0 0 1 5,30 V16 A6,6 0 0 1 11,10 Z
+      M13.75,17 H50.25 A1.75,1.75 0 0 1 50.25,20.5 H13.75 A1.75,1.75 0 0 1 13.75,17 Z
+      M13.75,25.5 H50.25 A1.75,1.75 0 0 1 50.25,29 H13.75 A1.75,1.75 0 0 1 13.75,25.5 Z
+    "/>
+    <rect x="16.5" y="42" width="4" height="10" rx="2"/>
+    <rect x="30" y="42" width="4" height="15" rx="2"/>
+    <rect x="43.5" y="42" width="4" height="10" rx="2"/>
+  </g>
+</svg>

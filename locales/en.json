@@ -1,0 +1,73 @@
+{
+  "device": {
+    "waiting": "Waiting for the air conditioner to check in…",
+    "unreachable": "The air conditioner is not responding on the network.",
+    "humidifier_unsupported": "Ayla humidifiers are recognised but not yet supported by this app.",
+    "no_power": "This unit has no power property.",
+    "no_mode": "This unit has no mode property.",
+    "unsupported_mode": "This unit does not support the \"__mode__\" mode.",
+    "unsupported_capability": "This unit does not support __capability__."
+  },
+  "pair": {
+    "missing_credentials": "Pick an app and fill in your email address and password.",
+    "not_in_account": "This unit is not in that account. Check the app code and credentials.",
+    "only_humidifiers": "Only humidifiers were found, which this app does not support yet.",
+    "bad_mac": "Enter a MAC address with 12 hexadecimal characters.",
+    "bad_ip": "Enter the IP address of the air conditioner.",
+    "bad_key": "Enter the LAN key (lanip_key).",
+    "bad_key_id": "The LAN key ID must be a whole number.",
+    "discovery": {
+      "sign_in_rejected": "Sign-in rejected for app code \"__app__\". Check the email, password and that the app code matches the mobile app the unit was set up with.",
+      "sign_in_failed": "Could not sign in to the Ayla cloud: __message__",
+      "no_devices": "No devices are configured in this vendor app account.",
+      "no_mac": "The cloud did not report a MAC address for \"__name__\" (__ip__) and it could not be resolved locally. Make sure the unit is powered on and on the same network.",
+      "no_filter_match": "No device matched the name filter \"__filter__\"."
+    },
+    "start": {
+      "title": "Add an air conditioner",
+      "intro": "Your unit must already be set up in its own mobile app and connected to the same network as Homey.",
+      "method": "How should Homey find it?",
+      "cloud_title": "Find my units with my app credentials",
+      "cloud_body": "Homey signs in to the manufacturer's cloud once, only to read each unit's local key. Your password is used once and never stored.",
+      "manual_title": "Enter the LAN key myself",
+      "manual_body": "Use this if you already know the unit's lanip_key and key ID, or would rather not type your account password.",
+      "continue": "Continue"
+    },
+    "cloud": {
+      "title": "Which app did you use?",
+      "intro": "Choose the mobile app the unit was originally set up with. Homey asks for that account’s password on the next step.",
+      "app": "Mobile app",
+      "filter": "Only this device name (optional)",
+      "filter_hint": "Leave empty to add every unit on the account.",
+      "privacy": "The credentials are used once to read the local key and are never stored. Afterwards the unit only needs to reach Homey."
+    },
+    "manual": {
+      "title": "Enter details",
+      "intro": "All of these come from the Ayla cloud record for your unit.",
+      "name": "Name",
+      "ip": "IP address",
+      "mac": "MAC address",
+      "lanip_key": "LAN key (lanip_key)",
+      "lanip_key_id": "LAN key ID (lanip_key_id)",
+      "model": "Model",
+      "temp_type": "Temperature unit used by the unit",
+      "temp_type_celsius": "Celsius",
+      "temp_type_fahrenheit": "Fahrenheit",
+      "submit": "Continue",
+      "legend_device": "Device",
+      "legend_network": "Network",
+      "legend_key": "LAN key"
+    }
+  },
+  "settings": {
+    "title": "Network settings",
+    "intro": "The air conditioners connect to Homey rather than the other way round, so they need an address to reach.",
+    "port": "Callback port",
+    "port_hint": "The port Homey listens on for the units. Change it if something else already uses 8123. It is applied immediately.",
+    "local_ip": "Homey's IP address (optional)",
+    "local_ip_hint": "Only needed when Homey has several network interfaces or VLANs and the units cannot reach the address it picks.",
+    "save": "Save",
+    "saved": "Saved.",
+    "bad_port": "Enter a port between 1 and 65535."
+  }
+}

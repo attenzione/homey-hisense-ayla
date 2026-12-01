@@ -1,0 +1,12 @@
+{
+  /* Type-checks what the production build leaves out: tests and the tooling
+     config. Emits nothing — `tsc` (tsconfig.json) is the only build. */
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  /* The base config excludes test/ from the production build; this project is
+     the one that has to see it, so `exclude` is restated rather than inherited. */
+  "exclude": ["node_modules", ".homeybuild"],
+  "include": ["app.ts", "lib/**/*.ts", "drivers/**/*.ts", "test/**/*.ts", "vitest.config.ts"]
+}

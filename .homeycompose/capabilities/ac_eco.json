@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Eco"
+  },
+  "uiComponent": "button",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "desc": {
+    "en": "Economy mode, limiting power draw."
+  },
+  "icon": "/assets/capabilities/eco.svg"
+}

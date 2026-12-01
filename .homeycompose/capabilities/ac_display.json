@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Display"
+  },
+  "uiComponent": "button",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "desc": {
+    "en": "Indoor unit display and backlight."
+  },
+  "icon": "/assets/capabilities/display.svg"
+}

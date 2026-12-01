@@ -1,0 +1,1441 @@
+{
+  "buildKey": [
+    {
+      "lanipKey": "",
+      "msg": "",
+      "signKey": "60bec0fac9141d113ed71a0433a8b9c293ad53d240d6a23e532416ba57fbf32e",
+      "cryptoKey": "9a574691f18b700e36a6162ebbadec62613f8007a3998fba13b337ba31dbc8f7",
+      "ivSeed": "37c07a8a3b98f472d7aa93e2e74b26ed"
+    },
+    {
+      "lanipKey": "abcdef0123456789",
+      "msg": "MA==",
+      "signKey": "e18fd1cee271d98d2200339059c3860ad23a9ec779325329e227364fd710e740",
+      "cryptoKey": "f5a4bb9e28a27ea4fd09ead4ecf164857c0016de8360db5f3702d0ce1b3d28bf",
+      "ivSeed": "212d28a738f5ef00c4a762b7167633a4"
+    },
+    {
+      "lanipKey": "LANIPKEYVALUE-42",
+      "msg": "cmFuZG9tMXJhbmRvbTJfMTIzNDU2Nzg5MDEyMzQ1Njc4OQ==",
+      "signKey": "7c48d0420575d18c5127cbb823efe365832bda54e8110d3ef8836f927b8c95e5",
+      "cryptoKey": "d913228b65218b59a11694568b40bcafb766e5595cb956d2cd7ed7a2c532bb15",
+      "ivSeed": "415d608c1794463474a564b2a1871df4"
+    },
+    {
+      "lanipKey": "\u00e4\u00f6\u00fc key",
+      "msg": "bXNnIHdpdGggdW5pY29kZSDDqeKYgw==",
+      "signKey": "207a65c9cc74c2e6b249428629afd7fe0dcd2f9d40a9c8d884cd785380b972fb",
+      "cryptoKey": "f2dbeabf74e8e805ceb61620dcc20f4796f27ed1d0ff7266c8881c32eb65520f",
+      "ivSeed": "665de599d560f70988aeab941723e17d"
+    },
+    {
+      "lanipKey": "aB/cD+efGH12ijKL/mnOP+qrST9xyz==",
+      "msg": "cmFuZG9tMXJhbmRvbTJfMTIzNDU2Nzg5MDEyMzQ1Njc4OQ==",
+      "signKey": "843d57a0c7bf980552f5081ea03026b1982a5c2c250a4ce0e14022bd7fd46afa",
+      "cryptoKey": "c1a8ead3ae395baefa4cedc0a777027b0119c9961cd90c66d762c9945a00dea1",
+      "ivSeed": "f5a1a3f46a2c4cc619654bf3cd83c65e"
+    }
+  ],
+  "pad": [
+    {
+      "input": "",
+      "padded": "",
+      "unpadded": ""
+    },
+    {
+      "input": "YQ==",
+      "padded": "YQAAAAAAAAAAAAAAAAAAAA==",
+      "unpadded": "YQ=="
+    },
+    {
+      "input": "MDEyMzQ1Njc4OWFiY2Rl",
+      "padded": "MDEyMzQ1Njc4OWFiY2RlAA==",
+      "unpadded": "MDEyMzQ1Njc4OWFiY2Rl"
+    },
+    {
+      "input": "MDEyMzQ1Njc4OWFiY2RlZg==",
+      "padded": "MDEyMzQ1Njc4OWFiY2RlZg==",
+      "unpadded": "MDEyMzQ1Njc4OWFiY2RlZg=="
+    },
+    {
+      "input": "MDEyMzQ1Njc4OWFiY2RlZmc=",
+      "padded": "MDEyMzQ1Njc4OWFiY2RlZmcAAAAAAAAAAAAAAAAAAAA=",
+      "unpadded": "MDEyMzQ1Njc4OWFiY2RlZmc="
+    },
+    {
+      "input": "dW5pY29kZSDimIMgcGF5bG9hZA==",
+      "padded": "dW5pY29kZSDimIMgcGF5bG9hZAAAAAAAAAAAAAAAAAA=",
+      "unpadded": "dW5pY29kZSDimIMgcGF5bG9hZA=="
+    }
+  ],
+  "sessions": [
+    {
+      "lanipKey": "PkQaz9mn7pTsu9Rr",
+      "keyId": 1234,
+      "random1": "abcdefghijklmnop",
+      "time1": 1000000,
+      "random2": "QRSTUVWXYZ012345",
+      "time2": 987654321,
+      "app": {
+        "signKey": "72f85fb71ad72589d35e19569209232bb4e5da03b9b2ed86ccc5334c2d507f34",
+        "cryptoKey": "b436ce82933bfc8a211d074d297d5d213080750700acebfe7f26458733e354d8",
+        "ivSeed": "29bd7aaafc4d435fb3e9c9e77b89a42c"
+      },
+      "dev": {
+        "signKey": "e4474c5ab4e16e06032e88878f04f3535e7f312e251f297309104fce4962294e",
+        "cryptoKey": "d649887bf7278b2b3e7b384becbc0c2b08ea1600e7ba8bcedc1b1d91f41ab706",
+        "ivSeed": "8ff3243bf712087df644d0029d7be399"
+      },
+      "appMessages": [
+        {
+          "plaintext": "{\"seq_no\": 0, \"data\": {}}",
+          "enc": "FHVH3s8GgxrixEtGsvu0ddAEH96CuVqAVzSID2GMTAI=",
+          "sign": "6kHARE+4pvOtiEoAZp7kWYOpKgdCZrv06rE+OZNH4vc="
+        },
+        {
+          "plaintext": "{\"seq_no\": 1, \"data\": {\"properties\": [{\"property\": {\"base_type\": \"boolean\", \"name\": \"t_power\", \"value\": 1, \"id\": \"abcd1234\"}}]}}",
+          "enc": "TM5GfwEyXDJo41TEoCHpWraBrshCiSngySTw7Uqz+hmMGK7j42C04Xa3z5kfGB7DCU/ZpqvvhUP7CXP8xP5oWvMdb6XYLAjZZHjhkRiSvE25FVl/fp4IQtnO3LFJ/tPRCsAp0OdmqlQ22vcKdMGXQjT4MDpoTd+AAp4KoBnPnqk=",
+          "sign": "hGyqGtFS+XBZM5i70H1AR2bTxXjhgqtxhqjx9sJALuk="
+        },
+        {
+          "plaintext": "{\"seq_no\": 2, \"data\": {\"name\": \"f_temp_in\", \"value\": 78.5}}",
+          "enc": "ZEiT5ARJ7Nyjz+Br0K9OdBYDkRgd52JpbsaAID8T+qr2ftqetKOteHvTV8ye64tB0nbdib7pNfoIEsf21NUlBQ==",
+          "sign": "RjUWzvOE3Qhp06shBtBRYBgBLNBiaD+J4UrOGVGfrdk="
+        },
+        {
+          "plaintext": "{\"a\":\"0123456789abc\"}",
+          "enc": "9Zuhv0nFhxaXf0vfgFJQvtdj6W0KfVQIdWbMapIKTq0=",
+          "sign": "5s+x6G1h/xhF0Q63YanCqZLzuB1VWsSkT+KbVW3OTR4="
+        }
+      ],
+      "devMessages": [
+        {
+          "plaintext": "{\"seq_no\": 0, \"data\": {}}",
+          "enc": "LKWoEZWyKvHYS91zfyb2zxtdu54x/wNXslaZzk8T+aA=",
+          "sign": "KYMrGTJ7emUIIQi61BZzm5Jziuzy/Zko6iEaR5RTihg="
+        },
+        {
+          "plaintext": "{\"seq_no\": 1, \"data\": {\"properties\": [{\"property\": {\"base_type\": \"boolean\", \"name\": \"t_power\", \"value\": 1, \"id\": \"abcd1234\"}}]}}",
+          "enc": "JdxYRGzuw1sKHydoqnsKCt2IVJzoZ6cv7Cbep94Yi1JsvCdapvMdOTvxszPs2j7ONJEq4aZUARIHbFIusfjIfwqG65KXlh6xoPqXvUJY9JOSXhCCWPBeHrsSLbWAWI5DmA9OhxFlQOkfvLNA6gScOrZkn6gQddWSsMSPEaAsATM=",
+          "sign": "CkrHBe541cv6dXQSdymeB9mgO6NFiW5TBvrdVzanczE="
+        },
+        {
+          "plaintext": "{\"seq_no\": 2, \"data\": {\"name\": \"f_temp_in\", \"value\": 78.5}}",
+          "enc": "HXBf6xLqR2k75M03MONXP8otoEoo4rzBcfrj2XNTTKl/+Y1zSLb2o4GkoOqj//LzAce5dKH59w8Swf74jG+xdA==",
+          "sign": "mC5gyw1SjqdrHjPSNuB+1MvE3SWQbKKDzgGzTv3cQC8="
+        },
+        {
+          "plaintext": "{\"a\":\"0123456789abc\"}",
+          "enc": "R7fRhQ/04QnFkf+U9ZSoaHMv073eTUAejnsSs+lI3ys=",
+          "sign": "vyu9dcSub0LBIbPw7JTjKYmptXPCLurjkPRzT6aCUP0="
+        }
+      ]
+    },
+    {
+      "lanipKey": "zzzz1111yyyy2222",
+      "keyId": 7,
+      "random1": "AAAAAAAAAAAAAAAA",
+      "time1": 0,
+      "random2": "BBBBBBBBBBBBBBBB",
+      "time2": 1099511627775,
+      "app": {
+        "signKey": "19d1fe04c3a8a3aaaa8d5a3bff055b44451e7037441ca7c91a77336bddd4f424",
+        "cryptoKey": "67465be67fbf767ad5766df8f6b3663c21b385c5679e4cd68707b09df7d68a26",
+        "ivSeed": "c7b8dd7b6569d33e2b9ecd39f33beb29"
+      },
+      "dev": {
+        "signKey": "bb046986729c6a722419e1dc8b61733d1ec1b5fc6a581b604926f2eb999992d9",
+        "cryptoKey": "960827898d53160d7c19b5bcb5f672320656bffb69df234df35f2404c4f525d9",
+        "ivSeed": "09b5fcd0e0b2d6df3d9b2c0f9d794c44"
+      },
+      "appMessages": [
+        {
+          "plaintext": "{\"seq_no\": 0, \"data\": {}}",
+          "enc": "8rRS7uqdjroCBPl2ZtogYeXaK3nv/NSMggpLA80zlnU=",
+          "sign": "PSLl9WeP/aATilOU/5OILDScBSYKgpZsb2n0upq/5f8="
+        },
+        {
+          "plaintext": "{\"seq_no\": 1, \"data\": {\"properties\": [{\"property\": {\"base_type\": \"boolean\", \"name\": \"t_power\", \"value\": 1, \"id\": \"abcd1234\"}}]}}",
+          "enc": "2PgavvTd9V2h6mJjUiNED8IijjoU1zrN5h1bnaLLZV4vBCc0XUIO2ay1vkpI8N4eztGmDeBJ9fPgsdNxQyXKn3eKoNeDe4K2Du8PpFN1c8Jku3CR7HYfMJM0u/Q3XVdHqyUb0+ZXx1972dKSN1apSF+rubpEe2/qltBpwe7eCkA=",
+          "sign": "zGSJaJR83EVzEx0aIfuEjSAQfsPdUohR+v15LxGFUWk="
+        },
+        {
+          "plaintext": "{\"seq_no\": 2, \"data\": {\"name\": \"f_temp_in\", \"value\": 78.5}}",
+          "enc": "0PynhZtjHc2rRwXs6O7rYx7YwQ0+XNf47ARWrplTr901WUG0MoAY2WM7x/LIpKDq2QxivMhrSlpPNMtZDFj1Hg==",
+          "sign": "QhGCgi3TDFEz73T9mPlu8eQIUsoFhqX0WjwwKPQ9S84="
+        },
+        {
+          "plaintext": "{\"a\":\"0123456789abc\"}",
+          "enc": "52qIz4HH7d76qY4miJgZ6xJKQf6T3F0RevpbY0+b3Qc=",
+          "sign": "s0E2HgB2cdz/D63ZUEUpvXbO9S4yh1P1fJJDkq84bRs="
+        }
+      ],
+      "devMessages": [
+        {
+          "plaintext": "{\"seq_no\": 0, \"data\": {}}",
+          "enc": "ro1tKGVTci1s//i6C2lrrUn2PqV3Nl/96jlTIl9dZFk=",
+          "sign": "3N/0Q6PCBzrhZTtYcEGAYHZVe8z/hXYJwfbgsvWcdec="
+        },
+        {
+          "plaintext": "{\"seq_no\": 1, \"data\": {\"properties\": [{\"property\": {\"base_type\": \"boolean\", \"name\": \"t_power\", \"value\": 1, \"id\": \"abcd1234\"}}]}}",
+          "enc": "Dx4wp21d43QrkOIOWUgIpImeVJE3uSEX0HKDmdYpVB5y3FwXLq41db3bggm51qWcoMU+gqqvye145y+FYNcfWgE29/m4zDkF+dmMvcpcjq3qgGzXMhL5v8mKguGb6ddzHncLmY3xg6WSuijjtytoHZ4k1wvjlp++PncTtZfEGe8=",
+          "sign": "Tb4qPNGWE0jH4cqFUG8hS0aynOB6UZx/SCQYWeetXdY="
+        },
+        {
+          "plaintext": "{\"seq_no\": 2, \"data\": {\"name\": \"f_temp_in\", \"value\": 78.5}}",
+          "enc": "ah1diVZ1CWSGWVR5kZ6hsn+sFlQ8gWY3jhui4X4PiIzVw4KhG2s8D2R2+xOeE/vYmJAzvDwB1qROIZiX8wBVXw==",
+          "sign": "EhnTiGs2iUyEG7r/ssVEZl1UkgdhKnHpNUUrFi/yJeU="
+        },
+        {
+          "plaintext": "{\"a\":\"0123456789abc\"}",
+          "enc": "HwgjP89c1lCKCyp9FpXFfLinu/z3JgUbZqPfHxn03/Q=",
+          "sign": "URDmhMS7C+cYEJsEkMWPE8dnv7co7HQU7wxdw7YTT+M="
+        }
+      ]
+    },
+    {
+      "lanipKey": "aB/cD+efGH12ijKL/mnOP+qrST9xyz==",
+      "keyId": 62232,
+      "random1": "Zx9Yw8Vu7Ts6Rq5P",
+      "time1": 604211534781,
+      "random2": "Lk4Ji3Hg2Fe1Dc0B",
+      "time2": 604211539002,
+      "app": {
+        "signKey": "65b36e72c4a6cbd489b4176da5976331020ec97de727f216e2f67a539de182f0",
+        "cryptoKey": "5257836dc07837e40c27b0d52d3707bccf713f67a6b21bf16978a0ce946b3afb",
+        "ivSeed": "2541007ca8c0347722872ecea4421403"
+      },
+      "dev": {
+        "signKey": "f36fed400702fae8c42dc4249c349660cf611ccee846ec216a88ccf0906fe620",
+        "cryptoKey": "11fbb1defabd1f1e87beb317e5dc2512bb5131a004dd0bf8b2e970e950136c9d",
+        "ivSeed": "47435a9fe33448f00bf32cb4a274ecfb"
+      },
+      "appMessages": [
+        {
+          "plaintext": "{\"seq_no\": 0, \"data\": {}}",
+          "enc": "axA4VVyrLH0h3R9JDyNcOPyLSPYtJhokDId1ddfrGgQ=",
+          "sign": "2JEj43Z9mrs0B+hBoKPQvGDB9CFus16niGk7Kif0TAM="
+        },
+        {
+          "plaintext": "{\"seq_no\": 1, \"data\": {\"properties\": [{\"property\": {\"base_type\": \"boolean\", \"name\": \"t_power\", \"value\": 1, \"id\": \"abcd1234\"}}]}}",
+          "enc": "3d4yGb+EWWJA4kiS3iLaQdk2Jo5Tc0y1h/MGfUderilVOUgj8GGmhNUFBL6vJrvyx1kU2ZHuwPIdhk2Iuto+XkPoOo+04gYJNxEUTlXinjjnd5nkcs4QCTaGqBPstEf9ddmLdqn/TR2+41mw5nesNVGwNehlDOMbLJv95oqOHzk=",
+          "sign": "ZMepsaJoqab/Sseanj7OwQaTtlaZ8TS5tyJEuq+yudA="
+        },
+        {
+          "plaintext": "{\"seq_no\": 2, \"data\": {\"name\": \"f_temp_in\", \"value\": 78.5}}",
+          "enc": "c4v5TsXPtV4SnHIt5OScPTiof+iW3L+d7NzcWHfNUr8/QcqTycuBLEd9zS2iJIvK8TY9b/Ziq02k5Wzmu8/xUw==",
+          "sign": "v8y1l7NJijYsJ4pc9Mhq1g3ftUlV4UfwZKlweDCGF0s="
+        },
+        {
+          "plaintext": "{\"a\":\"0123456789abc\"}",
+          "enc": "kuWVTxLKCoHT1KuIVrfyKHKUjHepGXAmxn29w2wJrjU=",
+          "sign": "61bVJrkDxpkBQkNrv9M5TwNpiLcWZCn5DVzt5Unt5F8="
+        }
+      ],
+      "devMessages": [
+        {
+          "plaintext": "{\"seq_no\": 0, \"data\": {}}",
+          "enc": "EaufW3HSlsIWGramW+6JYYhC+y/rHP4KqLG91pjSJgY=",
+          "sign": "+0IMWOR8yTpDpMijRnPNGmeANrOW/uEZ+9EDX9um80k="
+        },
+        {
+          "plaintext": "{\"seq_no\": 1, \"data\": {\"properties\": [{\"property\": {\"base_type\": \"boolean\", \"name\": \"t_power\", \"value\": 1, \"id\": \"abcd1234\"}}]}}",
+          "enc": "ODLhZjDhHbD+smgY+uc98f3IboxuZY+M2+6H7249NY6xCsqrSXAI7XA7DnWZXcsf56uSqlfJDMPkxYm4yKXSqwreCLHcOo1yLQ5MrTbvMzCniqlJrWzoHefy3gpCimILwoBfIIC7lL6dqtRarDz3l4m3fU7GopJKmT5ZKpQwb+E=",
+          "sign": "FyVRhlrMhZlReGXBxvM0YnN/OJ7s059+MFSJMg5Jzn8="
+        },
+        {
+          "plaintext": "{\"seq_no\": 2, \"data\": {\"name\": \"f_temp_in\", \"value\": 78.5}}",
+          "enc": "4KxagwKnmPuV7LBA4Mrhydm7ge1ouVBRYdTFt4S1WCS0O6WRKAda7A4Ck6wP5lkGUzG4dnZC6q3jCUW4afH6KA==",
+          "sign": "094YL6N6ZBcNZ2YYdixXGS/irDdYHvPBTnVUQkrPmcw="
+        },
+        {
+          "plaintext": "{\"a\":\"0123456789abc\"}",
+          "enc": "XwYwWEbshu0L9G/pIV2v9HMLr8YHfkwEaVPUfZukoZc=",
+          "sign": "ezr6O2zp1YIDDcqQ5bFdXsh82tvS2Fd4bef586ZNn/c="
+        }
+      ]
+    }
+  ],
+  "controlValue": [
+    {
+      "control": 0,
+      "cleared": 0,
+      "get": {
+        "fanSpeed": 0,
+        "power": 0,
+        "workMode": 0,
+        "heatCold": 0,
+        "eco": 0,
+        "temp": 0,
+        "fanPower": 0,
+        "fanLr": 0,
+        "fanMute": 0,
+        "tempType": 0
+      },
+      "set": {
+        "fanSpeed:0": 1,
+        "fanSpeed:9": 19,
+        "power:0": 32,
+        "power:1": 96,
+        "workMode:0": 256,
+        "workMode:4": 2304,
+        "heatCold:0": 4096,
+        "heatCold:1": 12288,
+        "eco:0": 16384,
+        "eco:1": 49152,
+        "fanPower:0": 16777216,
+        "fanPower:1": 50331648,
+        "fanLr:0": 67108864,
+        "fanLr:1": 201326592,
+        "fanMute:0": 268435456,
+        "fanMute:1": 805306368,
+        "tempType:0": 1073741824,
+        "tempType:1": 3221225472,
+        "temp:0": 65536,
+        "temp:16": 2162688,
+        "temp:30": 3997696,
+        "temp:63": 8323072
+      }
+    },
+    {
+      "control": 1,
+      "cleared": 0,
+      "get": {
+        "fanSpeed": 0,
+        "power": 0,
+        "workMode": 0,
+        "heatCold": 0,
+        "eco": 0,
+        "temp": 0,
+        "fanPower": 0,
+        "fanLr": 0,
+        "fanMute": 0,
+        "tempType": 0
+      },
+      "set": {
+        "fanSpeed:0": 1,
+        "fanSpeed:9": 19,
+        "power:0": 33,
+        "power:1": 97,
+        "workMode:0": 257,
+        "workMode:4": 2305,
+        "heatCold:0": 4097,
+        "heatCold:1": 12289,
+        "eco:0": 16385,
+        "eco:1": 49153,
+        "fanPower:0": 16777217,
+        "fanPower:1": 50331649,
+        "fanLr:0": 67108865,
+        "fanLr:1": 201326593,
+        "fanMute:0": 268435457,
+        "fanMute:1": 805306369,
+        "tempType:0": 1073741825,
+        "tempType:1": 3221225473,
+        "temp:0": 65537,
+        "temp:16": 2162689,
+        "temp:30": 3997697,
+        "temp:63": 8323073
+      }
+    },
+    {
+      "control": 4294967295,
+      "cleared": 2868817502,
+      "get": {
+        "fanSpeed": null,
+        "power": 1,
+        "workMode": null,
+        "heatCold": 1,
+        "eco": 1,
+        "temp": 63,
+        "fanPower": 1,
+        "fanLr": 1,
+        "fanMute": 1,
+        "tempType": 1
+      },
+      "set": {
+        "fanSpeed:0": 4294967265,
+        "fanSpeed:9": 4294967283,
+        "power:0": 4294967231,
+        "power:1": 4294967295,
+        "workMode:0": 4294963711,
+        "workMode:4": 4294965759,
+        "heatCold:0": 4294959103,
+        "heatCold:1": 4294967295,
+        "eco:0": 4294934527,
+        "eco:1": 4294967295,
+        "fanPower:0": 4261412863,
+        "fanPower:1": 4294967295,
+        "fanLr:0": 4160749567,
+        "fanLr:1": 4294967295,
+        "fanMute:0": 3758096383,
+        "fanMute:1": 4294967295,
+        "tempType:0": 2147483647,
+        "tempType:1": 4294967295,
+        "temp:0": 4286709759,
+        "temp:16": 4288806911,
+        "temp:30": 4290641919,
+        "temp:63": 4294967295
+      }
+    },
+    {
+      "control": 2868817502,
+      "cleared": 2868817502,
+      "get": {
+        "fanSpeed": null,
+        "power": 1,
+        "workMode": null,
+        "heatCold": 1,
+        "eco": 1,
+        "temp": 63,
+        "fanPower": 1,
+        "fanLr": 1,
+        "fanMute": 1,
+        "tempType": 1
+      },
+      "set": {
+        "fanSpeed:0": 2868817473,
+        "fanSpeed:9": 2868817491,
+        "power:0": 2868817470,
+        "power:1": 2868817534,
+        "workMode:0": 2868814174,
+        "workMode:4": 2868816222,
+        "heatCold:0": 2868813406,
+        "heatCold:1": 2868821598,
+        "eco:0": 2868801118,
+        "eco:1": 2868833886,
+        "fanPower:0": 2852040286,
+        "fanPower:1": 2885594718,
+        "fanLr:0": 2801708638,
+        "fanLr:1": 2935926366,
+        "fanMute:0": 2600382046,
+        "fanMute:1": 3137252958,
+        "tempType:0": 1795075678,
+        "tempType:1": 3942559326,
+        "temp:0": 2860625502,
+        "temp:16": 2862722654,
+        "temp:30": 2864557662,
+        "temp:63": 2868883038
+      }
+    },
+    {
+      "control": 3735928559,
+      "cleared": 2326572622,
+      "get": {
+        "fanSpeed": 7,
+        "power": 1,
+        "workMode": null,
+        "heatCold": 1,
+        "eco": 1,
+        "temp": 22,
+        "fanPower": 1,
+        "fanLr": 1,
+        "fanMute": 0,
+        "tempType": 1
+      },
+      "set": {
+        "fanSpeed:0": 3735928545,
+        "fanSpeed:9": 3735928563,
+        "power:0": 3735928495,
+        "power:1": 3735928559,
+        "workMode:0": 3735925231,
+        "workMode:4": 3735927279,
+        "heatCold:0": 3735920367,
+        "heatCold:1": 3735928559,
+        "eco:0": 3735912175,
+        "eco:1": 3735944943,
+        "fanPower:0": 3719151343,
+        "fanPower:1": 3752705775,
+        "fanLr:0": 3601710831,
+        "fanLr:1": 3735928559,
+        "fanMute:0": 3735928559,
+        "fanMute:1": 4272799471,
+        "tempType:0": 1588444911,
+        "tempType:1": 3735928559,
+        "temp:0": 3733044975,
+        "temp:16": 3735142127,
+        "temp:30": 3736977135,
+        "temp:63": 3741302511
+      }
+    },
+    {
+      "control": 1431655765,
+      "cleared": 5506132,
+      "get": {
+        "fanSpeed": null,
+        "power": 1,
+        "workMode": 2,
+        "heatCold": 0,
+        "eco": 0,
+        "temp": 42,
+        "fanPower": 0,
+        "fanLr": 0,
+        "fanMute": 0,
+        "tempType": 0
+      },
+      "set": {
+        "fanSpeed:0": 1431655745,
+        "fanSpeed:9": 1431655763,
+        "power:0": 1431655733,
+        "power:1": 1431655797,
+        "workMode:0": 1431654741,
+        "workMode:4": 1431656789,
+        "heatCold:0": 1431655765,
+        "heatCold:1": 1431663957,
+        "eco:0": 1431655765,
+        "eco:1": 1431688533,
+        "fanPower:0": 1431655765,
+        "fanPower:1": 1465210197,
+        "fanLr:0": 1431655765,
+        "fanLr:1": 1565873493,
+        "fanMute:0": 1431655765,
+        "fanMute:1": 1968526677,
+        "tempType:0": 1431655765,
+        "tempType:1": 3579139413,
+        "temp:0": 1426150741,
+        "temp:16": 1428247893,
+        "temp:30": 1430082901,
+        "temp:63": 1434408277
+      }
+    },
+    {
+      "control": 2147483648,
+      "cleared": 2147483648,
+      "get": {
+        "fanSpeed": 0,
+        "power": 0,
+        "workMode": 0,
+        "heatCold": 0,
+        "eco": 0,
+        "temp": 0,
+        "fanPower": 0,
+        "fanLr": 0,
+        "fanMute": 0,
+        "tempType": 1
+      },
+      "set": {
+        "fanSpeed:0": 2147483649,
+        "fanSpeed:9": 2147483667,
+        "power:0": 2147483680,
+        "power:1": 2147483744,
+        "workMode:0": 2147483904,
+        "workMode:4": 2147485952,
+        "heatCold:0": 2147487744,
+        "heatCold:1": 2147495936,
+        "eco:0": 2147500032,
+        "eco:1": 2147532800,
+        "fanPower:0": 2164260864,
+        "fanPower:1": 2197815296,
+        "fanLr:0": 2214592512,
+        "fanLr:1": 2348810240,
+        "fanMute:0": 2415919104,
+        "fanMute:1": 2952790016,
+        "tempType:0": 1073741824,
+        "tempType:1": 3221225472,
+        "temp:0": 2147549184,
+        "temp:16": 2149646336,
+        "temp:30": 2151481344,
+        "temp:63": 2155806720
+      }
+    },
+    {
+      "control": 305419896,
+      "cleared": 36963928,
+      "get": {
+        "fanSpeed": null,
+        "power": 1,
+        "workMode": 3,
+        "heatCold": 0,
+        "eco": 0,
+        "temp": 26,
+        "fanPower": 1,
+        "fanLr": 0,
+        "fanMute": 0,
+        "tempType": 0
+      },
+      "set": {
+        "fanSpeed:0": 305419873,
+        "fanSpeed:9": 305419891,
+        "power:0": 305419832,
+        "power:1": 305419896,
+        "workMode:0": 305418616,
+        "workMode:4": 305420664,
+        "heatCold:0": 305419896,
+        "heatCold:1": 305428088,
+        "eco:0": 305419896,
+        "eco:1": 305452664,
+        "fanPower:0": 288642680,
+        "fanPower:1": 322197112,
+        "fanLr:0": 372528760,
+        "fanLr:1": 506746488,
+        "fanMute:0": 305419896,
+        "fanMute:1": 842290808,
+        "tempType:0": 1379161720,
+        "tempType:1": 3526645368,
+        "temp:0": 302077560,
+        "temp:16": 304174712,
+        "temp:30": 306009720,
+        "temp:63": 310335096
+      }
+    }
+  ],
+  "appCredentials": {
+    "beko-eu": {
+      "appId": "a-Hisense-beko-eu-field-id",
+      "appSecret": "a-Hisense-beko-eu-field-qUMK2_crAeJYCmWFBomqiFpQKwc-fnN70x8FkSaMgYQm4THvPXMiKqQ",
+      "region": "eu",
+      "userServer": "user-field-eu.aylanetworks.com",
+      "devicesServer": "ads-eu.aylanetworks.com",
+      "tempType": "F"
+    },
+    "denali-us": {
+      "appId": "DenaliAire-iA-id",
+      "appSecret": "DenaliAire-8SewSyDbWtg0O-sCou4AONqV_ZM",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "F"
+    },
+    "fglair-cn": {
+      "appId": "FGLairField-cn-id",
+      "appSecret": "FGLairField-cn-zezg7Y60YpAvy3HPwxvWLnd4Oh4",
+      "region": "cn",
+      "userServer": "user-field.ayla.com.cn",
+      "devicesServer": "ads-field.ayla.com.cn",
+      "tempType": "F"
+    },
+    "fglair-eu": {
+      "appId": "FGLair-eu-id",
+      "appSecret": "FGLair-eu-gpFbVBRoiJ8E3QWJ-QRULLL3j3U",
+      "region": "eu",
+      "userServer": "user-field-eu.aylanetworks.com",
+      "devicesServer": "ads-eu.aylanetworks.com",
+      "tempType": "C"
+    },
+    "fglair-us": {
+      "appId": "CJIOSP-id",
+      "appSecret": "CJIOSP-Vb8MQL_lFiYQ7DKjN0eCFXznKZE",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "F"
+    },
+    "field-us": {
+      "appId": "pactera-field-f624d97f-us-id",
+      "appSecret": "pactera-field-f624d97f-us-yGII-s44-PGBpYGPWLSAwNz1Cnk",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "F"
+    },
+    "haxxair": {
+      "appId": "HAXXAIR-id",
+      "appSecret": "HAXXAIR-2K-JLS0Aq0mTg2qrmmNYrF6QZjs",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "F"
+    },
+    "hisense-eu": {
+      "appId": "Hisense-mw-id",
+      "appSecret": "Hisense-wO1LLP8rWPr2cIeqvFaI-0m0z60",
+      "region": "eu",
+      "userServer": "user-field-eu.aylanetworks.com",
+      "devicesServer": "ads-eu.aylanetworks.com",
+      "tempType": "C"
+    },
+    "hisense-us": {
+      "appId": "APP1-pg-id",
+      "appSecret": "APP1-eATf7zYIjgYKl_ztNG3Yx6M9zp8",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "F"
+    },
+    "hismart-eu": {
+      "appId": "Hismart-fA-id",
+      "appSecret": "Hismart-MAfpBGGmZcQcCCsiDYR3kY-oKZg",
+      "region": "eu",
+      "userServer": "user-field-eu.aylanetworks.com",
+      "devicesServer": "ads-eu.aylanetworks.com",
+      "tempType": "C"
+    },
+    "hismart-us": {
+      "appId": "App1-Lg-id",
+      "appSecret": "App1-1isfsGIJGUeHjKpr0Ph59ZMzr3A",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "C"
+    },
+    "huihe-us": {
+      "appId": "huihe-d70b5148-field-us-id",
+      "appSecret": "huihe-d70b5148-field-us-orxaM7xo-jcuYLzvMKNwofCv9NQ",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "F"
+    },
+    "mid-eu": {
+      "appId": "a-Hisense-mid-eu-field-id",
+      "appSecret": "a-Hisense-mid-eu-field-BSTm7Fej0UKghKsq8ASAzq7lYMQ-d_jE81j2PNLSSRQh0Jjt8quuxgM",
+      "region": "eu",
+      "userServer": "user-field-eu.aylanetworks.com",
+      "devicesServer": "ads-eu.aylanetworks.com",
+      "tempType": "F"
+    },
+    "mid-us": {
+      "appId": "a-Hisense-mid-us-field-id",
+      "appSecret": "a-Hisense-mid-us-field-3kN4vgxxOAuZtFqTPvzMmmeY-BQ",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "F"
+    },
+    "oem-eu": {
+      "appId": "a-Hisense-oem-eu-field-id",
+      "appSecret": "a-Hisense-oem-eu-field-YR569cQPGH7l67Gf5PUmQv4jiMs-Bk8secEGY52ZSsJ4rOuCk-UNiWQ",
+      "region": "eu",
+      "userServer": "user-field-eu.aylanetworks.com",
+      "devicesServer": "ads-eu.aylanetworks.com",
+      "tempType": "F"
+    },
+    "oem-us": {
+      "appId": "a-Hisense-oem-us-field-id",
+      "appSecret": "a-Hisense-oem-us-field-HWdBUFTRqeziogEZwANYE2r8tZE",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "F"
+    },
+    "tornado-us": {
+      "appId": "a-Hisense-tornado-us-field-id",
+      "appSecret": "a-Hisense-tornado-us-field-h0_yLiY7WPv2TP1ScScPCTYM_Sk",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "F"
+    },
+    "winia-us": {
+      "appId": "a-Hisense-winia-us-field-id",
+      "appSecret": "a-Hisense-winia-us-field-61_Ossb_YKn6qHIcC0j44jenVew",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "F"
+    },
+    "wwh-us": {
+      "appId": "a-Hisense-wwh-us-field-id",
+      "appSecret": "a-Hisense-wwh-us-field-KMs5d8XJt6t7Kms4VCFZYqrP0IU",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "F"
+    },
+    "york-us": {
+      "appId": "a-Hisense-york-us-field-id",
+      "appSecret": "a-Hisense-york-us-field-xkF_SHlWPLKi3jwfe2OpDXSfee8",
+      "region": "us",
+      "userServer": "user-field.aylanetworks.com",
+      "devicesServer": "ads-field.aylanetworks.com",
+      "tempType": "F"
+    }
+  },
+  "properties": {
+    "families": {
+      "AP-WC2E": "fgl",
+      "AP-WB3E": "fglb",
+      "0001-0401-0001": "humidifier",
+      "0001-0401-0003": "ac",
+      "AEH-W4E1": "ac",
+      "": "ac",
+      "AP-WZ2E": "ac",
+      "Smart-1-110-eu": "ac"
+    },
+    "baseTypes": {
+      "f_electricity": "integer",
+      "f_e_arkgrille": "boolean",
+      "f_e_incoiltemp": "boolean",
+      "f_e_incom": "boolean",
+      "f_e_indisplay": "boolean",
+      "f_e_ineeprom": "boolean",
+      "f_e_inele": "boolean",
+      "f_e_infanmotor": "boolean",
+      "f_e_inhumidity": "boolean",
+      "f_e_inkeys": "boolean",
+      "f_e_inlow": "boolean",
+      "f_e_intemp": "boolean",
+      "f_e_invzero": "boolean",
+      "f_e_outcoiltemp": "boolean",
+      "f_e_outeeprom": "boolean",
+      "f_e_outgastemp": "boolean",
+      "f_e_outmachine2": "boolean",
+      "f_e_outmachine": "boolean",
+      "f_e_outtemp": "boolean",
+      "f_e_outtemplow": "boolean",
+      "f_e_push": "boolean",
+      "f_filterclean": "boolean",
+      "f_humidity": "integer",
+      "f_power_display": "boolean",
+      "f_temp_in": "decimal",
+      "f_voltage": "integer",
+      "t_backlight": "boolean",
+      "t_control_value": "integer",
+      "t_device_info": "boolean",
+      "t_display_power": "boolean",
+      "t_eco": "boolean",
+      "t_fan_leftright": "boolean",
+      "t_fan_mute": "boolean",
+      "t_fan_power": "boolean",
+      "t_fan_speed": "integer",
+      "t_swing_angle": "integer",
+      "t_ftkt_start": "integer",
+      "t_power": "boolean",
+      "t_run_mode": "boolean",
+      "t_setmulti_value": "integer",
+      "t_sleep": "integer",
+      "t_temp": "integer",
+      "t_temptype": "boolean",
+      "t_temp_eight": "boolean",
+      "t_temp_heatcold": "boolean",
+      "t_work_mode": "integer"
+    },
+    "readOnly": {
+      "f_electricity": true,
+      "f_e_arkgrille": true,
+      "f_e_incoiltemp": true,
+      "f_e_incom": true,
+      "f_e_indisplay": true,
+      "f_e_ineeprom": true,
+      "f_e_inele": true,
+      "f_e_infanmotor": true,
+      "f_e_inhumidity": true,
+      "f_e_inkeys": true,
+      "f_e_inlow": true,
+      "f_e_intemp": true,
+      "f_e_invzero": true,
+      "f_e_outcoiltemp": true,
+      "f_e_outeeprom": true,
+      "f_e_outgastemp": true,
+      "f_e_outmachine2": true,
+      "f_e_outmachine": true,
+      "f_e_outtemp": true,
+      "f_e_outtemplow": true,
+      "f_e_push": true,
+      "f_filterclean": true,
+      "f_humidity": true,
+      "f_power_display": true,
+      "f_temp_in": true,
+      "f_voltage": true,
+      "t_backlight": false,
+      "t_control_value": false,
+      "t_device_info": false,
+      "t_display_power": false,
+      "t_eco": false,
+      "t_fan_leftright": false,
+      "t_fan_mute": false,
+      "t_fan_power": false,
+      "t_fan_speed": false,
+      "t_swing_angle": false,
+      "t_ftkt_start": false,
+      "t_power": false,
+      "t_run_mode": false,
+      "t_setmulti_value": false,
+      "t_sleep": false,
+      "t_temp": false,
+      "t_temptype": false,
+      "t_temp_eight": false,
+      "t_temp_heatcold": false,
+      "t_work_mode": false
+    },
+    "quantize": [
+      {
+        "schema": "ac",
+        "property": "t_temp",
+        "input": 0,
+        "expected": 0
+      },
+      {
+        "schema": "ac",
+        "property": "t_temp",
+        "input": 16,
+        "expected": 16
+      },
+      {
+        "schema": "ac",
+        "property": "t_temp",
+        "input": 22,
+        "expected": 22
+      },
+      {
+        "schema": "ac",
+        "property": "t_temp",
+        "input": 81,
+        "expected": 81
+      },
+      {
+        "schema": "ac",
+        "property": "t_temp",
+        "input": 86,
+        "expected": 86
+      },
+      {
+        "schema": "fgl",
+        "property": "adjust_temperature",
+        "input": 200,
+        "expected": 20.0
+      },
+      {
+        "schema": "fgl",
+        "property": "adjust_temperature",
+        "input": 205,
+        "expected": 20.5
+      },
+      {
+        "schema": "fgl",
+        "property": "adjust_temperature",
+        "input": 213,
+        "expected": 21.5
+      },
+      {
+        "schema": "fgl",
+        "property": "adjust_temperature",
+        "input": 250,
+        "expected": 25.0
+      },
+      {
+        "schema": "fgl",
+        "property": "adjust_temperature",
+        "input": 255,
+        "expected": 25.5
+      },
+      {
+        "schema": "fgl",
+        "property": "adjust_temperature",
+        "input": 305,
+        "expected": 30.5
+      }
+    ],
+    "toWire": [
+      {
+        "schema": "ac",
+        "property": "t_temp",
+        "input": 16,
+        "expected": 16
+      },
+      {
+        "schema": "ac",
+        "property": "t_temp",
+        "input": 21.4,
+        "expected": 21
+      },
+      {
+        "schema": "ac",
+        "property": "t_temp",
+        "input": 21.5,
+        "expected": 22
+      },
+      {
+        "schema": "ac",
+        "property": "t_temp",
+        "input": 22.5,
+        "expected": 22
+      },
+      {
+        "schema": "ac",
+        "property": "t_temp",
+        "input": 30,
+        "expected": 30
+      },
+      {
+        "schema": "fgl",
+        "property": "adjust_temperature",
+        "input": 16,
+        "expected": 160
+      },
+      {
+        "schema": "fgl",
+        "property": "adjust_temperature",
+        "input": 20.5,
+        "expected": 205
+      },
+      {
+        "schema": "fgl",
+        "property": "adjust_temperature",
+        "input": 21.3,
+        "expected": 215
+      },
+      {
+        "schema": "fgl",
+        "property": "adjust_temperature",
+        "input": 25.5,
+        "expected": 255
+      },
+      {
+        "schema": "fgl",
+        "property": "adjust_temperature",
+        "input": 30,
+        "expected": 300
+      }
+    ],
+    "parse": [
+      {
+        "schema": "fgl",
+        "property": "display_temperature",
+        "input": 5000,
+        "expected": 0.0
+      },
+      {
+        "schema": "fgl",
+        "property": "display_temperature",
+        "input": 6250,
+        "expected": 12.5
+      },
+      {
+        "schema": "fgl",
+        "property": "display_temperature",
+        "input": 6275,
+        "expected": 13.0
+      },
+      {
+        "schema": "fgl",
+        "property": "display_temperature",
+        "input": 7000,
+        "expected": 20.0
+      },
+      {
+        "schema": "fgl",
+        "property": "display_temperature",
+        "input": 4950,
+        "expected": -0.5
+      }
+    ]
+  },
+  "commands": [
+    {
+      "property": "t_power",
+      "value": "ON",
+      "command": {
+        "properties": [
+          {
+            "property": {
+              "base_type": "boolean",
+              "name": "t_power",
+              "value": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "property": "t_temp",
+      "value": 22,
+      "command": {
+        "properties": [
+          {
+            "property": {
+              "base_type": "integer",
+              "name": "t_temp",
+              "value": 22
+            }
+          }
+        ]
+      }
+    },
+    {
+      "property": "t_work_mode",
+      "value": "COOL",
+      "command": {
+        "properties": [
+          {
+            "property": {
+              "base_type": "integer",
+              "name": "t_work_mode",
+              "value": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "property": "t_fan_speed",
+      "value": "MEDIUM",
+      "command": {
+        "properties": [
+          {
+            "property": {
+              "base_type": "integer",
+              "name": "t_fan_speed",
+              "value": 7
+            }
+          }
+        ]
+      }
+    },
+    {
+      "property": "t_sleep",
+      "value": "TWO",
+      "command": {
+        "properties": [
+          {
+            "property": {
+              "base_type": "integer",
+              "name": "t_sleep",
+              "value": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "property": "t_backlight",
+      "value": "ON",
+      "command": {
+        "properties": [
+          {
+            "property": {
+              "base_type": "boolean",
+              "name": "t_backlight",
+              "value": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "property": "t_eco",
+      "value": "ON",
+      "command": {
+        "properties": [
+          {
+            "property": {
+              "base_type": "boolean",
+              "name": "t_eco",
+              "value": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "queueCommands": [
+    {
+      "label": "plain off via work mode",
+      "control": null,
+      "property": "t_work_mode",
+      "value": "OFF",
+      "commands": [
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "boolean",
+                "name": "t_power",
+                "value": 0
+              }
+            }
+          ]
+        }
+      ],
+      "raises": false
+    },
+    {
+      "label": "plain mode implies power on",
+      "control": null,
+      "property": "t_work_mode",
+      "value": "COOL",
+      "commands": [
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "boolean",
+                "name": "t_power",
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_work_mode",
+                "value": 2
+              }
+            }
+          ]
+        }
+      ],
+      "raises": false
+    },
+    {
+      "label": "plain turbo queues comfort resets",
+      "control": null,
+      "property": "t_temp_heatcold",
+      "value": "ON",
+      "commands": [
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "boolean",
+                "name": "t_temp_heatcold",
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_fan_speed",
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "boolean",
+                "name": "t_fan_mute",
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_sleep",
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "boolean",
+                "name": "t_temp_eight",
+                "value": 0
+              }
+            }
+          ]
+        }
+      ],
+      "raises": false
+    },
+    {
+      "label": "bool true is json true",
+      "control": null,
+      "property": "t_display_power",
+      "value": true,
+      "commands": [
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "boolean",
+                "name": "t_display_power",
+                "value": true
+              }
+            }
+          ]
+        }
+      ],
+      "raises": false
+    },
+    {
+      "label": "bool false is json false",
+      "control": null,
+      "property": "t_device_info",
+      "value": false,
+      "commands": [
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "boolean",
+                "name": "t_device_info",
+                "value": false
+              }
+            }
+          ]
+        }
+      ],
+      "raises": false
+    },
+    {
+      "label": "control off via work mode",
+      "control": 3146816,
+      "property": "t_work_mode",
+      "value": "OFF",
+      "commands": [
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_control_value",
+                "value": 3146784
+              }
+            }
+          ]
+        }
+      ],
+      "raises": false
+    },
+    {
+      "label": "control mode powers up too",
+      "control": 3146752,
+      "property": "t_work_mode",
+      "value": "HEAT",
+      "commands": [
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_control_value",
+                "value": 3146848
+              }
+            }
+          ]
+        },
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_control_value",
+                "value": 3146592
+              }
+            }
+          ]
+        }
+      ],
+      "raises": false
+    },
+    {
+      "label": "control temperature",
+      "control": 3146816,
+      "property": "t_temp",
+      "value": 25,
+      "commands": [
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_control_value",
+                "value": 3343424
+              }
+            }
+          ]
+        }
+      ],
+      "raises": false
+    },
+    {
+      "label": "control fan speed",
+      "control": 3146816,
+      "property": "t_fan_speed",
+      "value": "HIGH",
+      "commands": [
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_control_value",
+                "value": 3146833
+              }
+            }
+          ]
+        }
+      ],
+      "raises": false
+    },
+    {
+      "label": "control-exempt sleep goes direct",
+      "control": 3146816,
+      "property": "t_sleep",
+      "value": "TWO",
+      "commands": [
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_sleep",
+                "value": 2
+              }
+            }
+          ]
+        }
+      ],
+      "raises": false
+    },
+    {
+      "label": "control turbo",
+      "control": 3146816,
+      "property": "t_temp_heatcold",
+      "value": "ON",
+      "commands": [
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_control_value",
+                "value": 3159104
+              }
+            }
+          ]
+        },
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_control_value",
+                "value": 3146817
+              }
+            }
+          ]
+        },
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_control_value",
+                "value": 271582272
+              }
+            }
+          ]
+        },
+        {
+          "properties": [
+            {
+              "property": {
+                "base_type": "integer",
+                "name": "t_sleep",
+                "value": 0
+              }
+            }
+          ]
+        }
+      ],
+      "raises": true
+    }
+  ]
+}

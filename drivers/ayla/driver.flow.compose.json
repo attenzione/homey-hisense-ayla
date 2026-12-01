@@ -1,0 +1,589 @@
+{
+  "triggers": [
+    {
+      "id": "fault_detected",
+      "title": {
+        "en": "A fault was detected"
+      },
+      "hint": {
+        "en": "Fires when the unit raises any of its error flags."
+      },
+      "tokens": [
+        {
+          "name": "fault",
+          "type": "string",
+          "title": {
+            "en": "Fault"
+          },
+          "example": {
+            "en": "Indoor temperature sensor fault"
+          }
+        },
+        {
+          "name": "fault_id",
+          "type": "string",
+          "title": {
+            "en": "Fault code"
+          },
+          "example": {
+            "en": "f_e_intemp"
+          }
+        }
+      ],
+      "titleFormatted": {
+        "en": "A fault was detected"
+      }
+    },
+    {
+      "id": "fault_cleared",
+      "title": {
+        "en": "A fault was cleared"
+      },
+      "tokens": [
+        {
+          "name": "fault",
+          "type": "string",
+          "title": {
+            "en": "Fault"
+          },
+          "example": {
+            "en": "Indoor temperature sensor fault"
+          }
+        },
+        {
+          "name": "fault_id",
+          "type": "string",
+          "title": {
+            "en": "Fault code"
+          },
+          "example": {
+            "en": "f_e_intemp"
+          }
+        }
+      ],
+      "titleFormatted": {
+        "en": "A fault was cleared"
+      }
+    },
+    {
+      "id": "work_mode_changed",
+      "title": {
+        "en": "The mode changed to"
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "auto",
+              "title": {
+                "en": "Automatic"
+              }
+            },
+            {
+              "id": "cool",
+              "title": {
+                "en": "Cool"
+              }
+            },
+            {
+              "id": "heat",
+              "title": {
+                "en": "Heat"
+              }
+            },
+            {
+              "id": "dry",
+              "title": {
+                "en": "Dry"
+              }
+            },
+            {
+              "id": "fan",
+              "title": {
+                "en": "Fan only"
+              }
+            }
+          ]
+        }
+      ],
+      "titleFormatted": {
+        "en": "The mode changed to [[mode]]"
+      }
+    },
+    {
+      "id": "fan_speed_changed",
+      "title": {
+        "en": "The fan speed changed to"
+      },
+      "args": [
+        {
+          "name": "speed",
+          "type": "dropdown",
+          "title": {
+            "en": "Fan speed"
+          },
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Automatic"
+              }
+            },
+            {
+              "id": "lower",
+              "title": {
+                "en": "Lowest"
+              }
+            },
+            {
+              "id": "low",
+              "title": {
+                "en": "Low"
+              }
+            },
+            {
+              "id": "medium",
+              "title": {
+                "en": "Medium"
+              }
+            },
+            {
+              "id": "high",
+              "title": {
+                "en": "High"
+              }
+            },
+            {
+              "id": "higher",
+              "title": {
+                "en": "Highest"
+              }
+            }
+          ]
+        }
+      ],
+      "titleFormatted": {
+        "en": "The fan speed changed to [[speed]]"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "id": "work_mode_is",
+      "title": {
+        "en": "The mode !{{is|is not}}"
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "auto",
+              "title": {
+                "en": "Automatic"
+              }
+            },
+            {
+              "id": "cool",
+              "title": {
+                "en": "Cool"
+              }
+            },
+            {
+              "id": "heat",
+              "title": {
+                "en": "Heat"
+              }
+            },
+            {
+              "id": "dry",
+              "title": {
+                "en": "Dry"
+              }
+            },
+            {
+              "id": "fan",
+              "title": {
+                "en": "Fan only"
+              }
+            }
+          ]
+        }
+      ],
+      "titleFormatted": {
+        "en": "The mode !{{is|is not}} [[mode]]"
+      }
+    },
+    {
+      "id": "fan_speed_is",
+      "title": {
+        "en": "The fan speed !{{is|is not}}"
+      },
+      "args": [
+        {
+          "name": "speed",
+          "type": "dropdown",
+          "title": {
+            "en": "Fan speed"
+          },
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Automatic"
+              }
+            },
+            {
+              "id": "lower",
+              "title": {
+                "en": "Lowest"
+              }
+            },
+            {
+              "id": "low",
+              "title": {
+                "en": "Low"
+              }
+            },
+            {
+              "id": "medium",
+              "title": {
+                "en": "Medium"
+              }
+            },
+            {
+              "id": "high",
+              "title": {
+                "en": "High"
+              }
+            },
+            {
+              "id": "higher",
+              "title": {
+                "en": "Highest"
+              }
+            }
+          ]
+        }
+      ],
+      "titleFormatted": {
+        "en": "The fan speed !{{is|is not}} [[speed]]"
+      }
+    },
+    {
+      "id": "has_fault",
+      "title": {
+        "en": "The unit !{{has|does not have}} a fault"
+      },
+      "titleFormatted": {
+        "en": "The unit !{{has|does not have}} a fault"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_work_mode",
+      "title": {
+        "en": "Set the mode to"
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "auto",
+              "title": {
+                "en": "Automatic"
+              }
+            },
+            {
+              "id": "cool",
+              "title": {
+                "en": "Cool"
+              }
+            },
+            {
+              "id": "heat",
+              "title": {
+                "en": "Heat"
+              }
+            },
+            {
+              "id": "dry",
+              "title": {
+                "en": "Dry"
+              }
+            },
+            {
+              "id": "fan",
+              "title": {
+                "en": "Fan only"
+              }
+            }
+          ]
+        }
+      ],
+      "titleFormatted": {
+        "en": "Set the mode to [[mode]]"
+      }
+    },
+    {
+      "id": "set_fan_speed",
+      "title": {
+        "en": "Set the fan speed to"
+      },
+      "args": [
+        {
+          "name": "speed",
+          "type": "dropdown",
+          "title": {
+            "en": "Fan speed"
+          },
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Automatic"
+              }
+            },
+            {
+              "id": "lower",
+              "title": {
+                "en": "Lowest"
+              }
+            },
+            {
+              "id": "low",
+              "title": {
+                "en": "Low"
+              }
+            },
+            {
+              "id": "medium",
+              "title": {
+                "en": "Medium"
+              }
+            },
+            {
+              "id": "high",
+              "title": {
+                "en": "High"
+              }
+            },
+            {
+              "id": "higher",
+              "title": {
+                "en": "Highest"
+              }
+            }
+          ]
+        }
+      ],
+      "titleFormatted": {
+        "en": "Set the fan speed to [[speed]]"
+      }
+    },
+    {
+      "id": "set_swing_angle",
+      "title": {
+        "en": "Set the louvre angle to"
+      },
+      "args": [
+        {
+          "name": "angle",
+          "type": "dropdown",
+          "title": {
+            "en": "Angle"
+          },
+          "values": [
+            {
+              "id": "sweep",
+              "title": {
+                "en": "Sweep"
+              }
+            },
+            {
+              "id": "auto",
+              "title": {
+                "en": "Automatic"
+              }
+            },
+            {
+              "id": "angle1",
+              "title": {
+                "en": "Angle 1"
+              }
+            },
+            {
+              "id": "angle2",
+              "title": {
+                "en": "Angle 2"
+              }
+            },
+            {
+              "id": "angle3",
+              "title": {
+                "en": "Angle 3"
+              }
+            },
+            {
+              "id": "angle4",
+              "title": {
+                "en": "Angle 4"
+              }
+            },
+            {
+              "id": "angle5",
+              "title": {
+                "en": "Angle 5"
+              }
+            },
+            {
+              "id": "angle6",
+              "title": {
+                "en": "Angle 6"
+              }
+            }
+          ]
+        }
+      ],
+      "titleFormatted": {
+        "en": "Set the louvre angle to [[angle]]"
+      }
+    },
+    {
+      "id": "set_sleep",
+      "title": {
+        "en": "Set sleep mode to"
+      },
+      "args": [
+        {
+          "name": "sleep",
+          "type": "dropdown",
+          "title": {
+            "en": "Sleep mode"
+          },
+          "values": [
+            {
+              "id": "stop",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "one",
+              "title": {
+                "en": "General"
+              }
+            },
+            {
+              "id": "two",
+              "title": {
+                "en": "Elderly"
+              }
+            },
+            {
+              "id": "three",
+              "title": {
+                "en": "Young"
+              }
+            },
+            {
+              "id": "four",
+              "title": {
+                "en": "Children"
+              }
+            }
+          ]
+        }
+      ],
+      "titleFormatted": {
+        "en": "Set sleep mode to [[sleep]]"
+      }
+    },
+    {
+      "id": "set_swing",
+      "title": {
+        "en": "Set swing to"
+      },
+      "args": [
+        {
+          "name": "swing",
+          "type": "dropdown",
+          "title": {
+            "en": "Swing"
+          },
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "vertical",
+              "title": {
+                "en": "Vertical"
+              }
+            },
+            {
+              "id": "horizontal",
+              "title": {
+                "en": "Horizontal"
+              }
+            },
+            {
+              "id": "both",
+              "title": {
+                "en": "Both"
+              }
+            }
+          ]
+        }
+      ],
+      "titleFormatted": {
+        "en": "Set swing to [[swing]]"
+      }
+    },
+    {
+      "id": "refresh_state",
+      "title": {
+        "en": "Refresh all values from the unit"
+      },
+      "titleFormatted": {
+        "en": "Refresh all values from the unit"
+      }
+    }
+  ]
+}

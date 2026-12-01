@@ -1,0 +1,1375 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "in.semar.hisense-ayla",
+  "version": "0.1.0",
+  "compatibility": ">=12.11.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "esm": true,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Hisense Air Conditioner (LAN)"
+  },
+  "description": {
+    "en": "Control HiSense and Ayla air conditioners entirely over your local network."
+  },
+  "brandColor": "#1C7778",
+  "category": [
+    "climate"
+  ],
+  "tags": {
+    "en": [
+      "hisense",
+      "ayla",
+      "air conditioner",
+      "airco",
+      "fglair",
+      "fujitsu",
+      "beko",
+      "york",
+      "tornado",
+      "westinghouse",
+      "winia",
+      "aeh-w4b1",
+      "aeh-w4e1"
+    ]
+  },
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "attenzione",
+    "email": "homey@semar.in"
+  },
+  "source": "https://github.com/attenzione/homey-hisense-ayla",
+  "homepage": "https://github.com/attenzione/homey-hisense-ayla",
+  "support": "https://github.com/attenzione/homey-hisense-ayla/issues",
+  "bugs": {
+    "url": "https://github.com/attenzione/homey-hisense-ayla/issues"
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "fault_detected",
+        "title": {
+          "en": "A fault was detected"
+        },
+        "hint": {
+          "en": "Fires when the unit raises any of its error flags."
+        },
+        "tokens": [
+          {
+            "name": "fault",
+            "type": "string",
+            "title": {
+              "en": "Fault"
+            },
+            "example": {
+              "en": "Indoor temperature sensor fault"
+            }
+          },
+          {
+            "name": "fault_id",
+            "type": "string",
+            "title": {
+              "en": "Fault code"
+            },
+            "example": {
+              "en": "f_e_intemp"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "A fault was detected"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          }
+        ]
+      },
+      {
+        "id": "fault_cleared",
+        "title": {
+          "en": "A fault was cleared"
+        },
+        "tokens": [
+          {
+            "name": "fault",
+            "type": "string",
+            "title": {
+              "en": "Fault"
+            },
+            "example": {
+              "en": "Indoor temperature sensor fault"
+            }
+          },
+          {
+            "name": "fault_id",
+            "type": "string",
+            "title": {
+              "en": "Fault code"
+            },
+            "example": {
+              "en": "f_e_intemp"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "A fault was cleared"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          }
+        ]
+      },
+      {
+        "id": "work_mode_changed",
+        "title": {
+          "en": "The mode changed to"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Automatic"
+                }
+              },
+              {
+                "id": "cool",
+                "title": {
+                  "en": "Cool"
+                }
+              },
+              {
+                "id": "heat",
+                "title": {
+                  "en": "Heat"
+                }
+              },
+              {
+                "id": "dry",
+                "title": {
+                  "en": "Dry"
+                }
+              },
+              {
+                "id": "fan",
+                "title": {
+                  "en": "Fan only"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "The mode changed to [[mode]]"
+        }
+      },
+      {
+        "id": "fan_speed_changed",
+        "title": {
+          "en": "The fan speed changed to"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          },
+          {
+            "name": "speed",
+            "type": "dropdown",
+            "title": {
+              "en": "Fan speed"
+            },
+            "values": [
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Automatic"
+                }
+              },
+              {
+                "id": "lower",
+                "title": {
+                  "en": "Lowest"
+                }
+              },
+              {
+                "id": "low",
+                "title": {
+                  "en": "Low"
+                }
+              },
+              {
+                "id": "medium",
+                "title": {
+                  "en": "Medium"
+                }
+              },
+              {
+                "id": "high",
+                "title": {
+                  "en": "High"
+                }
+              },
+              {
+                "id": "higher",
+                "title": {
+                  "en": "Highest"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "The fan speed changed to [[speed]]"
+        }
+      }
+    ],
+    "conditions": [
+      {
+        "id": "work_mode_is",
+        "title": {
+          "en": "The mode !{{is|is not}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Automatic"
+                }
+              },
+              {
+                "id": "cool",
+                "title": {
+                  "en": "Cool"
+                }
+              },
+              {
+                "id": "heat",
+                "title": {
+                  "en": "Heat"
+                }
+              },
+              {
+                "id": "dry",
+                "title": {
+                  "en": "Dry"
+                }
+              },
+              {
+                "id": "fan",
+                "title": {
+                  "en": "Fan only"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "The mode !{{is|is not}} [[mode]]"
+        }
+      },
+      {
+        "id": "fan_speed_is",
+        "title": {
+          "en": "The fan speed !{{is|is not}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          },
+          {
+            "name": "speed",
+            "type": "dropdown",
+            "title": {
+              "en": "Fan speed"
+            },
+            "values": [
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Automatic"
+                }
+              },
+              {
+                "id": "lower",
+                "title": {
+                  "en": "Lowest"
+                }
+              },
+              {
+                "id": "low",
+                "title": {
+                  "en": "Low"
+                }
+              },
+              {
+                "id": "medium",
+                "title": {
+                  "en": "Medium"
+                }
+              },
+              {
+                "id": "high",
+                "title": {
+                  "en": "High"
+                }
+              },
+              {
+                "id": "higher",
+                "title": {
+                  "en": "Highest"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "The fan speed !{{is|is not}} [[speed]]"
+        }
+      },
+      {
+        "id": "has_fault",
+        "title": {
+          "en": "The unit !{{has|does not have}} a fault"
+        },
+        "titleFormatted": {
+          "en": "The unit !{{has|does not have}} a fault"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_work_mode",
+        "title": {
+          "en": "Set the mode to"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Automatic"
+                }
+              },
+              {
+                "id": "cool",
+                "title": {
+                  "en": "Cool"
+                }
+              },
+              {
+                "id": "heat",
+                "title": {
+                  "en": "Heat"
+                }
+              },
+              {
+                "id": "dry",
+                "title": {
+                  "en": "Dry"
+                }
+              },
+              {
+                "id": "fan",
+                "title": {
+                  "en": "Fan only"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set the mode to [[mode]]"
+        }
+      },
+      {
+        "id": "set_fan_speed",
+        "title": {
+          "en": "Set the fan speed to"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          },
+          {
+            "name": "speed",
+            "type": "dropdown",
+            "title": {
+              "en": "Fan speed"
+            },
+            "values": [
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Automatic"
+                }
+              },
+              {
+                "id": "lower",
+                "title": {
+                  "en": "Lowest"
+                }
+              },
+              {
+                "id": "low",
+                "title": {
+                  "en": "Low"
+                }
+              },
+              {
+                "id": "medium",
+                "title": {
+                  "en": "Medium"
+                }
+              },
+              {
+                "id": "high",
+                "title": {
+                  "en": "High"
+                }
+              },
+              {
+                "id": "higher",
+                "title": {
+                  "en": "Highest"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set the fan speed to [[speed]]"
+        }
+      },
+      {
+        "id": "set_swing_angle",
+        "title": {
+          "en": "Set the louvre angle to"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          },
+          {
+            "name": "angle",
+            "type": "dropdown",
+            "title": {
+              "en": "Angle"
+            },
+            "values": [
+              {
+                "id": "sweep",
+                "title": {
+                  "en": "Sweep"
+                }
+              },
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Automatic"
+                }
+              },
+              {
+                "id": "angle1",
+                "title": {
+                  "en": "Angle 1"
+                }
+              },
+              {
+                "id": "angle2",
+                "title": {
+                  "en": "Angle 2"
+                }
+              },
+              {
+                "id": "angle3",
+                "title": {
+                  "en": "Angle 3"
+                }
+              },
+              {
+                "id": "angle4",
+                "title": {
+                  "en": "Angle 4"
+                }
+              },
+              {
+                "id": "angle5",
+                "title": {
+                  "en": "Angle 5"
+                }
+              },
+              {
+                "id": "angle6",
+                "title": {
+                  "en": "Angle 6"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set the louvre angle to [[angle]]"
+        }
+      },
+      {
+        "id": "set_sleep",
+        "title": {
+          "en": "Set sleep mode to"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          },
+          {
+            "name": "sleep",
+            "type": "dropdown",
+            "title": {
+              "en": "Sleep mode"
+            },
+            "values": [
+              {
+                "id": "stop",
+                "title": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "one",
+                "title": {
+                  "en": "General"
+                }
+              },
+              {
+                "id": "two",
+                "title": {
+                  "en": "Elderly"
+                }
+              },
+              {
+                "id": "three",
+                "title": {
+                  "en": "Young"
+                }
+              },
+              {
+                "id": "four",
+                "title": {
+                  "en": "Children"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set sleep mode to [[sleep]]"
+        }
+      },
+      {
+        "id": "set_swing",
+        "title": {
+          "en": "Set swing to"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          },
+          {
+            "name": "swing",
+            "type": "dropdown",
+            "title": {
+              "en": "Swing"
+            },
+            "values": [
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "vertical",
+                "title": {
+                  "en": "Vertical"
+                }
+              },
+              {
+                "id": "horizontal",
+                "title": {
+                  "en": "Horizontal"
+                }
+              },
+              {
+                "id": "both",
+                "title": {
+                  "en": "Both"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set swing to [[swing]]"
+        }
+      },
+      {
+        "id": "refresh_state",
+        "title": {
+          "en": "Refresh all values from the unit"
+        },
+        "titleFormatted": {
+          "en": "Refresh all values from the unit"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Air Conditioner"
+      },
+      "class": "airconditioning",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
+        "onoff",
+        "thermostat_mode",
+        "target_temperature",
+        "measure_temperature",
+        "fan_mode",
+        "fan_speed",
+        "oscillating",
+        "swing_mode",
+        "ac_swing_angle",
+        "ac_quiet",
+        "ac_eco",
+        "power_boost",
+        "ac_sleep",
+        "ac_sleep_on",
+        "ac_display",
+        "ac_eight_heat",
+        "measure_humidity",
+        "alarm_generic.filter",
+        "alarm_problem"
+      ],
+      "capabilitiesOptions": {
+        "onoff": {
+          "uiComponent": "button"
+        },
+        "thermostat_mode": {
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "auto",
+              "title": {
+                "en": "Automatic"
+              }
+            },
+            {
+              "id": "cool",
+              "title": {
+                "en": "Cool"
+              }
+            },
+            {
+              "id": "heat",
+              "title": {
+                "en": "Heat"
+              }
+            },
+            {
+              "id": "dry",
+              "title": {
+                "en": "Dry"
+              }
+            },
+            {
+              "id": "fan",
+              "title": {
+                "en": "Fan only"
+              }
+            }
+          ]
+        },
+        "target_temperature": {
+          "min": 16,
+          "max": 30,
+          "step": 1
+        },
+        "fan_mode": {
+          "title": {
+            "en": "Fan"
+          },
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Automatic"
+              }
+            },
+            {
+              "id": "on",
+              "title": {
+                "en": "Manual"
+              }
+            }
+          ]
+        },
+        "oscillating": {
+          "title": {
+            "en": "Swing"
+          },
+          "uiComponent": "button"
+        },
+        "swing_mode": {
+          "title": {
+            "en": "Swing direction"
+          }
+        },
+        "power_boost": {
+          "title": {
+            "en": "Turbo"
+          },
+          "uiComponent": "button"
+        },
+        "alarm_generic.filter": {
+          "title": {
+            "en": "Filter needs cleaning"
+          },
+          "insightsTitleTrue": {
+            "en": "The filter needs cleaning"
+          },
+          "insightsTitleFalse": {
+            "en": "The filter is clean"
+          }
+        },
+        "alarm_problem": {
+          "title": {
+            "en": "Fault"
+          }
+        }
+      },
+      "energy": {
+        "approximation": {
+          "usageOn": 1200,
+          "usageOff": 2
+        }
+      },
+      "images": {
+        "small": "/drivers/ayla/assets/images/small.png",
+        "large": "/drivers/ayla/assets/images/large.png",
+        "xlarge": "/drivers/ayla/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "start"
+        },
+        {
+          "id": "cloud_app",
+          "navigation": {
+            "prev": "start",
+            "next": "login_credentials"
+          }
+        },
+        {
+          "id": "login_credentials",
+          "template": "login_credentials",
+          "options": {
+            "title": {
+              "en": "Sign in"
+            },
+            "usernameLabel": {
+              "en": "Email"
+            },
+            "usernamePlaceholder": {
+              "en": "The email you sign in to the app with"
+            }
+          },
+          "navigation": {
+            "prev": "cloud_app",
+            "next": "loading"
+          }
+        },
+        {
+          "id": "loading",
+          "template": "loading",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "manual",
+          "navigation": {
+            "prev": "start"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices",
+          "navigation": {
+            "next": "done"
+          }
+        },
+        {
+          "id": "done",
+          "template": "done"
+        }
+      ],
+      "repair": [
+        {
+          "id": "login_credentials",
+          "template": "login_credentials",
+          "options": {
+            "title": {
+              "en": "Sign in again"
+            },
+            "usernameLabel": {
+              "en": "Email"
+            },
+            "usernamePlaceholder": {
+              "en": "The email you sign in to the app with"
+            }
+          },
+          "navigation": {
+            "next": "done"
+          }
+        },
+        {
+          "id": "done",
+          "template": "done"
+        }
+      ],
+      "id": "ayla",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection"
+          },
+          "children": [
+            {
+              "id": "ip",
+              "type": "text",
+              "label": {
+                "en": "IP address"
+              },
+              "value": "",
+              "hint": {
+                "en": "The unit is identified by this address. Give it a DHCP reservation so it never changes."
+              }
+            },
+            {
+              "id": "port",
+              "type": "number",
+              "label": {
+                "en": "Device port"
+              },
+              "value": 80,
+              "min": 1,
+              "max": 65535,
+              "hint": {
+                "en": "The HTTP port of the WiFi module. Real modules use 80; change this only for testing."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Unit"
+          },
+          "children": [
+            {
+              "id": "temp_type",
+              "type": "dropdown",
+              "label": {
+                "en": "Temperature unit used by the unit"
+              },
+              "value": "C",
+              "values": [
+                {
+                  "id": "C",
+                  "label": {
+                    "en": "Celsius"
+                  }
+                },
+                {
+                  "id": "F",
+                  "label": {
+                    "en": "Fahrenheit"
+                  }
+                }
+              ],
+              "hint": {
+                "en": "How the unit reports temperatures internally. Homey always shows Celsius. Change this if temperatures look wrong."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Controls this unit has"
+          },
+          "children": [
+            {
+              "id": "has_swing_vertical",
+              "type": "checkbox",
+              "label": {
+                "en": "Vertical swing"
+              },
+              "value": true,
+              "hint": {
+                "en": "Turn off anything your unit does not have. The control disappears from the device instead of silently doing nothing. Air conditioners do not report which features they support, so this cannot be detected automatically."
+              }
+            },
+            {
+              "id": "has_swing_horizontal",
+              "type": "checkbox",
+              "label": {
+                "en": "Horizontal swing"
+              },
+              "value": true
+            },
+            {
+              "id": "has_swing_angle",
+              "type": "checkbox",
+              "label": {
+                "en": "Louvre angle"
+              },
+              "value": true
+            },
+            {
+              "id": "has_mode_auto",
+              "type": "checkbox",
+              "label": {
+                "en": "Automatic mode"
+              },
+              "value": true,
+              "hint": {
+                "en": "Turn off if your unit has no Auto or Smart mode. It is removed from the mode picker, so it cannot be selected by mistake."
+              }
+            },
+            {
+              "id": "sleep_mode",
+              "type": "dropdown",
+              "label": {
+                "en": "Sleep mode"
+              },
+              "value": "modes",
+              "values": [
+                {
+                  "id": "modes",
+                  "label": {
+                    "en": "Four profiles"
+                  }
+                },
+                {
+                  "id": "toggle",
+                  "label": {
+                    "en": "Single on/off button"
+                  }
+                },
+                {
+                  "id": "none",
+                  "label": {
+                    "en": "Not supported"
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Pick \"Single on/off button\" if your remote has one Sleep button rather than numbered profiles."
+              }
+            },
+            {
+              "id": "has_quiet",
+              "type": "checkbox",
+              "label": {
+                "en": "Quiet"
+              },
+              "value": true
+            },
+            {
+              "id": "has_eco",
+              "type": "checkbox",
+              "label": {
+                "en": "Eco"
+              },
+              "value": true
+            },
+            {
+              "id": "has_turbo",
+              "type": "checkbox",
+              "label": {
+                "en": "Turbo"
+              },
+              "value": true
+            },
+            {
+              "id": "has_display",
+              "type": "checkbox",
+              "label": {
+                "en": "Display"
+              },
+              "value": true
+            },
+            {
+              "id": "has_eight_heat",
+              "type": "checkbox",
+              "label": {
+                "en": "8 °C heating"
+              },
+              "value": true
+            },
+            {
+              "id": "has_humidity",
+              "type": "checkbox",
+              "label": {
+                "en": "Measured humidity"
+              },
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device information"
+          },
+          "children": [
+            {
+              "id": "model",
+              "type": "label",
+              "label": {
+                "en": "Model"
+              },
+              "value": ""
+            },
+            {
+              "id": "mac",
+              "type": "label",
+              "label": {
+                "en": "MAC address"
+              },
+              "value": ""
+            },
+            {
+              "id": "dsn",
+              "type": "label",
+              "label": {
+                "en": "Ayla DSN"
+              },
+              "value": ""
+            },
+            {
+              "id": "app_code",
+              "type": "label",
+              "label": {
+                "en": "App code"
+              },
+              "value": ""
+            },
+            {
+              "id": "lanip_key_id",
+              "type": "label",
+              "label": {
+                "en": "LAN key ID"
+              },
+              "value": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "ac_display": {
+      "type": "boolean",
+      "title": {
+        "en": "Display"
+      },
+      "uiComponent": "button",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "desc": {
+        "en": "Indoor unit display and backlight."
+      },
+      "icon": "/assets/capabilities/display.svg"
+    },
+    "ac_eco": {
+      "type": "boolean",
+      "title": {
+        "en": "Eco"
+      },
+      "uiComponent": "button",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "desc": {
+        "en": "Economy mode, limiting power draw."
+      },
+      "icon": "/assets/capabilities/eco.svg"
+    },
+    "ac_eight_heat": {
+      "type": "boolean",
+      "title": {
+        "en": "8 °C heating"
+      },
+      "uiComponent": "button",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "desc": {
+        "en": "Frost protection: keep the room just above freezing."
+      },
+      "icon": "/assets/capabilities/eight_heat.svg"
+    },
+    "ac_quiet": {
+      "type": "boolean",
+      "title": {
+        "en": "Quiet"
+      },
+      "uiComponent": "button",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "desc": {
+        "en": "Run the indoor fan as quietly as possible."
+      },
+      "icon": "/assets/capabilities/quiet.svg"
+    },
+    "ac_sleep": {
+      "type": "enum",
+      "title": {
+        "en": "Sleep mode"
+      },
+      "uiComponent": "picker",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "values": [
+        {
+          "id": "stop",
+          "title": {
+            "en": "Off"
+          }
+        },
+        {
+          "id": "one",
+          "title": {
+            "en": "General"
+          }
+        },
+        {
+          "id": "two",
+          "title": {
+            "en": "Elderly"
+          }
+        },
+        {
+          "id": "three",
+          "title": {
+            "en": "Young"
+          }
+        },
+        {
+          "id": "four",
+          "title": {
+            "en": "Children"
+          }
+        }
+      ],
+      "desc": {
+        "en": "Overnight curve that shifts the target temperature while you sleep. General: +1 °C after an hour and +1 °C more after two, then steady for six hours. Elderly: the same rise, then -1 °C after five hours. Young: -1 °C for the first hour, then +1 °C after two and again after four. Children: holds your setpoint with an extra-quiet fan."
+      }
+    },
+    "ac_sleep_on": {
+      "type": "boolean",
+      "title": {
+        "en": "Sleep"
+      },
+      "uiComponent": "button",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "icon": "/assets/capabilities/sleep.svg",
+      "desc": {
+        "en": "Overnight curve that shifts the target temperature while you sleep: +1 °C after an hour and +1 °C more after two, then steady for six hours. Units with several sleep profiles expose them as a picker instead."
+      }
+    },
+    "ac_swing_angle": {
+      "type": "enum",
+      "title": {
+        "en": "Louvre angle"
+      },
+      "uiComponent": "picker",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "values": [
+        {
+          "id": "sweep",
+          "title": {
+            "en": "Sweep"
+          }
+        },
+        {
+          "id": "auto",
+          "title": {
+            "en": "Automatic"
+          }
+        },
+        {
+          "id": "angle1",
+          "title": {
+            "en": "Angle 1"
+          }
+        },
+        {
+          "id": "angle2",
+          "title": {
+            "en": "Angle 2"
+          }
+        },
+        {
+          "id": "angle3",
+          "title": {
+            "en": "Angle 3"
+          }
+        },
+        {
+          "id": "angle4",
+          "title": {
+            "en": "Angle 4"
+          }
+        },
+        {
+          "id": "angle5",
+          "title": {
+            "en": "Angle 5"
+          }
+        },
+        {
+          "id": "angle6",
+          "title": {
+            "en": "Angle 6"
+          }
+        }
+      ],
+      "desc": {
+        "en": "Fixed position of the vertical louvre, or continuous sweep."
+      }
+    }
+  }
+}

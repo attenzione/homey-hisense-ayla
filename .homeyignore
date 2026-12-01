@@ -1,0 +1,12 @@
+# Everything the driver does not need at runtime. Homey bundles the whole folder
+# otherwise — tests, config and the 1 MB master artwork included. Dot-files and
+# dot-directories are skipped by the CLI already. Same syntax as .gitignore.
+test/
+docs/
+assets/source/
+eslint.config.js
+vitest.config.ts
+tsconfig.dev.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+CHANGELOG.md

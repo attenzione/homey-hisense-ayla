@@ -1,0 +1,45 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Sleep mode"
+  },
+  "uiComponent": "picker",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "values": [
+    {
+      "id": "stop",
+      "title": {
+        "en": "Off"
+      }
+    },
+    {
+      "id": "one",
+      "title": {
+        "en": "General"
+      }
+    },
+    {
+      "id": "two",
+      "title": {
+        "en": "Elderly"
+      }
+    },
+    {
+      "id": "three",
+      "title": {
+        "en": "Young"
+      }
+    },
+    {
+      "id": "four",
+      "title": {
+        "en": "Children"
+      }
+    }
+  ],
+  "desc": {
+    "en": "Overnight curve that shifts the target temperature while you sleep. General: +1 °C after an hour and +1 °C more after two, then steady for six hours. Elderly: the same rise, then -1 °C after five hours. Young: -1 °C for the first hour, then +1 °C after two and again after four. Children: holds your setpoint with an extra-quiet fan."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Quiet"
+  },
+  "uiComponent": "button",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "desc": {
+    "en": "Run the indoor fan as quietly as possible."
+  },
+  "icon": "/assets/capabilities/quiet.svg"
+}

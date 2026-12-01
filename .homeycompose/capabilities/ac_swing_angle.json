@@ -1,0 +1,63 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Louvre angle"
+  },
+  "uiComponent": "picker",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "values": [
+    {
+      "id": "sweep",
+      "title": {
+        "en": "Sweep"
+      }
+    },
+    {
+      "id": "auto",
+      "title": {
+        "en": "Automatic"
+      }
+    },
+    {
+      "id": "angle1",
+      "title": {
+        "en": "Angle 1"
+      }
+    },
+    {
+      "id": "angle2",
+      "title": {
+        "en": "Angle 2"
+      }
+    },
+    {
+      "id": "angle3",
+      "title": {
+        "en": "Angle 3"
+      }
+    },
+    {
+      "id": "angle4",
+      "title": {
+        "en": "Angle 4"
+      }
+    },
+    {
+      "id": "angle5",
+      "title": {
+        "en": "Angle 5"
+      }
+    },
+    {
+      "id": "angle6",
+      "title": {
+        "en": "Angle 6"
+      }
+    }
+  ],
+  "desc": {
+    "en": "Fixed position of the vertical louvre, or continuous sweep."
+  }
+}

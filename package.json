@@ -1,0 +1,37 @@
+{
+  "name": "homey-hisense-ayla",
+  "version": "0.1.0",
+  "description": "Homey app for HiSense / Ayla LAN air conditioners (AEH-W4B1, AEH-W4E1) and Fujitsu FGLair units.",
+  "type": "module",
+  "imports": {
+    "#lib/*": "./lib/*",
+    "#drivers/*": "./drivers/*",
+    "#app": "./app.js"
+  },
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=11"
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint .",
+    "validate": "homey app validate --level publish",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.dev.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
+    "@types/node": "^22.20.1",
+    "eslint": "^10.8.1",
+    "eslint-plugin-homey-app": "^2.0.0",
+    "homey": "^4.4.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.66.0",
+    "vitest": "^4.1.10"
+  }
+}

@@ -1,0 +1,102 @@
+<script type="application/javascript">
+  /**
+   * Wire the view. Called once, with the DOM parsed and a usable Homey.
+   *
+   * There is no button here on purpose: this step only collects a choice, so
+   * Homey's own Next moves on. The selection is pushed to the driver as it
+   * changes, which means Next never needs intercepting.
+   */
+  function setupView(Homey) {
+    const appSelect = document.getElementById('app');
+    const filter = document.getElementById('filter');
+    const sync = () => syncApp(Homey, appSelect, filter);
+
+    appSelect.addEventListener('change', sync);
+    filter.addEventListener('change', sync);
+
+    fillApps(Homey, appSelect, sync);
+  }
+
+  /** Push the current choice to the driver, so Next never has to be intercepted. */
+  async function syncApp(Homey, appSelect, filter) {
+    try {
+      await Homey.emit('set_app', { app: appSelect.value, filter: filter.value.trim() });
+    } catch (err) {
+      await Homey.alert((err && err.message) || String(err));
+    }
+  }
+
+  async function fillApps(Homey, appSelect, sync) {
+    try {
+      // Set when discovery failed and bounced us back here.
+      const lastError = await Homey.emit('last_error');
+      if (lastError) await Homey.alert(lastError);
+
+      // Homey.emit resolves with the handler's result; the legacy
+      // (err, result) callback form is silently ignored.
+      const apps = await Homey.emit('list_apps');
+      for (const app of apps) {
+        const option = document.createElement('option');
+        option.value = app.id;
+        option.textContent = app.label;
+        appSelect.appendChild(option);
+      }
+      // By far the most common one. Push it straight away so simply pressing
+      // Next, without touching anything, still selects an app.
+      appSelect.value = 'hisense-eu';
+      await sync();
+    } catch (err) {
+      await Homey.alert((err && err.message) || String(err));
+    }
+  }
+
+  (function boot() {
+    // Athom's docs show pairing views written both ways: most run inline
+    // against a global Homey, one goes through onHomeyReady(Homey). This
+    // Homey uses the inline form — the log confirms "wired via global" — but
+    // accept either, run once, and keep reporting which path fired.
+    let started = false;
+
+    function start(homey, via) {
+      if (started || !homey) return;
+      started = true;
+      // Part of the settings API, not necessarily present here.
+      try {
+        if (typeof homey.ready === 'function') homey.ready();
+      } catch (err) { /* ignored on purpose */ }
+      try {
+        setupView(homey);
+        homey.emit('view_log', 'cloud_app.html wired via ' + via);
+      } catch (err) {
+        const message = (err && err.message) || String(err);
+        try { homey.emit('view_log', 'cloud_app.html FAILED via ' + via + ': ' + message); } catch (e) {}
+        try { homey.alert(message); } catch (e) {}
+      }
+    }
+
+    function whenDom(fn) {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+      else fn();
+    }
+
+    window.onHomeyReady = (homey) => whenDom(() => start(homey, 'onHomeyReady'));
+    whenDom(() => start(typeof Homey === 'undefined' ? null : Homey, 'global'));
+  })();
+</script>
+
+<form class="homey-form">
+  <p class="homey-subtitle" data-i18n="pair.cloud.intro"></p>
+
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="app" data-i18n="pair.cloud.app"></label>
+    <select class="homey-form-select" id="app"></select>
+  </div>
+
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="filter" data-i18n="pair.cloud.filter"></label>
+    <input class="homey-form-input" id="filter" type="text" />
+    <p class="homey-subtitle" data-i18n="pair.cloud.filter_hint"></p>
+  </div>
+
+  <p class="homey-subtitle" data-i18n="pair.cloud.privacy"></p>
+</form>

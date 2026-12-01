@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Homey masks capability icons, so filled geometry only: strokes vanish. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Eco</title>
+  <g fill="#000">
+    <path d="M54,10 C30,10 10,30 10,54 C34,54 54,34 54,10 Z"/>
+    <path d="M8,58 C16,44 28,32 44,24 C30,36 20,48 14,60 Z"/>
+  </g>
+</svg>
