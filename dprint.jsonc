@@ -4,7 +4,10 @@
     "quoteStyle": "preferSingle"
   },
   "json": {},
-  "markdown": {},
+  // One line per paragraph or list item: Markdown is never hard-wrapped, editors soft-wrap it.
+  "markdown": {
+    "textWrap": "never"
+  },
   "yaml": {},
   "excludes": [
     "**/node_modules",

@@ -1,0 +1,1 @@
+- build: write Markdown one line per paragraph, and have dprint unwrap it
