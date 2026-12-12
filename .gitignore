@@ -1,6 +1,9 @@
 node_modules/
 .homeybuild/
 
-.claude/settings.local.json
+# Claude Code files stay local: settings, the skills pnpm links, and the agent instructions.
+.claude/
+CLAUDE.md
+CLAUDE.local.md
 env.json
 *.log

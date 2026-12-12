@@ -21,6 +21,7 @@
     "typecheck": "tsc -p tsconfig.dev.json"
   },
   "devDependencies": {
+    "@attenzione/shipitto": "1.2.1",
     "@dprint/json": "^0.28.3",
     "@dprint/markdown": "^0.31.1",
     "@dprint/typescript": "^0.104.1",
@@ -36,9 +37,9 @@
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@11.22.0",
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871",
   "engines": {
     "node": ">=22",
-    "pnpm": ">=11"
+    "pnpm": ">=12"
   }
 }

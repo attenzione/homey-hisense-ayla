@@ -1,0 +1,5 @@
+{
+  "extends": "../.markdownlint.jsonc",
+  // A changelog fragment is a bare list, with no heading on its first line.
+  "MD041": false
+}

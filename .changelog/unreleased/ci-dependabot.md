@@ -1,0 +1,5 @@
+- ci: propose npm and GitHub Actions updates every week with Dependabot
+  - minor and patch npm updates come in one pull request, and each major in its own
+  - a 3-day cooldown keeps freshly published versions out
+  - `@types/node` stays on 22, the Node version Homey runs, and `typescript` on 6.x
+  - titles start with `chore(deps):`, which the changelog check requires

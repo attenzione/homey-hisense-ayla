@@ -1,0 +1,174 @@
+# Publish
+#
+# Runs when a GitHub Release is released, which is the last thing the release-it skill does.
+# As it is, this file publishes nothing: its one job, `nothing`, never runs, and the example jobs
+# below it are commented out. To publish, uncomment the jobs you need, then delete `nothing` and
+# the examples you left.
+#
+# Each example job first checks that the release's tag is "v" and the version in package.json, so
+# a release made by hand from the wrong commit publishes nothing.
+
+name: Publish
+
+on:
+  release:
+    # A prerelease does not start this. To publish prereleases too, add `prereleased` to the
+    # types: the jobs below then treat one as the comments on them say.
+    types: [released]
+
+permissions:
+  contents: read
+
+jobs:
+  # GitHub fails a workflow that has no job, so this one holds the place and never runs. Delete it
+  # once a job below is in use.
+  nothing:
+    name: Nothing to publish
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 0
+
+#   # ---------------------------------------------------------------------------------------
+#   # Publish the package to npm through npm's trusted publishing, with no token. In the
+#   # package's settings on npmjs.com, add a trusted publisher for GitHub Actions naming this
+#   # repository and this file, publish.yml. npm takes one only for a package that exists, so
+#   # a new package publishes its first version from a terminal. A package with a build step
+#   # installs and builds before `npm publish`.
+#   # ---------------------------------------------------------------------------------------
+#   npm:
+#     name: Publish to npm
+#     runs-on: ubuntu-latest
+#     permissions:
+#       contents: read
+#       id-token: write # npm takes this run's OIDC token in place of an access token
+#     steps:
+#       - uses: actions/checkout@v7
+#
+#       - name: Check the tag matches package.json
+#         env:
+#           TAG: ${{ github.event.release.tag_name }}
+#         run: |
+#           expected="v$(jq -r .version package.json)"
+#           if [ "$TAG" != "$expected" ]; then
+#             echo "::error::Release $TAG is not $expected, the version in package.json"
+#             exit 1
+#           fi
+#
+#       - uses: actions/setup-node@v7
+#         with:
+#           node-version-file: package.json
+#           registry-url: https://registry.npmjs.org
+#
+#       # Trusted publishing needs npm 11.5.1 or later.
+#       - run: npm install --global npm@latest
+#
+#       # A prerelease goes out under the dist-tag "next", so that "latest" stays the last release.
+#       # npm adds provenance by itself when the repository is public.
+#       - run: npm publish --access public --tag "$DIST_TAG"
+#         env:
+#           DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+
+#   # ---------------------------------------------------------------------------------------
+#   # Build a Docker image and push it to GitHub's registry as ghcr.io/<owner>/<repo>, tagged
+#   # 1.2.3, 1.2 and latest. A prerelease is tagged with its version alone. For Docker Hub, add a
+#   # second docker/login-action step with a username and an access token, and a second line
+#   # under `images`.
+#   # ---------------------------------------------------------------------------------------
+#   docker:
+#     name: Publish the Docker image
+#     runs-on: ubuntu-latest
+#     permissions:
+#       contents: read
+#       packages: write
+#     steps:
+#       - uses: actions/checkout@v7
+#
+#       - name: Check the tag matches package.json
+#         env:
+#           TAG: ${{ github.event.release.tag_name }}
+#         run: |
+#           expected="v$(jq -r .version package.json)"
+#           if [ "$TAG" != "$expected" ]; then
+#             echo "::error::Release $TAG is not $expected, the version in package.json"
+#             exit 1
+#           fi
+#
+#       - uses: docker/setup-buildx-action@v4
+#
+#       - uses: docker/login-action@v4
+#         with:
+#           registry: ghcr.io
+#           username: ${{ github.actor }}
+#           password: ${{ secrets.GITHUB_TOKEN }}
+#
+#       - id: meta
+#         uses: docker/metadata-action@v6
+#         with:
+#           images: ghcr.io/${{ github.repository }}
+#           tags: |
+#             type=semver,pattern={{version}}
+#             type=semver,pattern={{major}}.{{minor}}
+#             type=raw,value=latest,enable=${{ !github.event.release.prerelease }}
+#
+#       - uses: docker/build-push-action@v7
+#         with:
+#           context: .
+#           push: true
+#           tags: ${{ steps.meta.outputs.tags }}
+#           labels: ${{ steps.meta.outputs.labels }}
+
+#   # ---------------------------------------------------------------------------------------
+#   # Build something and attach it to the release as downloadable files. Replace the build
+#   # command and the path with the project's own.
+#   # ---------------------------------------------------------------------------------------
+#   assets:
+#     name: Attach build output to the release
+#     runs-on: ubuntu-latest
+#     permissions:
+#       contents: write
+#     steps:
+#       - uses: actions/checkout@v7
+#
+#       - name: Check the tag matches package.json
+#         env:
+#           TAG: ${{ github.event.release.tag_name }}
+#         run: |
+#           expected="v$(jq -r .version package.json)"
+#           if [ "$TAG" != "$expected" ]; then
+#             echo "::error::Release $TAG is not $expected, the version in package.json"
+#             exit 1
+#           fi
+#
+#       - name: Build
+#         run: make dist
+#
+#       - name: Upload to the release
+#         env:
+#           GH_TOKEN: ${{ github.token }}
+#           TAG: ${{ github.event.release.tag_name }}
+#         run: gh release upload "$TAG" dist/*
+
+#   # ---------------------------------------------------------------------------------------
+#   # Move the major tag (v1 for v1.2.3) to this release, for a repository that others refer
+#   # to by it, such as one holding reusable workflows or an action.
+#   # ---------------------------------------------------------------------------------------
+#   major-tag:
+#     name: Move the major tag
+#     # The major tag follows releases only: a prerelease leaves it where it is.
+#     if: ${{ !github.event.release.prerelease }}
+#     runs-on: ubuntu-latest
+#     permissions:
+#       contents: write
+#     steps:
+#       - uses: actions/checkout@v7
+#
+#       - name: Move the tag
+#         env:
+#           TAG: ${{ github.event.release.tag_name }}
+#         run: |
+#           major="${TAG%%.*}"
+#           git config user.name "github-actions[bot]"
+#           git config user.email "github-actions[bot]@users.noreply.github.com"
+#           git tag --force --message "Release $TAG" "$major"
+#           git push --force origin "$major"
