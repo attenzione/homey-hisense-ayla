@@ -12,12 +12,12 @@
  */
 
 import http from 'node:http';
-import { LanCrypto, randomAlphanum, monotonicNsMod40, type Envelope } from './encryption.js';
-import { request } from './http.js';
-import { SCHEMAS, familyForModel, type PropertyValue } from './properties.js';
 import * as control from './control-value.js';
+import { type Envelope, LanCrypto, monotonicNsMod40, randomAlphanum } from './encryption.js';
 import { Emitter } from './events.js';
+import { request } from './http.js';
 import { type Logger, silentLogger } from './logger.js';
+import { familyForModel, type PropertyValue, SCHEMAS } from './properties.js';
 
 export interface SimulatorOptions {
   lanipKey: string;
@@ -96,7 +96,10 @@ export class AirConditionerSimulator extends Emitter<SimulatorEvents> {
     if (options.useControlValue) {
       // A plausible powered-on, cooling, 22 °C register.
       let packed = control.update(0, {
-        power: 'ON', workMode: 'COOL', fanSpeed: 'AUTO', temp: 22,
+        power: 'ON',
+        workMode: 'COOL',
+        fanSpeed: 'AUTO',
+        temp: 22,
       });
       packed = control.clearChangeFlags(packed);
       this.#properties.set('t_control_value', packed);
@@ -108,9 +111,13 @@ export class AirConditionerSimulator extends Emitter<SimulatorEvents> {
     return address && typeof address === 'object' ? address.port : this.#options.port;
   }
 
-  get registered(): boolean { return this.#target !== null; }
+  get registered(): boolean {
+    return this.#target !== null;
+  }
 
-  get(property: string): PropertyValue { return this.#properties.get(property) ?? null; }
+  get(property: string): PropertyValue {
+    return this.#properties.get(property) ?? null;
+  }
 
   /** Change a value as if the physical remote had been used. */
   async set(property: string, value: PropertyValue): Promise<void> {
@@ -230,7 +237,10 @@ export class AirConditionerSimulator extends Emitter<SimulatorEvents> {
     const { random_2: random2, time_2: time2 } = response.json();
     this.#crypto = new LanCrypto(this.#options.lanipKey, this.#options.lanipKeyId, 'device');
     this.#crypto.establish({
-      random1, time1, random2, time2,
+      random1,
+      time1,
+      random2,
+      time2,
     });
     this.#updateSeqNo = 0;
     this.emit('keyExchange');

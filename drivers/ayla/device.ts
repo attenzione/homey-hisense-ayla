@@ -1,11 +1,23 @@
 import Homey from 'homey';
 
-import { ProtocolDevice, type DeviceConfig, type PropertyChange } from '#lib/device.js';
-import { FAULT_LABELS, FAULT_PROPERTIES, type PropertyValue } from '#lib/properties.js';
 import type HisenseAylaApp from '#app';
+import { type DeviceConfig, type PropertyChange, ProtocolDevice } from '#lib/device.js';
+import { FAULT_LABELS, FAULT_PROPERTIES, type PropertyValue } from '#lib/properties.js';
 import {
-  BINDINGS, FAN, SWING_AXES, WORK_MODES, fanFromId, fanToId, modeIdFor, readSwing, writeSwing,
-  type Binding, type FanSpec, type MappingContext, type SwingAxes, type SwingDirection,
+  type Binding,
+  BINDINGS,
+  FAN,
+  fanFromId,
+  type FanSpec,
+  fanToId,
+  type MappingContext,
+  modeIdFor,
+  readSwing,
+  SWING_AXES,
+  type SwingAxes,
+  type SwingDirection,
+  WORK_MODES,
+  writeSwing,
 } from './capabilities.js';
 
 /**
@@ -42,7 +54,10 @@ const SLEEP_CAPABILITY: Readonly<Record<string, string | null>> = {
 
 /** Every setting that changes which controls exist, rather than how we connect. */
 const CONTROL_SETTINGS = [
-  ...Object.values(OPTIONAL_CAPABILITIES), ...Object.values(SWING_SETTINGS), 'sleep_mode', 'has_mode_auto',
+  ...Object.values(OPTIONAL_CAPABILITIES),
+  ...Object.values(SWING_SETTINGS),
+  'sleep_mode',
+  'has_mode_auto',
 ];
 
 interface DeviceStore {
@@ -61,7 +76,6 @@ interface DeviceStore {
  * changes become capability values, capability writes become queued commands.
  */
 export default class AylaDevice extends Homey.Device {
-
   #protocol!: ProtocolDevice;
 
   #bindings: Binding[] = [];
@@ -174,7 +188,9 @@ export default class AylaDevice extends Homey.Device {
    */
   async #syncModes(): Promise<void> {
     if (!this.hasCapability('thermostat_mode')) return;
-    interface ModeOptions { values?: { id: string }[] }
+    interface ModeOptions {
+      values?: { id: string }[];
+    }
     const options = (this.getCapabilityOptions('thermostat_mode') ?? {}) as ModeOptions;
     const current = options.values ?? [];
 
@@ -558,5 +574,4 @@ export default class AylaDevice extends Homey.Device {
     if (!fan) return 'auto';
     return fanToId(this.getCapabilityValue('fan_mode'), this.getCapabilityValue('fan_speed'), fan.levels);
   }
-
 }

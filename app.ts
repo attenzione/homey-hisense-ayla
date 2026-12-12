@@ -14,7 +14,6 @@ const SETTING_LOCAL_IP = 'localIp';
  * controller as they initialise.
  */
 export default class HisenseAylaApp extends Homey.App {
-
   controller!: AylaController;
 
   override async onInit(): Promise<void> {
@@ -82,5 +81,4 @@ export default class HisenseAylaApp extends Homey.App {
       this.error(`Could not apply the new settings: ${(err as Error).message}`);
     }
   }
-
 }

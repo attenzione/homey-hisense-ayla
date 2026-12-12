@@ -8,8 +8,8 @@
  */
 
 import http from 'node:http';
-import { KeyIdReplacedError, type Envelope, type KeyExchange } from './encryption.js';
 import type { ProtocolDevice } from './device.js';
+import { type Envelope, type KeyExchange, KeyIdReplacedError } from './encryption.js';
 import { type Logger, silentLogger } from './logger.js';
 
 export const LAN_BASE_PATH = '/local_lan';

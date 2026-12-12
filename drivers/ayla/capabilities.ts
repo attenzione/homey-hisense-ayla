@@ -9,11 +9,16 @@
  * onto `fan_mode` + `fan_speed`). Their pure mappings live here.
  */
 
-import {
-  FanSpeed, FglFanSpeed, SleepMode, VertiSweep, roundHalfToEven,
-  type DeviceFamily, type PropertyValue,
-} from '#lib/properties.js';
 import type { Enum } from '#lib/enum.js';
+import {
+  type DeviceFamily,
+  FanSpeed,
+  FglFanSpeed,
+  type PropertyValue,
+  roundHalfToEven,
+  SleepMode,
+  VertiSweep,
+} from '#lib/properties.js';
 
 export interface MappingContext {
   /** The unit reports temperatures in Fahrenheit. Homey always shows Celsius. */
@@ -260,13 +265,25 @@ export function fanToId(mode: unknown, speed: unknown, levels: readonly string[]
 /** Homey mode id <-> protocol work-mode name, per family. */
 export const WORK_MODES: Readonly<Record<DeviceFamily, Readonly<Record<string, string>>>> = {
   ac: {
-    auto: 'AUTO', cool: 'COOL', heat: 'HEAT', dry: 'DRY', fan: 'FAN',
+    auto: 'AUTO',
+    cool: 'COOL',
+    heat: 'HEAT',
+    dry: 'DRY',
+    fan: 'FAN',
   },
   fgl: {
-    auto: 'AUTO', cool: 'COOL', heat: 'HEAT', dry: 'DRY', fan: 'FAN_ONLY',
+    auto: 'AUTO',
+    cool: 'COOL',
+    heat: 'HEAT',
+    dry: 'DRY',
+    fan: 'FAN_ONLY',
   },
   fglb: {
-    auto: 'AUTO', cool: 'COOL', heat: 'HEAT', dry: 'DRY', fan: 'FAN_ONLY',
+    auto: 'AUTO',
+    cool: 'COOL',
+    heat: 'HEAT',
+    dry: 'DRY',
+    fan: 'FAN_ONLY',
   },
   humidifier: {},
 };

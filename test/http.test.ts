@@ -6,19 +6,21 @@
  * cloud, which makes this stub the one place it is exercised.
  */
 
-import { describe, expect, onTestFinished, test } from 'vitest';
 import http from 'node:http';
-import zlib from 'node:zlib';
 import type { AddressInfo } from 'node:net';
+import zlib from 'node:zlib';
+import { describe, expect, onTestFinished, test } from 'vitest';
 
-import { request, requestJson, HttpError, TimeoutError } from '#lib/http.js';
+import { HttpError, request, requestJson, TimeoutError } from '#lib/http.js';
 
 /** Starts a throwaway server that shuts down when the current test finishes. */
 async function stub(
   handler: (req: http.IncomingMessage, res: http.ServerResponse) => void,
 ): Promise<string> {
   const server = http.createServer(handler);
-  await new Promise<void>((resolve) => { server.listen(0, '127.0.0.1', resolve); });
+  await new Promise<void>((resolve) => {
+    server.listen(0, '127.0.0.1', resolve);
+  });
   onTestFinished(async () => {
     await new Promise<void>((resolve) => {
       server.close(() => resolve());
@@ -56,7 +58,8 @@ describe('the HTTP client', () => {
 
     await expect(requestJson(`${url}/ok`)).resolves.toStrictEqual({ ok: true });
     await expect(requestJson(`${url}/nope`)).rejects.toSatisfy(
-      (error: unknown) => error instanceof HttpError
+      (error: unknown) =>
+        error instanceof HttpError
         && error.status === 401
         && error.body.includes('Unauthorized'),
       'an HttpError carrying both the status and the body',
@@ -84,7 +87,7 @@ describe('the HTTP client', () => {
   });
 
   test('a hanging server times out with a clear error', async () => {
-    const url = await stub(() => { /* never respond */ });
+    const url = await stub(() => {/* never respond */});
     await expect(requestJson(url, { timeoutMs: 100 })).rejects.toThrow(TimeoutError);
   });
 });

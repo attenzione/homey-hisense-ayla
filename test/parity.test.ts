@@ -8,14 +8,12 @@
  * verify.
  */
 
-import { describe, expect, test } from 'vitest';
-import {
-  Encryption, LanCrypto, pad, unpad,
-} from '#lib/encryption.js';
-import * as control from '#lib/control-value.js';
 import { appCredentials } from '#lib/app-registry.js';
-import { SCHEMAS, familyForModel } from '#lib/properties.js';
+import * as control from '#lib/control-value.js';
 import { ProtocolDevice } from '#lib/device.js';
+import { Encryption, LanCrypto, pad, unpad } from '#lib/encryption.js';
+import { familyForModel, SCHEMAS } from '#lib/properties.js';
+import { describe, expect, test } from 'vitest';
 import { fixture } from './helpers.js';
 
 interface Vectors {
@@ -40,8 +38,12 @@ interface Vectors {
     set: Record<string, number>;
   }[];
   appCredentials: Record<string, {
-    appId: string; appSecret: string; region: string;
-    userServer: string; devicesServer: string; tempType: 'C' | 'F';
+    appId: string;
+    appSecret: string;
+    region: string;
+    userServer: string;
+    devicesServer: string;
+    tempType: 'C' | 'F';
   }>;
   properties: {
     families: Record<string, string>;

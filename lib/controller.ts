@@ -6,10 +6,10 @@
  * their devices as they load.
  */
 
-import { LanServer, DEFAULT_PORT, type LanServerOptions } from './lan.js';
-import { Notifier } from './notifier.js';
 import type { ProtocolDevice } from './device.js';
+import { DEFAULT_PORT, LanServer, type LanServerOptions } from './lan.js';
 import { type Logger, prefixed, silentLogger } from './logger.js';
+import { Notifier } from './notifier.js';
 
 /** How often to ask a unit to re-report everything it knows. */
 export const DEFAULT_STATUS_INTERVAL_MS = 600_000;
@@ -58,16 +58,26 @@ export class AylaController {
     this.#notifier = new Notifier({ port, localIp, logger: prefixed(logger, '[keepalive]') });
   }
 
-  get port(): number { return this.#server.port; }
+  get port(): number {
+    return this.#server.port;
+  }
 
   /** The actually bound port; differs from `port` when 0 was requested. */
-  get boundPort(): number | null { return this.#server.address; }
+  get boundPort(): number | null {
+    return this.#server.address;
+  }
 
-  get localIp(): string { return this.#notifier.localIp; }
+  get localIp(): string {
+    return this.#notifier.localIp;
+  }
 
-  get listening(): boolean { return this.#server.listening; }
+  get listening(): boolean {
+    return this.#server.listening;
+  }
 
-  get devices(): ProtocolDevice[] { return [...this.#devices]; }
+  get devices(): ProtocolDevice[] {
+    return [...this.#devices];
+  }
 
   async start(): Promise<void> {
     if (this.#started) return;

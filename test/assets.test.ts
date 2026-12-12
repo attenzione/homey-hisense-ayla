@@ -7,9 +7,9 @@
  * this is the only place that notices.
  */
 
-import { describe, expect, test } from 'vitest';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { describe, expect, test } from 'vitest';
 
 import { repoRoot } from './helpers.js';
 

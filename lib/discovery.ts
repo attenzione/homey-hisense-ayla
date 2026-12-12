@@ -7,7 +7,7 @@
  */
 
 import { appCredentials, type TempType } from './app-registry.js';
-import { requestJson, HttpError } from './http.js';
+import { HttpError, requestJson } from './http.js';
 
 const USER_AGENT = 'Dalvik/2.1.0 (Linux; U; Android 9.0; SM-G850F Build/LRX22G)';
 const TIMEOUT_MS = 15_000;
@@ -79,7 +79,9 @@ export class DiscoveryError extends Error {
   }
 }
 
-interface SignInResponse { access_token: string }
+interface SignInResponse {
+  access_token: string;
+}
 interface AylaDevice {
   device: {
     dsn: string;
@@ -135,7 +137,7 @@ async function signIn(
       throw new DiscoveryError(
         'sign_in_rejected',
         `Sign-in rejected for app code "${app}". Check the email, password and that the app code `
-        + 'matches the mobile app the unit was set up with.',
+          + 'matches the mobile app the unit was set up with.',
         { cause: err, params: { app } },
       );
     }
@@ -181,7 +183,11 @@ export class AylaCloud {
   /** Validates the credentials and returns a session. They are not retained. */
   static async signIn(credentials: DiscoveryCredentials): Promise<AylaCloud> {
     const {
-      appId, appSecret, userServer, devicesServer, tempType,
+      appId,
+      appSecret,
+      userServer,
+      devicesServer,
+      tempType,
     } = appCredentials(credentials.app);
     const accessToken = await signIn(credentials, userServer, appId, appSecret);
     return new AylaCloud(credentials.app, devicesServer, tempType, accessToken);
@@ -218,8 +224,8 @@ export class AylaCloud {
         throw new DiscoveryError(
           'no_mac',
           `The cloud did not report a MAC address for "${data.product_name}" (${data.lan_ip}) and `
-          + 'it could not be resolved locally. Make sure the unit is powered on and on the same '
-          + 'network.',
+            + 'it could not be resolved locally. Make sure the unit is powered on and on the same '
+            + 'network.',
           { params: { name: data.product_name, ip: data.lan_ip } },
         );
       }

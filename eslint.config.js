@@ -1,6 +1,6 @@
 import js from '@eslint/js';
-import tseslint from 'typescript-eslint';
 import homeyApp from 'eslint-plugin-homey-app';
+import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {

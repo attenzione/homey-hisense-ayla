@@ -8,14 +8,12 @@
 
 import { describe, expect, onTestFinished, test } from 'vitest';
 
-import { AylaController } from '#lib/controller.js';
-import { ProtocolDevice, type DeviceConfig } from '#lib/device.js';
-import { AirConditionerSimulator } from '#lib/simulator.js';
-import { PortInUseError } from '#lib/lan.js';
-import {
-  Power, AcWorkMode, FanSpeed, FglOperationMode, Dimmer, EightHeat,
-} from '#lib/properties.js';
 import * as control from '#lib/control-value.js';
+import { AylaController } from '#lib/controller.js';
+import { type DeviceConfig, ProtocolDevice } from '#lib/device.js';
+import { PortInUseError } from '#lib/lan.js';
+import { AcWorkMode, Dimmer, EightHeat, FanSpeed, FglOperationMode, Power } from '#lib/properties.js';
+import { AirConditionerSimulator } from '#lib/simulator.js';
 import { waitFor } from './helpers.js';
 
 const LANIP_KEY = 'PkQaz9mn7pTsu9Rr';
@@ -238,7 +236,9 @@ describe('the protocol against a simulated unit', () => {
   test('a rotated LAN key id is rejected so repair can kick in', async () => {
     const h = await harness({ announceKeyId: LANIP_KEY_ID + 1 });
     let rejectedWith = 0;
-    h.ac.on('keyExchangeRejected', (status) => { rejectedWith = status; });
+    h.ac.on('keyExchangeRejected', (status) => {
+      rejectedWith = status;
+    });
     await waitFor(() => rejectedWith !== 0, { message: 'the key exchange to be rejected' });
     // 404 is the protocol's "re-run discovery" signal.
     expect(rejectedWith).toBe(404);
@@ -300,7 +300,9 @@ describe('the protocol against a simulated unit', () => {
     const h = await harness();
     await waitFor(() => h.device.crypto.established, { message: 'the first key exchange' });
     let exchanges = 0;
-    h.ac.on('keyExchange', () => { exchanges += 1; });
+    h.ac.on('keyExchange', () => {
+      exchanges += 1;
+    });
 
     // Simulate `homey app run` restarting: same device, fresh endpoint.
     h.controller.remove(h.device);

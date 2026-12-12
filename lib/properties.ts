@@ -17,16 +17,35 @@ import { Enum } from './enum.js';
 // --- enums ------------------------------------------------------------------
 
 export const AirFlowState = new Enum({
-  OFF: 0, VERTICAL_ONLY: 1, HORIZONTAL_ONLY: 2, VERTICAL_AND_HORIZONTAL: 3,
+  OFF: 0,
+  VERTICAL_ONLY: 1,
+  HORIZONTAL_ONLY: 2,
+  VERTICAL_AND_HORIZONTAL: 3,
 });
 export const FanSpeed = new Enum({
-  AUTO: 0, LOWER: 5, LOW: 6, MEDIUM: 7, HIGH: 8, HIGHER: 9,
+  AUTO: 0,
+  LOWER: 5,
+  LOW: 6,
+  MEDIUM: 7,
+  HIGH: 8,
+  HIGHER: 9,
 });
 export const VertiSweep = new Enum({
-  SWEEP: 0, AUTO: 1, ANGLE1: 2, ANGLE2: 3, ANGLE3: 4, ANGLE4: 5, ANGLE5: 6, ANGLE6: 7,
+  SWEEP: 0,
+  AUTO: 1,
+  ANGLE1: 2,
+  ANGLE2: 3,
+  ANGLE3: 4,
+  ANGLE4: 5,
+  ANGLE5: 6,
+  ANGLE6: 7,
 });
 export const SleepMode = new Enum({
-  STOP: 0, ONE: 1, TWO: 2, THREE: 3, FOUR: 4,
+  STOP: 0,
+  ONE: 1,
+  TWO: 2,
+  THREE: 3,
+  FOUR: 4,
 });
 export const StateMachine = new Enum({
   FANONLY: 0,
@@ -40,7 +59,11 @@ export const StateMachine = new Enum({
   READONLYSHARED: 8,
 });
 export const AcWorkMode = new Enum({
-  FAN: 0, HEAT: 1, COOL: 2, DRY: 3, AUTO: 4,
+  FAN: 0,
+  HEAT: 1,
+  COOL: 2,
+  DRY: 3,
+  AUTO: 4,
 });
 export const AirFlow = new Enum({ OFF: 0, ON: 1 });
 export const DeviceErrorStatus = new Enum({ NORMALSTATE: 0, FAULTSTATE: 1 });
@@ -59,10 +82,22 @@ export const HumidifierWater = new Enum({ OK: 0, NO_WATER: 1 });
 export const Mist = new Enum({ SMALL: 1, MIDDLE: 2, BIG: 3 });
 export const MistState = new Enum({ OFF: 0, ON: 1 });
 export const FglOperationMode = new Enum({
-  OFF: 0, ON: 1, AUTO: 2, COOL: 3, DRY: 4, FAN_ONLY: 5, FAN: 5, HEAT: 6,
+  OFF: 0,
+  ON: 1,
+  AUTO: 2,
+  COOL: 3,
+  DRY: 4,
+  FAN_ONLY: 5,
+  FAN: 5,
+  HEAT: 6,
 });
 export const FglFanSpeed = new Enum({
-  DIFFUSE: 0, QUIET: 0, LOW: 1, MEDIUM: 2, HIGH: 3, AUTO: 4,
+  DIFFUSE: 0,
+  QUIET: 0,
+  LOW: 1,
+  MEDIUM: 2,
+  HIGH: 3,
+  AUTO: 4,
 });
 export const OutdoorLowNoise = new Enum({ OFF: 0, ON: 1 });
 export const Getprop = new Enum({ OFF: 0, ON: 1 });
@@ -123,24 +158,40 @@ export function roundHalfToEven(value: number): number {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const enumOf = (e: Enum<any>, baseType: AylaBaseType, def: string, readOnly = false): EnumField => ({
-  kind: 'enum', enum: e, baseType, readOnly, default: e.value(def),
+  kind: 'enum',
+  enum: e,
+  baseType,
+  readOnly,
+  default: e.value(def),
 });
 const bool = (readOnly: boolean, def: boolean | null = false): BoolField => ({
-  kind: 'bool', baseType: 'boolean', readOnly, default: def,
+  kind: 'bool',
+  baseType: 'boolean',
+  readOnly,
+  default: def,
 });
 const int = (
   readOnly: boolean,
   def: number | null,
   { scale = 1, precision = 1 }: { scale?: number; precision?: number } = {},
 ): IntField => ({
-  kind: 'int', baseType: 'integer', readOnly, default: def, scale, precision,
+  kind: 'int',
+  baseType: 'integer',
+  readOnly,
+  default: def,
+  scale,
+  precision,
 });
 const float = (
   readOnly: boolean,
   def: number | null,
   options: { baseType?: AylaBaseType; parse?: (raw: unknown) => number } = {},
 ): FloatField => ({
-  kind: 'float', baseType: options.baseType ?? 'decimal', readOnly, default: def, parse: options.parse,
+  kind: 'float',
+  baseType: options.baseType ?? 'decimal',
+  readOnly,
+  default: def,
+  parse: options.parse,
 });
 
 /** FGL units report temperature as (raw - 5000) / 50, snapped to half degrees. */
@@ -154,10 +205,26 @@ const faultFlags = (...names: string[]): Record<string, Field> =>
 
 export const AC_PROPERTIES = {
   ...faultFlags(
-    'f_e_arkgrille', 'f_e_incoiltemp', 'f_e_incom', 'f_e_indisplay', 'f_e_ineeprom',
-    'f_e_inele', 'f_e_infanmotor', 'f_e_inhumidity', 'f_e_inkeys', 'f_e_inlow',
-    'f_e_intemp', 'f_e_invzero', 'f_e_outcoiltemp', 'f_e_outeeprom', 'f_e_outgastemp',
-    'f_e_outmachine2', 'f_e_outmachine', 'f_e_outtemp', 'f_e_outtemplow', 'f_e_push',
+    'f_e_arkgrille',
+    'f_e_incoiltemp',
+    'f_e_incom',
+    'f_e_indisplay',
+    'f_e_ineeprom',
+    'f_e_inele',
+    'f_e_infanmotor',
+    'f_e_inhumidity',
+    'f_e_inkeys',
+    'f_e_inlow',
+    'f_e_intemp',
+    'f_e_invzero',
+    'f_e_outcoiltemp',
+    'f_e_outeeprom',
+    'f_e_outgastemp',
+    'f_e_outmachine2',
+    'f_e_outmachine',
+    'f_e_outtemp',
+    'f_e_outtemplow',
+    'f_e_push',
   ),
   f_electricity: int(true, 100),
   f_filterclean: bool(true),

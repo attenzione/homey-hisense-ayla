@@ -7,9 +7,9 @@
  * turns a Homey button press into an immediate reaction.
  */
 
-import { LAN_BASE_PATH } from './lan.js';
-import { request } from './http.js';
 import type { ProtocolDevice } from './device.js';
+import { request } from './http.js';
+import { LAN_BASE_PATH } from './lan.js';
 import { type Logger, silentLogger } from './logger.js';
 
 /**
@@ -107,9 +107,13 @@ export class Notifier {
     this.#logger = logger;
   }
 
-  get localIp(): string { return this.#localIp; }
+  get localIp(): string {
+    return this.#localIp;
+  }
 
-  get port(): number { return this.#port; }
+  get port(): number {
+    return this.#port;
+  }
 
   /** Re-target the announcements, e.g. after the port setting changed. */
   reconfigure({ port, localIp }: { port?: number; localIp?: string }): void {
@@ -243,7 +247,7 @@ export class Notifier {
       let response = null;
       // local_reg is idempotent, so a reset connection is worth retrying with a
       // little breathing room instead of surrendering the session.
-      for (let attempt = 0; ; attempt++) {
+      for (let attempt = 0;; attempt++) {
         try {
           response = await send();
           break;

@@ -10,18 +10,16 @@
  *   - whether power is a separate property that has to be coupled to the mode
  */
 
+import * as control from './control-value.js';
+import { type Envelope, type KeyExchange, type KeyExchangeReply, LanCrypto, randomAlphanum } from './encryption.js';
 import { Emitter } from './events.js';
 import {
-  LanCrypto, randomAlphanum, type Envelope, type KeyExchange, type KeyExchangeReply,
-} from './encryption.js';
-import * as control from './control-value.js';
-import {
-  SCHEMAS,
-  familyForModel,
   type DeviceFamily,
+  familyForModel,
   type Field,
   type PropertySchema,
   type PropertyValue,
+  SCHEMAS,
 } from './properties.js';
 
 import type { TempType } from './app-registry.js';
@@ -180,7 +178,9 @@ export class ProtocolDevice extends Emitter<DeviceEvents> {
     this.#properties = this.schema.defaults();
   }
 
-  get ip(): string { return this.config.ip; }
+  get ip(): string {
+    return this.config.ip;
+  }
 
   /** Where to POST local_reg. Distinct from `ip`, which identifies inbound requests. */
   get baseUrl(): string {
@@ -188,12 +188,18 @@ export class ProtocolDevice extends Emitter<DeviceEvents> {
     return port === 80 ? `http://${this.config.ip}` : `http://${this.config.ip}:${port}`;
   }
 
-  get mac(): string { return this.config.mac; }
+  get mac(): string {
+    return this.config.mac;
+  }
 
-  get isFahrenheit(): boolean { return this.config.tempType === 'F'; }
+  get isFahrenheit(): boolean {
+    return this.config.tempType === 'F';
+  }
 
   /** Unknown counts as unavailable: nothing has answered for this unit yet. */
-  get available(): boolean { return this.#available ?? false; }
+  get available(): boolean {
+    return this.#available ?? false;
+  }
 
   set available(value: boolean) {
     if (this.#available === value) return;
@@ -201,7 +207,9 @@ export class ProtocolDevice extends Emitter<DeviceEvents> {
     this.emit('availability', value);
   }
 
-  get queueSize(): number { return this.#queue.length; }
+  get queueSize(): number {
+    return this.#queue.length;
+  }
 
   /** True once the unit reported a packed control register. */
   get usesControlValue(): boolean {
@@ -239,7 +247,10 @@ export class ProtocolDevice extends Emitter<DeviceEvents> {
       }
     }
     this.emit('property', {
-      property, value, previous, changed,
+      property,
+      value,
+      previous,
+      changed,
     });
   }
 
@@ -284,9 +295,13 @@ export class ProtocolDevice extends Emitter<DeviceEvents> {
     return reply;
   }
 
-  encrypt(data: unknown): Envelope { return this.crypto.encryptAndSign(data); }
+  encrypt(data: unknown): Envelope {
+    return this.crypto.encryptAndSign(data);
+  }
 
-  decrypt<T>(envelope: Envelope): T { return this.crypto.decryptAndValidate<T>(envelope); }
+  decrypt<T>(envelope: Envelope): T {
+    return this.crypto.decryptAndValidate<T>(envelope);
+  }
 
   // --- command queue --------------------------------------------------------
 
@@ -301,7 +316,10 @@ export class ProtocolDevice extends Emitter<DeviceEvents> {
   #enqueue(payload: CommandPayload, priority: number, onSent?: () => void): void {
     this.#queueSequence += 1;
     this.#queue.push({
-      priority, sequence: this.#queueSequence, payload, onSent,
+      priority,
+      sequence: this.#queueSequence,
+      payload,
+      onSent,
     });
     // Stable order: priority first, then FIFO within a priority.
     this.#queue.sort((a, b) => a.priority - b.priority || a.sequence - b.sequence);
@@ -332,7 +350,10 @@ export class ProtocolDevice extends Emitter<DeviceEvents> {
     // Turbo overrides the comfort settings; keep our state in step.
     if (this.family === 'ac' && property === 't_temp_heatcold' && String(value).toUpperCase() === 'ON') {
       const extras = [
-        ['t_fan_speed', 'AUTO'], ['t_fan_mute', 'OFF'], ['t_sleep', 'STOP'], ['t_temp_eight', 'OFF'],
+        ['t_fan_speed', 'AUTO'],
+        ['t_fan_mute', 'OFF'],
+        ['t_sleep', 'STOP'],
+        ['t_temp_eight', 'OFF'],
       ] as const;
       for (const [extra, extraValue] of extras) this.#queueRouted(extra, extraValue);
     }
@@ -347,9 +368,11 @@ export class ProtocolDevice extends Emitter<DeviceEvents> {
     // have no slot in it. Refusing to send them would leave those controls
     // permanently broken on register-driven units, so they go out as plain
     // property writes — which is what the unit's own remote manages.
-    if (this.usesControlValue
+    if (
+      this.usesControlValue
       && !CONTROL_VALUE_EXEMPT.has(property)
-      && control.PROPERTY_TO_FIELD[property]) {
+      && control.PROPERTY_TO_FIELD[property]
+    ) {
       this.#queueViaControlValue(property, value);
       return;
     }
