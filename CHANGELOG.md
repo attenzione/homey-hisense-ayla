@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.2.1] - 2026-12-12
+
+- feat: show a Hisense wall unit on a white background when adding an air conditioner (#21)
+
 ## [0.2.0] - 2026-12-12
 
 - chore: get the app ready for the Homey App Store (#19)
