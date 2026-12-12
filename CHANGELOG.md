@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.2.0] - 2026-12-12
+
+- chore: get the app ready for the Homey App Store (#19)
+- build: write Markdown one line per paragraph, and have dprint unwrap it (#18)
+- feat: refresh the app's artwork with Hisense branding (#17)
+- feat: pick the fan speed from the unit's own steps instead of a percentage slider (#16)
+- feat: give the device tile one power toggle and a button with its own icon for every other switch (#15)
+- refactor!: name the custom capabilities `ayla_*` instead of `ac_*` (#15)
+- chore: update @types/node (22.20.7 → 22.20.8) (#14)
+- chore: update typescript-eslint (8.74.0 → 8.75.0) (#12)
+
 ## [0.1.0] - 2026-12-12
 
 - build: adopt shipitto for changelog fragments, pull requests and releases (#11)

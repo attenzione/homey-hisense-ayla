@@ -1,6 +1,6 @@
 {
   "id": "in.semar.hisense-ayla",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "compatibility": ">=12.11.0",
   "sdk": 3,
   "runtime": "nodejs",
