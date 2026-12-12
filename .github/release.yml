@@ -1,0 +1,23 @@
+# How GitHub writes the description of a release from the pull requests merged since the last one.
+# The release pull request itself is left out, and the rest is grouped by label.
+
+changelog:
+  exclude:
+    labels:
+      - release
+  categories:
+    - title: Features
+      labels:
+        - enhancement
+    - title: Fixes
+      labels:
+        - bug
+    - title: Documentation
+      labels:
+        - documentation
+    - title: Dependencies
+      labels:
+        - dependencies
+    - title: Other changes
+      labels:
+        - "*"

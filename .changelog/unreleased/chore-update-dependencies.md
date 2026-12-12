@@ -1,0 +1,8 @@
+- chore: update dependencies (7)
+  - @types/homey (0.3.12 → 1.8.4)
+  - @types/node (22.20.1 → 22.20.7)
+  - eslint (10.8.1 → 10.16.0)
+  - eslint-plugin-homey-app (2.0.0 → 3.0.0)
+  - homey (4.4.2 → 4.6.4)
+  - typescript-eslint (8.67.0 → 8.74.0)
+  - vitest (4.1.10 → 5.1.2)

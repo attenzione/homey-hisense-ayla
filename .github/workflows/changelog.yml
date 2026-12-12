@@ -1,0 +1,24 @@
+name: Changelog
+
+# Fails a pull request that adds no fragment under .changelog/unreleased/, and checks the ones it
+# adds. A release/ branch and a pull request labelled `no-changelog` need no fragment. It also
+# fails a pull request whose title does not start with a type, such as "fix: ", because a squash
+# merge makes the title the commit subject. A draft is not checked.
+#
+# The label types are listed so that adding or removing that label runs the check again, and
+# `edited` so that a changed title does.
+
+on:
+  pull_request:
+    types:
+      - edited
+      - labeled
+      - opened
+      - ready_for_review
+      - reopened
+      - synchronize
+      - unlabeled
+
+jobs:
+  changelog:
+    uses: attenzione/shipitto/.github/workflows/changelog.yml@v1

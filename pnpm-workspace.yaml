@@ -11,3 +11,12 @@ allowBuilds:
   protobufjs: false
   sharp: false
   ssh2: false
+
+# shipitto's agent skills (commit, pull-request, release-it …), linked on every install.
+permissions:
+  "@attenzione/shipitto":
+    skills: true
+# Where pnpm links the skills that packages provide, for Claude Code to read.
+skills:
+  dirs:
+    - .claude/skills

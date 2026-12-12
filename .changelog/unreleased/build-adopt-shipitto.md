@@ -1,0 +1,4 @@
+- build: adopt shipitto for changelog fragments, pull requests and releases
+  - update pnpm (11.22.0 → 12.29.0), which links shipitto's agent skills
+  - keep Claude Code's local files out of git
+  - the hand-written changelog moves to `.changelog/archive/`

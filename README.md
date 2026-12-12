@@ -110,6 +110,9 @@ curves, a per-device setting for units whose remote only has a single Sleep
 button, and a firmware quirk that makes Quiet and Sleep cancel each other. All
 of it, including what was ruled out, is in [docs/sleep-mode.md](docs/sleep-mode.md).
 
+Known issues, the parts not yet tested on hardware, and what the app leaves out on
+purpose are in [docs/limitations.md](docs/limitations.md).
+
 ## Development
 
 TypeScript, native ESM, no runtime dependencies. pnpm is the package manager;
