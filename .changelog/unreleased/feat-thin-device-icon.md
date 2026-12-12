@@ -1,0 +1,4 @@
+- feat: refresh the app's artwork with Hisense branding
+  - the device and app icon is a thin outline with the Hisense wordmark and five thin airflow lines, matching the line weight of other Homey icons
+  - the App Store and device pictures show a Hisense wall unit
+  - drop the generic source artwork the old pictures were rendered from
