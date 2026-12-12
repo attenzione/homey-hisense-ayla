@@ -1,0 +1,2 @@
+- chore: add a funding file, so the repository shows GitHub's Sponsor button (#7)
+  - GitHub Sponsors and Ko-fi

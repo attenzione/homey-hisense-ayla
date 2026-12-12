@@ -1,3 +1,3 @@
-- ci: check every push to main and every pull request that is ready for review
+- ci: check every push to main and every pull request that is ready for review (#11)
   - format check, lint, build, typecheck, tests and `homey app validate --level publish`
   - a draft is not checked: marking it ready for review starts the run

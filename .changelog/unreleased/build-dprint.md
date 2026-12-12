@@ -1,2 +1,0 @@
-- build: format the repository with dprint, and check the formatting in CI
-  - a markdownlint config lets editors flag Markdown problems

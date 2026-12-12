@@ -1,4 +1,4 @@
-- chore: update GitHub Actions (3)
+- chore: update GitHub Actions (3) (#3)
   - actions/checkout (4 → 7)
   - actions/setup-node (4 → 7)
   - pnpm/action-setup (4 → 6)
