@@ -75,7 +75,7 @@ knows which app the unit belongs to, so it only asks for the credentials.
 | Target temperature                | `t_temp`                                             | Always shown in °C; converted for Fahrenheit units                     |
 | Measured temperature              | `f_temp_in`                                          |                                                                        |
 | Humidity                          | `f_humidity`                                         | If the unit reports it                                                 |
-| Fan speed                         | `t_fan_speed`                                        | Standard `fan_mode` (auto/manual) + `fan_speed` slider                 |
+| Fan speed                         | `t_fan_speed`                                        | Standard `fan_mode`, widened to auto and the unit's speed steps        |
 | Swing                             | `t_fan_power`, `t_fan_leftright`                     | Swing button + standard `swing_mode` (vertical, horizontal, both)      |
 | Louvre angle                      | `t_swing_angle`                                      | sweep, auto, angle 1–6                                                 |
 | Turbo                             | `t_temp_heatcold`                                    | Button                                                                 |

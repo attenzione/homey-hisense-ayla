@@ -6,7 +6,7 @@
  * not fit one property to one capability, so device.ts handles them directly:
  * power and mode (two properties, coupled on the units), swing (two axis
  * properties onto `ayla_swing` + `swing_mode`) and fan speed (one property
- * onto `fan_mode` + `fan_speed`). Their pure mappings live here.
+ * onto the widened `fan_mode` picker). Their pure mappings live here.
  */
 
 import type { Enum } from '#lib/enum.js';
@@ -209,9 +209,7 @@ export function writeSwing(on: boolean, direction: SwingDirection): { vertical: 
   };
 }
 
-// --- fan: one speed enum onto `fan_mode` + `fan_speed` ----------------------
-
-export type FanMode = 'auto' | 'on';
+// --- fan: one speed enum onto the widened `fan_mode` picker -----------------
 
 export interface FanSpec {
   property: string;
@@ -238,29 +236,8 @@ export const FAN: Readonly<Record<DeviceFamily, FanSpec | undefined>> = {
   humidifier: undefined,
 };
 
-/**
- * A named speed as Homey's standard pair: level i of n becomes (i + 1) / n, so
- * the fastest is always 1. Auto carries no speed; `fan_speed` keeps the last
- * manual one.
- */
-export function fanFromId(id: string, levels: readonly string[]): { mode: FanMode; speed?: number } | undefined {
-  if (id === 'auto') return { mode: 'auto' };
-  const index = levels.indexOf(id);
-  if (index < 0) return undefined;
-  return { mode: 'on', speed: (index + 1) / levels.length };
-}
-
-/**
- * The reverse, snapping any slider position to the nearest level — the bottom
- * of the slider included, since an AC fan cannot be stopped on its own. With no
- * speed known yet, manual starts at medium.
- */
-export function fanToId(mode: unknown, speed: unknown, levels: readonly string[]): string {
-  if (mode !== 'on') return 'auto';
-  if (typeof speed !== 'number') return levels.includes('medium') ? 'medium' : levels[0]!;
-  const index = Math.round(speed * levels.length) - 1;
-  return levels[Math.min(Math.max(index, 0), levels.length - 1)]!;
-}
+/** The `fan_mode` values a family offers: auto, then its speeds, slowest first. */
+export const fanValues = (fan: FanSpec): string[] => ['auto', ...fan.levels];
 
 /** Homey mode id <-> protocol work-mode name, per family. */
 export const WORK_MODES: Readonly<Record<DeviceFamily, Readonly<Record<string, string>>>> = {

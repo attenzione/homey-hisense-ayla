@@ -7,9 +7,8 @@ import {
   type Binding,
   BINDINGS,
   FAN,
-  fanFromId,
   type FanSpec,
-  fanToId,
+  fanValues,
   type MappingContext,
   modeIdFor,
   readSwing,
@@ -144,7 +143,6 @@ export default class AylaDevice extends Homey.Device {
     for (const binding of this.#bindings) supported.add(binding.capability);
     if (this.#fan) {
       supported.add('fan_mode');
-      supported.add('fan_speed');
     }
     const axes = this.#swingAxes();
     if (axes.length > 0) supported.add('ayla_swing');
@@ -176,41 +174,49 @@ export default class AylaDevice extends Homey.Device {
     }
     if (removed.length > 0) this.log(`Capabilities this model lacks, removed: ${removed.join(', ')}`);
     if (added.length > 0) this.log(`Capabilities added: ${added.join(', ')}`);
-    await this.#syncModes();
+    await this.#syncPickers();
   }
 
   /**
-   * Trim the mode picker to the modes this unit really has.
+   * Trim the widened pickers to the values this unit really has.
    *
-   * `thermostat_mode` is widened to six values for air conditioners, but not
-   * every unit implements Auto/Smart — one that does not quietly cools instead,
-   * so offering it is worse than hiding it.
+   * `thermostat_mode` is widened to six modes, but not every unit implements
+   * Auto/Smart — one that does not quietly cools instead, so offering it is
+   * worse than hiding it. `fan_mode` is widened to the speeds of the largest
+   * family; Fujitsu units have one speed fewer.
    */
-  async #syncModes(): Promise<void> {
-    if (!this.hasCapability('thermostat_mode')) return;
-    interface ModeOptions {
+  async #syncPickers(): Promise<void> {
+    const hasAuto = this.getSetting('has_mode_auto') !== false;
+    await this.#trimPicker('thermostat_mode', (id) => id !== 'auto' || hasAuto);
+    const fan = this.#fan;
+    if (fan) {
+      const speeds = fanValues(fan);
+      await this.#trimPicker('fan_mode', (id) => speeds.includes(id));
+    }
+  }
+
+  /**
+   * The full list comes from the driver manifest, not from the device's own
+   * options: those are what an earlier trim, or an earlier app version, left
+   * behind, so a value could never come back from them.
+   */
+  async #trimPicker(capability: string, keep: (id: string) => boolean): Promise<void> {
+    if (!this.hasCapability(capability)) return;
+    interface PickerOptions {
       values?: { id: string }[];
     }
-    const options = (this.getCapabilityOptions('thermostat_mode') ?? {}) as ModeOptions;
-    const current = options.values ?? [];
+    const manifest = this.driver.manifest.capabilitiesOptions as Record<string, PickerOptions> | undefined;
+    const all = manifest?.[capability]?.values ?? [];
+    if (all.length === 0) return;
 
-    // Remember the manifest's full list the first time, because filtering is
-    // destructive: without a baseline a mode could never be restored after the
-    // owner switched it back on.
-    let all = this.getStoreValue('modeValues') as { id: string }[] | null;
-    if (!all || all.length === 0) {
-      if (current.length === 0) return;
-      all = current;
-      await this.setStoreValue('modeValues', all);
-    }
+    const options = (this.getCapabilityOptions(capability) ?? {}) as PickerOptions;
+    const wanted = all.filter((value) => keep(value.id));
+    const current = (options.values ?? []).map((value) => value.id).join();
+    if (current === wanted.map((value) => value.id).join()) return;
 
-    const hasAuto = this.getSetting('has_mode_auto') !== false;
-    const wanted = all.filter((value) => value.id !== 'auto' || hasAuto);
-    if (wanted.length === current.length) return;
-
-    await this.setCapabilityOptions('thermostat_mode', { ...options, values: wanted })
+    await this.setCapabilityOptions(capability, { ...options, values: wanted })
       .catch((err: unknown) => this.error(err));
-    this.log(`Mode picker: ${wanted.map((value) => value.id).join(', ')}`);
+    this.log(`${capability} picker: ${wanted.map((value) => value.id).join(', ')}`);
   }
 
   /**
@@ -368,19 +374,17 @@ export default class AylaDevice extends Homey.Device {
   }
 
   /**
-   * Mirrors the speed enum onto `fan_mode` and `fan_speed`, and fires the app's
-   * named-speed trigger, which the standard pair cannot express.
+   * Mirrors the speed enum onto the `fan_mode` picker, and fires the app's
+   * named-speed trigger: the standard card only offers the stock values.
    */
   async #syncFan(): Promise<void> {
     const fan = this.#fan;
     if (!fan) return;
     const id = fan.codec.read(this.#protocol.get(fan.property));
-    const state = id === undefined ? undefined : fanFromId(id, fan.levels);
-    if (!state) return;
+    if (id === undefined || !fanValues(fan).includes(id)) return;
 
     const previous = this.currentFanSpeedId();
-    await this.#set('fan_mode', state.mode);
-    if (state.speed !== undefined) await this.#set('fan_speed', state.speed);
+    await this.#set('fan_mode', id);
     if (id !== previous) await this.#trigger('fan_speed_changed', { speed: id });
   }
 
@@ -449,15 +453,8 @@ export default class AylaDevice extends Homey.Device {
 
     this.#onCapability('thermostat_mode', (value: string) => this.setWorkMode(value));
 
-    const fan = this.#fan;
-    if (fan && this.hasCapability('fan_speed')) {
-      // Moving the slider means a manual speed, whatever the mode was.
-      this.#onCapability('fan_speed', (value: number) => this.setFanSpeed(fanToId('on', value, fan.levels)));
-    }
-    if (fan && this.hasCapability('fan_mode')) {
-      this.#onCapability('fan_mode', (value: string) => (
-        this.setFanSpeed(fanToId(value, this.getCapabilityValue('fan_speed'), fan.levels))
-      ));
+    if (this.#fan && this.hasCapability('fan_mode')) {
+      this.#onCapability('fan_mode', (value: string) => this.setFanSpeed(value));
     }
 
     if (this.hasCapability('ayla_swing')) {
@@ -546,7 +543,10 @@ export default class AylaDevice extends Homey.Device {
   /** Flow action: set a named fan speed, or auto. */
   async setFanSpeed(id: string): Promise<void> {
     const fan = this.#fan;
-    if (!fan) throw new Error(this.homey.__('device.unsupported_capability', { capability: 'fan_speed' }));
+    if (!fan) throw new Error(this.homey.__('device.unsupported_capability', { capability: 'fan_mode' }));
+    if (!fanValues(fan).includes(id)) {
+      throw new Error(this.homey.__('device.unsupported_capability', { capability: `fan speed ${id}` }));
+    }
     this.#protocol.queueCommand(fan.property, fan.codec.write(id));
   }
 
@@ -579,8 +579,6 @@ export default class AylaDevice extends Homey.Device {
   }
 
   currentFanSpeedId(): string {
-    const fan = this.#fan;
-    if (!fan) return 'auto';
-    return fanToId(this.getCapabilityValue('fan_mode'), this.getCapabilityValue('fan_speed'), fan.levels);
+    return (this.getCapabilityValue('fan_mode') as string | null) ?? 'auto';
   }
 }
