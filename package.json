@@ -1,22 +1,19 @@
 {
   "name": "homey-hisense-ayla",
   "version": "0.1.0",
+  "private": true,
   "description": "Homey app for HiSense / Ayla LAN air conditioners (AEH-W4B1, AEH-W4E1) and Fujitsu FGLair units.",
+  "license": "GPL-3.0-or-later",
   "type": "module",
   "imports": {
     "#lib/*": "./lib/*",
     "#drivers/*": "./drivers/*",
     "#app": "./app.js"
   },
-  "license": "GPL-3.0-or-later",
-  "private": true,
-  "packageManager": "pnpm@11.22.0",
-  "engines": {
-    "node": ">=22",
-    "pnpm": ">=11"
-  },
   "scripts": {
     "build": "tsc",
+    "format": "dprint fmt",
+    "format:check": "dprint check",
     "lint": "eslint .",
     "validate": "homey app validate --level publish",
     "test": "vitest run",
@@ -24,14 +21,24 @@
     "typecheck": "tsc -p tsconfig.dev.json"
   },
   "devDependencies": {
+    "@dprint/json": "^0.28.3",
+    "@dprint/markdown": "^0.31.1",
+    "@dprint/typescript": "^0.104.1",
     "@eslint/js": "^10.0.1",
     "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.4",
     "@types/node": "^22.20.7",
+    "dprint": "^0.66.3",
+    "dprint-plugin-yaml": "^0.6.0",
     "eslint": "^10.16.0",
     "eslint-plugin-homey-app": "^3.0.0",
     "homey": "^4.6.4",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=11"
   }
 }

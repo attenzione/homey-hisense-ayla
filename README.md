@@ -119,10 +119,12 @@ step in front of `pnpm test`.
 
 ```bash
 pnpm install
-pnpm test          # vitest: parity + end-to-end tests
+pnpm test             # vitest: parity + end-to-end tests
 pnpm run test:watch
-pnpm run typecheck # tsc over app, lib, drivers and tests
-pnpm run build     # tsc into .homeybuild/
+pnpm run typecheck    # tsc over app, lib, drivers and tests
+pnpm run format       # dprint fmt: formats TypeScript, JSON, Markdown and YAML in place
+pnpm run format:check # dprint check: reports unformatted files, changes nothing (CI runs it)
+pnpm run build        # tsc into .homeybuild/
 homey app validate --level publish
 homey app run
 ```

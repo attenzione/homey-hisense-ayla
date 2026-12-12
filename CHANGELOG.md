@@ -58,8 +58,9 @@ Self-Hosted Server running Homey 12.11.0 or later.
   and re-keying after a restart without hardware. `test/parity.test.ts` checks
   key derivation, encryption, signatures, the register bit layout, property
   tables and command payloads byte for byte against captured vectors in
-  `test/fixtures/wire-vectors.json`. GitHub Actions runs lint, build, typecheck,
-  tests and `homey app validate --level publish` on every push and pull request.
+  `test/fixtures/wire-vectors.json`. GitHub Actions runs the dprint format
+  check, lint, build, typecheck, tests and `homey app validate --level publish`
+  on every push and pull request.
 
 ### Known issues
 
