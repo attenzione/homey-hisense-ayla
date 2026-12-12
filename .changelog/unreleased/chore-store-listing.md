@@ -1,0 +1,5 @@
+- chore: get the app ready for the Homey App Store
+  - name the app "Hisense Air Conditioner", without "(LAN)", and spell Hisense the way the brand does
+  - show GitHub Sponsors and PayPal donate links on the app's store page
+  - add a NOTICE with the credit to the projects the app was ported from, where its artwork comes from, the trademark disclaimer and the Material Symbols licence
+  - leave the README and local agent files out of the published app

@@ -1,4 +1,4 @@
-Control HiSense and Ayla air conditioners entirely over your local network.
+Control Hisense and Ayla air conditioners entirely over your local network.
 
 Works with AEH-W4B1 and AEH-W4E1 WiFi modules, Fujitsu FGLair units and the many
 rebrands built on the same Ayla platform: Beko, Westinghouse, Winia, Tornado,

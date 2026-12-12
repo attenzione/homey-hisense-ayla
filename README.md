@@ -1,6 +1,6 @@
 # Hisense / Ayla Air Conditioner for Homey
 
-Control HiSense air conditioners with **AEH-W4B1** or **AEH-W4E1** WiFi modules — plus Fujitsu FGLair units and other Ayla-based rebrands — entirely over your local network from Homey Pro or a Homey Self-Hosted Server.
+Control Hisense air conditioners with **AEH-W4B1** or **AEH-W4E1** WiFi modules — plus Fujitsu FGLair units and other Ayla-based rebrands — entirely over your local network from Homey Pro or a Homey Self-Hosted Server.
 
 The app speaks the reverse-engineered **Ayla Networks LAN protocol**. After a one-time cloud sign-in to read each unit's local key, the air conditioner never has to reach the internet again.
 
@@ -31,7 +31,7 @@ Devices are matched by **source IP**, so give each unit a static address or a DH
 ## Setup
 
 1. Set the unit up in its own mobile app first and connect it to your network.
-2. In Homey: **Add device → Hisense Air Conditioner (LAN) → Air Conditioner**.
+2. In Homey: **Add device → Hisense Air Conditioner → Air Conditioner**.
 3. Choose one of:
    - **Find my units automatically** — pick the mobile app you used, then sign in on Homey's standard login screen. Sign-in is checked immediately; the per-unit key fetch runs behind a loading screen. The credentials are used once and never stored.
    - **Enter the LAN key myself** — if you already know `lanip_key` and `lanip_key_id`.
@@ -102,9 +102,7 @@ homey app run
 
 ### Artwork
 
-The six store PNGs are committed at the exact sizes Homey checks. Both tile sets are framed out of one master image, `assets/source/app-tile.png`, so they can be re-rendered from a single source rather than edited by hand.
-
-All artwork must be original. Manufacturer logos and app icons belong to their owners, and this app is not affiliated with any of them.
+The six store PNGs are committed at the exact sizes Homey checks. [NOTICE](NOTICE) records where each piece of artwork comes from and under which terms; update it when the artwork changes.
 
 ## Credits and licence
 
