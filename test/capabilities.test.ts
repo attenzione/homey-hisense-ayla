@@ -10,11 +10,21 @@
 
 import { describe, expect, test } from 'vitest';
 
-import { SCHEMAS, FglOperationMode, AcWorkMode, type DeviceFamily, type Field } from '#lib/properties.js';
 import {
-  BINDINGS, FAN, SWING_AXES, WORK_MODES, fanFromId, fanToId, modeIdFor, readSwing, toCelsius, toFahrenheit,
-  writeSwing, type MappingContext,
+  BINDINGS,
+  FAN,
+  fanFromId,
+  fanToId,
+  type MappingContext,
+  modeIdFor,
+  readSwing,
+  SWING_AXES,
+  toCelsius,
+  toFahrenheit,
+  WORK_MODES,
+  writeSwing,
 } from '#drivers/ayla/capabilities.js';
+import { AcWorkMode, type DeviceFamily, FglOperationMode, type Field, SCHEMAS } from '#lib/properties.js';
 import { repoJson } from './helpers.js';
 
 const FAMILIES = ['ac', 'fgl', 'fglb'] as const satisfies readonly DeviceFamily[];

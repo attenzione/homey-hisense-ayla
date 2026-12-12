@@ -4,6 +4,7 @@
 test/
 docs/
 assets/source/
+dprint.jsonc
 eslint.config.js
 vitest.config.ts
 tsconfig.dev.json

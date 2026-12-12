@@ -9,11 +9,11 @@
  * unwired if anything throws on the way.
  */
 
-import { describe, expect, test } from 'vitest';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { describe, expect, test } from 'vitest';
 
-import { repoRoot, repoJson } from './helpers.js';
+import { repoJson, repoRoot } from './helpers.js';
 
 const PAIR_DIR = join(repoRoot(), 'drivers/ayla/pair');
 const views = readdirSync(PAIR_DIR).filter((name) => name.endsWith('.html'));
@@ -78,10 +78,11 @@ describe('the pairing views', () => {
 
   test('every data-i18n key exists in the locale file', () => {
     const locale = repoJson<Record<string, unknown>>('locales/en.json');
-    const lookup = (path: string): unknown => path.split('.').reduce<unknown>(
-      (node, part) => (node && typeof node === 'object' ? (node as Record<string, unknown>)[part] : undefined),
-      locale,
-    );
+    const lookup = (path: string): unknown =>
+      path.split('.').reduce<unknown>(
+        (node, part) => (node && typeof node === 'object' ? (node as Record<string, unknown>)[part] : undefined),
+        locale,
+      );
 
     for (const view of views) {
       for (const match of source(view).matchAll(/data-i18n="([^"]+)"/g)) {

@@ -42,8 +42,10 @@ export class KeyIdReplacedError extends Error {
   readonly newId: number;
 
   constructor(oldId: number, newId: number) {
-    super(`The key_id has been replaced! Old ID was ${oldId}; new ID is ${newId}. `
-      + 'Re-run discovery to fetch the new LAN key.');
+    super(
+      `The key_id has been replaced! Old ID was ${oldId}; new ID is ${newId}. `
+        + 'Re-run discovery to fetch the new LAN key.',
+    );
     this.name = 'KeyIdReplacedError';
     this.oldId = oldId;
     this.newId = newId;
@@ -177,7 +179,10 @@ export class LanCrypto {
     this.lanipKeyId = Number(lanipKeyId);
     this.role = role;
     this.establish({
-      random1: '', time1: 0, random2: '', time2: 0,
+      random1: '',
+      time1: 0,
+      random2: '',
+      time2: 0,
     });
   }
 
@@ -206,7 +211,10 @@ export class LanCrypto {
 
   /** Rebuild the session from known values (the device side, tests, replays). */
   establish({
-    random1, time1, random2, time2,
+    random1,
+    time1,
+    random2,
+    time2,
   }: SessionParams): void {
     this.random1 = random1;
     this.time1 = time1;

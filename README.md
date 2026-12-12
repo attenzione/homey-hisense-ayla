@@ -68,21 +68,21 @@ knows which app the unit belongs to, so it only asks for the credentials.
 
 ## What you get
 
-| Capability                               | Property                                                                | Notes                                                                  |
-| ---------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| On/off                                   | `t_power`                                                               |                                                                        |
-| Mode                                     | `t_work_mode`                                                           | Standard `thermostat_mode`, widened to off, auto, cool, heat, dry, fan |
-| Target temperature                       | `t_temp`                                                                | Always shown in °C; converted for Fahrenheit units                     |
-| Measured temperature                     | `f_temp_in`                                                             |                                                                        |
-| Humidity                                 | `f_humidity`                                                            | If the unit reports it                                                 |
-| Fan speed                                | `t_fan_speed`                                                           | Standard `fan_mode` (auto/manual) + `fan_speed` slider                 |
-| Swing                                    | `t_fan_power`, `t_fan_leftright`                                        | Standard `oscillating` + `swing_mode` (vertical, horizontal, both)     |
-| Louvre angle                             | `t_swing_angle`                                                         | sweep, auto, angle 1–6                                                 |
-| Turbo                                    | `t_temp_heatcold`                                                       | Standard `power_boost`                                                 |
-| Quiet, Eco, 8 °C heating, Display        | `t_fan_mute`, `t_eco`, `t_temp_eight`, `t_backlight`                    |                                                                        |
-| Sleep mode                               | `t_sleep`                                                               | Off, or one of four profiles — see below                               |
-| Filter alarm                             | `f_filterclean`                                                         |                                                                        |
-| Fault alarm                              | `f_e_*`                                                                 | Plus a Flow trigger carrying the fault name                            |
+| Capability                        | Property                                             | Notes                                                                  |
+| --------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------- |
+| On/off                            | `t_power`                                            |                                                                        |
+| Mode                              | `t_work_mode`                                        | Standard `thermostat_mode`, widened to off, auto, cool, heat, dry, fan |
+| Target temperature                | `t_temp`                                             | Always shown in °C; converted for Fahrenheit units                     |
+| Measured temperature              | `f_temp_in`                                          |                                                                        |
+| Humidity                          | `f_humidity`                                         | If the unit reports it                                                 |
+| Fan speed                         | `t_fan_speed`                                        | Standard `fan_mode` (auto/manual) + `fan_speed` slider                 |
+| Swing                             | `t_fan_power`, `t_fan_leftright`                     | Standard `oscillating` + `swing_mode` (vertical, horizontal, both)     |
+| Louvre angle                      | `t_swing_angle`                                      | sweep, auto, angle 1–6                                                 |
+| Turbo                             | `t_temp_heatcold`                                    | Standard `power_boost`                                                 |
+| Quiet, Eco, 8 °C heating, Display | `t_fan_mute`, `t_eco`, `t_temp_eight`, `t_backlight` |                                                                        |
+| Sleep mode                        | `t_sleep`                                            | Off, or one of four profiles — see below                               |
+| Filter alarm                      | `f_filterclean`                                      |                                                                        |
+| Fault alarm                       | `f_e_*`                                              | Plus a Flow trigger carrying the fault name                            |
 
 Mode uses Homey's own `thermostat_mode` capability, widened through
 `capabilitiesOptions` with the two modes a plain thermostat lacks — dry and
@@ -119,10 +119,12 @@ step in front of `pnpm test`.
 
 ```bash
 pnpm install
-pnpm test          # vitest: parity + end-to-end tests
+pnpm test             # vitest: parity + end-to-end tests
 pnpm run test:watch
-pnpm run typecheck # tsc over app, lib, drivers and tests
-pnpm run build     # tsc into .homeybuild/
+pnpm run typecheck    # tsc over app, lib, drivers and tests
+pnpm run format       # dprint fmt: formats TypeScript, JSON, Markdown and YAML in place
+pnpm run format:check # dprint check: reports unformatted files, changes nothing (CI runs it)
+pnpm run build        # tsc into .homeybuild/
 homey app validate --level publish
 homey app run
 ```

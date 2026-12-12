@@ -7,12 +7,12 @@
  * which drops the session mid-command. These tests pin the tolerance.
  */
 
-import { describe, expect, onTestFinished, test } from 'vitest';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { describe, expect, onTestFinished, test } from 'vitest';
 
-import { Notifier } from '#lib/notifier.js';
 import { ProtocolDevice } from '#lib/device.js';
+import { Notifier } from '#lib/notifier.js';
 import { waitFor } from './helpers.js';
 
 interface FakeUnit {
@@ -44,7 +44,9 @@ async function fakeUnit(): Promise<FakeUnit> {
     res.writeHead(202);
     res.end();
   });
-  await new Promise<void>((resolve) => { server.listen(0, '127.0.0.1', resolve); });
+  await new Promise<void>((resolve) => {
+    server.listen(0, '127.0.0.1', resolve);
+  });
   onTestFinished(async () => {
     await new Promise<void>((resolve) => {
       server.close(() => resolve());
@@ -53,19 +55,35 @@ async function fakeUnit(): Promise<FakeUnit> {
   });
   return {
     port: (server.address() as AddressInfo).port,
-    get served() { return state.served; },
-    set resets(n: number) { state.resets = n; },
-    get resets() { return state.resets; },
-    set errors(n: number) { state.errors = n; },
-    get errors() { return state.errors; },
+    get served() {
+      return state.served;
+    },
+    set resets(n: number) {
+      state.resets = n;
+    },
+    get resets() {
+      return state.resets;
+    },
+    set errors(n: number) {
+      state.errors = n;
+    },
+    get errors() {
+      return state.errors;
+    },
   };
 }
 
 function deviceFor(port: number): ProtocolDevice {
   return new ProtocolDevice({
-    name: 'Fake', app: 'hisense-eu', model: 'Smart-1-110-eu',
-    ip: '127.0.0.1', port, mac: 'aabbccddeeff',
-    lanipKey: 'PkQaz9mn7pTsu9Rr', lanipKeyId: 4242, tempType: 'C',
+    name: 'Fake',
+    app: 'hisense-eu',
+    model: 'Smart-1-110-eu',
+    ip: '127.0.0.1',
+    port,
+    mac: 'aabbccddeeff',
+    lanipKey: 'PkQaz9mn7pTsu9Rr',
+    lanipKeyId: 4242,
+    tempType: 'C',
   });
 }
 

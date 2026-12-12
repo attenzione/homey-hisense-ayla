@@ -12,10 +12,8 @@
  * `>>> 0`.
  */
 
-import {
-  AcWorkMode, AirFlow, Economy, FanSpeed, FastColdHeat, Power, Quiet, TemperatureUnit,
-} from './properties.js';
 import type { Enum } from './enum.js';
+import { AcWorkMode, AirFlow, Economy, FanSpeed, FastColdHeat, Power, Quiet, TemperatureUnit } from './properties.js';
 
 interface Slot {
   /** Bit offset of the field itself; the change marker sits at `shift - 1`. */

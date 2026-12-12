@@ -7,9 +7,9 @@
  * (boolean, getable, setable, button).
  */
 
-import { describe, expect, test } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { describe, expect, test } from 'vitest';
 
 import { repoJson, repoRoot } from './helpers.js';
 
@@ -34,7 +34,10 @@ const defs = new Map(names.map((name) => [name, repoJson<CapabilityDef>(`${DIR}/
 
 /** Every writable switch belongs on the tile, not inside a dropdown. */
 const EXPECTED_BUTTONS = [
-  'ac_display', 'ac_eco', 'ac_eight_heat', 'ac_quiet',
+  'ac_display',
+  'ac_eco',
+  'ac_eight_heat',
+  'ac_quiet',
 ];
 
 describe('custom capability definitions', () => {
@@ -102,8 +105,11 @@ describe('custom capability definitions', () => {
 
   test('each optional control has a settings switch, and vice versa', () => {
     interface Setting {
-      id?: string; type: string; label?: Record<string, string>;
-      children?: Setting[]; values?: { id: string }[];
+      id?: string;
+      type: string;
+      label?: Record<string, string>;
+      children?: Setting[];
+      values?: { id: string }[];
     }
     const settings = repoJson<Setting[]>('drivers/ayla/driver.settings.compose.json');
     const group = settings.find((s) => s.label?.en === 'Controls this unit has')!;
@@ -118,7 +124,8 @@ describe('custom capability definitions', () => {
     const source = readFileSync(join(repoRoot(), 'drivers/ayla/device.ts'), 'utf8');
     const map = /OPTIONAL_CAPABILITIES[^=]*=\s*\{([\s\S]*?)\n\};/.exec(source)?.[1] ?? '';
     const mapped = [...map.matchAll(/(\w+):\s*'([^']+)'/g)].map(([, capability, setting]) => ({
-      capability: capability!, setting: setting!,
+      capability: capability!,
+      setting: setting!,
     }));
     expect(mapped.length, 'could not read OPTIONAL_CAPABILITIES from device.ts').toBeGreaterThan(0);
 

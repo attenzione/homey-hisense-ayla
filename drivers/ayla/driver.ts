@@ -1,7 +1,7 @@
 import Homey from 'homey';
 
-import { AylaCloud, DiscoveryError, type DiscoveredDevice } from '#lib/discovery.js';
-import { appList, appCredentials } from '#lib/app-registry.js';
+import { appCredentials, appList } from '#lib/app-registry.js';
+import { AylaCloud, type DiscoveredDevice, DiscoveryError } from '#lib/discovery.js';
 import { familyForModel } from '#lib/properties.js';
 import type AylaDevice from './device.js';
 
@@ -65,7 +65,6 @@ function toPairDevice(device: DiscoveredDevice): PairDevice {
 }
 
 export default class AylaDriver extends Homey.Driver {
-
   override async onInit(): Promise<void> {
     this.#registerFlowCards();
   }
@@ -290,5 +289,4 @@ export default class AylaDriver extends Homey.Driver {
       app: input.app,
     };
   }
-
 }
