@@ -13,8 +13,7 @@ import { describe, expect, test } from 'vitest';
 import {
   BINDINGS,
   FAN,
-  fanFromId,
-  fanToId,
+  fanValues,
   type MappingContext,
   modeIdFor,
   readSwing,
@@ -206,7 +205,14 @@ describe('swing', () => {
 });
 
 describe('fan', () => {
-  test('every readable wire value is auto or one of the family levels, and writes back', () => {
+  interface Values {
+    values?: { id: string }[];
+  }
+  const ids = (values: { id: string }[] | undefined): string[] => (values ?? []).map((value) => value.id);
+  const compose = repoJson<{ capabilitiesOptions: Record<string, Values> }>('drivers/ayla/driver.compose.json');
+  const manifest = ids(compose.capabilitiesOptions.fan_mode?.values);
+
+  test('every readable wire value is a picker value of its family, and writes back', () => {
     for (const family of FAMILIES) {
       const fan = FAN[family]!;
       const field = SCHEMAS[family].field(fan.property);
@@ -215,32 +221,31 @@ describe('fan', () => {
       for (const wire of field.enum.values) {
         const id = fan.codec.read(wire);
         expect(id, `${family}: wire ${wire} has no id`).toBeDefined();
-        const state = fanFromId(id!, fan.levels);
-        expect(state, `${family}: "${id}" is neither auto nor a level`).toBeDefined();
-        const back = fanToId(state!.mode, state!.speed, fan.levels);
-        expect(back, `${family}: "${id}" -> ${JSON.stringify(state)} -> "${back}"`).toBe(id);
-        expect(fan.codec.write(back), `${family}: "${back}" must write ${wire}`).toBe(wire);
+        expect(fanValues(fan), `${family}: "${id}" is neither auto nor a level`).toContain(id);
+        expect(fan.codec.write(id), `${family}: "${id}" must write ${wire}`).toBe(wire);
       }
     }
   });
 
-  test('the fastest level is full speed', () => {
+  test("the widened fan_mode picker offers every family's speeds, in order", () => {
+    // Each device trims the picker to its family; the manifest holds the superset.
+    expect(manifest).toStrictEqual(fanValues(FAN.ac!));
     for (const family of FAMILIES) {
-      const { levels } = FAN[family]!;
-      expect(fanFromId(levels.at(-1)!, levels)?.speed).toBe(1);
+      const values = fanValues(FAN[family]!);
+      expect(manifest.filter((id) => values.includes(id)), `${family} speeds out of order`).toStrictEqual(values);
     }
   });
 
-  test('any slider position snaps to a level', () => {
-    const { levels } = FAN.ac!;
-    expect(fanToId('on', 0, levels)).toBe('lower');
-    expect(fanToId('on', 0.01, levels)).toBe('lower');
-    expect(fanToId('on', 0.5, levels)).toBe('medium');
-    expect(fanToId('on', 0.59, levels)).toBe('medium');
-    expect(fanToId('on', 1, levels)).toBe('higher');
-    expect(fanToId('on', null, levels), 'manual with no speed yet starts at medium').toBe('medium');
-    expect(fanToId('auto', 0.6, levels)).toBe('auto');
-    expect(fanToId(null, null, levels), 'unknown mode reads as auto').toBe('auto');
-    expect(fanToId('on', 0.5, FAN.fgl!.levels), 'four levels: halfway is the second').toBe('low');
+  test('the fan Flow cards offer the same speeds as the picker', () => {
+    interface Card {
+      id: string;
+      args?: Values[];
+    }
+    const flow = repoJson<Record<string, Card[]>>('drivers/ayla/driver.flow.compose.json');
+    const cards = Object.values(flow).flat().filter((card) => /^(set_)?fan_speed/.test(card.id));
+    expect(cards.map((card) => card.id).sort()).toStrictEqual(['fan_speed_changed', 'fan_speed_is', 'set_fan_speed']);
+    for (const card of cards) {
+      expect(ids(card.args?.[0]?.values), card.id).toStrictEqual(manifest);
+    }
   });
 });

@@ -15,7 +15,6 @@
     "target_temperature",
     "measure_temperature",
     "fan_mode",
-    "fan_speed",
     "ayla_swing",
     "swing_mode",
     "ayla_swing_angle",
@@ -84,7 +83,7 @@
     },
     "fan_mode": {
       "title": {
-        "en": "Fan"
+        "en": "Fan speed"
       },
       "values": [
         {
@@ -94,9 +93,33 @@
           }
         },
         {
-          "id": "on",
+          "id": "lower",
           "title": {
-            "en": "Manual"
+            "en": "Lowest"
+          }
+        },
+        {
+          "id": "low",
+          "title": {
+            "en": "Low"
+          }
+        },
+        {
+          "id": "medium",
+          "title": {
+            "en": "Medium"
+          }
+        },
+        {
+          "id": "high",
+          "title": {
+            "en": "High"
+          }
+        },
+        {
+          "id": "higher",
+          "title": {
+            "en": "Highest"
           }
         }
       ]
