@@ -5,7 +5,7 @@
  * symmetrical and adding a property is a one-line change. Three controls do
  * not fit one property to one capability, so device.ts handles them directly:
  * power and mode (two properties, coupled on the units), swing (two axis
- * properties onto `oscillating` + `swing_mode`) and fan speed (one property
+ * properties onto `ayla_swing` + `swing_mode`) and fan speed (one property
  * onto `fan_mode` + `fan_speed`). Their pure mappings live here.
  */
 
@@ -119,22 +119,22 @@ const AC_BINDINGS: Binding[] = [
     property: 'f_humidity',
     read: (value) => (typeof value === 'number' ? value : undefined),
   },
-  enumPick('ac_sleep', 't_sleep', SleepMode),
+  enumPick('ayla_sleep', 't_sleep', SleepMode),
   // The same property, for units whose remote has one Sleep button rather than
   // numbered profiles. Exactly one of the two is kept, per device settings.
   {
-    capability: 'ac_sleep_on',
+    capability: 'ayla_sleep_on',
     property: 't_sleep',
     read: (value) => (typeof value === 'number' ? value !== SleepMode.of('STOP') : undefined),
     write: (value) => (value === true ? 'ONE' : 'STOP'),
   },
-  enumPick('ac_swing_angle', 't_swing_angle', VertiSweep),
-  bool('ac_quiet', 't_fan_mute'),
-  bool('ac_eco', 't_eco'),
-  bool('power_boost', 't_temp_heatcold'),
-  bool('ac_eight_heat', 't_temp_eight'),
+  enumPick('ayla_swing_angle', 't_swing_angle', VertiSweep),
+  bool('ayla_quiet', 't_fan_mute'),
+  bool('ayla_eco', 't_eco'),
+  bool('ayla_turbo', 't_temp_heatcold'),
+  bool('ayla_eight_heat', 't_temp_eight'),
   // Dimmer is inverted on the wire: ON is 0.
-  bool('ac_display', 't_backlight', true),
+  bool('ayla_display', 't_backlight', true),
   {
     capability: 'alarm_generic.filter',
     property: 'f_filterclean',
@@ -158,9 +158,9 @@ const FGL_BINDINGS: Binding[] = [
     property: 'display_temperature',
     read: (value) => (typeof value === 'number' ? value : undefined),
   },
-  bool('ac_eco', 'economy_mode'),
-  bool('power_boost', 'powerful_mode'),
-  bool('ac_quiet', 'outdoor_low_noise'),
+  bool('ayla_eco', 'economy_mode'),
+  bool('ayla_turbo', 'powerful_mode'),
+  bool('ayla_quiet', 'outdoor_low_noise'),
 ];
 
 const FGLB_BINDINGS: Binding[] = FGL_BINDINGS.filter(
@@ -174,7 +174,7 @@ export const BINDINGS: Readonly<Record<DeviceFamily, Binding[]>> = {
   humidifier: [],
 };
 
-// --- swing: two axis switches onto `oscillating` + `swing_mode` -------------
+// --- swing: two axis switches onto `ayla_swing` + `swing_mode` -------------
 
 export type SwingDirection = 'vertical' | 'horizontal' | 'both';
 

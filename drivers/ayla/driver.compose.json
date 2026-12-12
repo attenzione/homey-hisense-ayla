@@ -16,23 +16,23 @@
     "measure_temperature",
     "fan_mode",
     "fan_speed",
-    "oscillating",
+    "ayla_swing",
     "swing_mode",
-    "ac_swing_angle",
-    "ac_quiet",
-    "ac_eco",
-    "power_boost",
-    "ac_sleep",
-    "ac_sleep_on",
-    "ac_display",
-    "ac_eight_heat",
+    "ayla_swing_angle",
+    "ayla_quiet",
+    "ayla_eco",
+    "ayla_turbo",
+    "ayla_sleep",
+    "ayla_sleep_on",
+    "ayla_display",
+    "ayla_eight_heat",
     "measure_humidity",
     "alarm_generic.filter",
     "alarm_problem"
   ],
   "capabilitiesOptions": {
     "onoff": {
-      "uiComponent": "button"
+      "uiComponent": "toggle"
     },
     "thermostat_mode": {
       "title": {
@@ -101,22 +101,10 @@
         }
       ]
     },
-    "oscillating": {
-      "title": {
-        "en": "Swing"
-      },
-      "uiComponent": "button"
-    },
     "swing_mode": {
       "title": {
         "en": "Swing direction"
       }
-    },
-    "power_boost": {
-      "title": {
-        "en": "Turbo"
-      },
-      "uiComponent": "button"
     },
     "alarm_generic.filter": {
       "title": {

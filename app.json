@@ -394,6 +394,38 @@
             "filter": "driver_id=ayla"
           }
         ]
+      },
+      {
+        "id": "turbo_is_on",
+        "title": {
+          "en": "Turbo !{{is|is not}} on"
+        },
+        "titleFormatted": {
+          "en": "Turbo !{{is|is not}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          }
+        ]
+      },
+      {
+        "id": "swing_is_on",
+        "title": {
+          "en": "Swing !{{is|is not}} on"
+        },
+        "titleFormatted": {
+          "en": "Swing !{{is|is not}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          }
+        ]
       }
     ],
     "actions": [
@@ -697,6 +729,43 @@
         }
       },
       {
+        "id": "set_turbo",
+        "title": {
+          "en": "Turn turbo"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ayla"
+          },
+          {
+            "name": "state",
+            "type": "dropdown",
+            "title": {
+              "en": "Turbo"
+            },
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "On"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "Turn turbo [[state]]"
+        }
+      },
+      {
         "id": "refresh_state",
         "title": {
           "en": "Refresh all values from the unit"
@@ -733,23 +802,23 @@
         "measure_temperature",
         "fan_mode",
         "fan_speed",
-        "oscillating",
+        "ayla_swing",
         "swing_mode",
-        "ac_swing_angle",
-        "ac_quiet",
-        "ac_eco",
-        "power_boost",
-        "ac_sleep",
-        "ac_sleep_on",
-        "ac_display",
-        "ac_eight_heat",
+        "ayla_swing_angle",
+        "ayla_quiet",
+        "ayla_eco",
+        "ayla_turbo",
+        "ayla_sleep",
+        "ayla_sleep_on",
+        "ayla_display",
+        "ayla_eight_heat",
         "measure_humidity",
         "alarm_generic.filter",
         "alarm_problem"
       ],
       "capabilitiesOptions": {
         "onoff": {
-          "uiComponent": "button"
+          "uiComponent": "toggle"
         },
         "thermostat_mode": {
           "title": {
@@ -818,22 +887,10 @@
             }
           ]
         },
-        "oscillating": {
-          "title": {
-            "en": "Swing"
-          },
-          "uiComponent": "button"
-        },
         "swing_mode": {
           "title": {
             "en": "Swing direction"
           }
-        },
-        "power_boost": {
-          "title": {
-            "en": "Turbo"
-          },
-          "uiComponent": "button"
         },
         "alarm_generic.filter": {
           "title": {
@@ -1193,7 +1250,7 @@
     }
   ],
   "capabilities": {
-    "ac_display": {
+    "ayla_display": {
       "type": "boolean",
       "title": {
         "en": "Display"
@@ -1207,7 +1264,7 @@
       },
       "icon": "/assets/capabilities/display.svg"
     },
-    "ac_eco": {
+    "ayla_eco": {
       "type": "boolean",
       "title": {
         "en": "Eco"
@@ -1221,7 +1278,7 @@
       },
       "icon": "/assets/capabilities/eco.svg"
     },
-    "ac_eight_heat": {
+    "ayla_eight_heat": {
       "type": "boolean",
       "title": {
         "en": "8 °C heating"
@@ -1235,7 +1292,7 @@
       },
       "icon": "/assets/capabilities/eight_heat.svg"
     },
-    "ac_quiet": {
+    "ayla_quiet": {
       "type": "boolean",
       "title": {
         "en": "Quiet"
@@ -1249,7 +1306,7 @@
       },
       "icon": "/assets/capabilities/quiet.svg"
     },
-    "ac_sleep": {
+    "ayla_sleep": {
       "type": "enum",
       "title": {
         "en": "Sleep mode"
@@ -1294,7 +1351,7 @@
         "en": "Overnight curve that shifts the target temperature while you sleep. General: +1 °C after an hour and +1 °C more after two, then steady for six hours. Elderly: the same rise, then -1 °C after five hours. Young: -1 °C for the first hour, then +1 °C after two and again after four. Children: holds your setpoint with an extra-quiet fan."
       }
     },
-    "ac_sleep_on": {
+    "ayla_sleep_on": {
       "type": "boolean",
       "title": {
         "en": "Sleep"
@@ -1308,7 +1365,21 @@
         "en": "Overnight curve that shifts the target temperature while you sleep: +1 °C after an hour and +1 °C more after two, then steady for six hours. Units with several sleep profiles expose them as a picker instead."
       }
     },
-    "ac_swing_angle": {
+    "ayla_swing": {
+      "type": "boolean",
+      "title": {
+        "en": "Swing"
+      },
+      "uiComponent": "button",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "desc": {
+        "en": "Sweep the louvres to spread the air around the room. Swing direction picks which way."
+      },
+      "icon": "/assets/capabilities/swing.svg"
+    },
+    "ayla_swing_angle": {
       "type": "enum",
       "title": {
         "en": "Louvre angle"
@@ -1370,6 +1441,20 @@
       "desc": {
         "en": "Fixed position of the vertical louvre, or continuous sweep."
       }
+    },
+    "ayla_turbo": {
+      "type": "boolean",
+      "title": {
+        "en": "Turbo"
+      },
+      "uiComponent": "button",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "desc": {
+        "en": "Run at full power to reach the target temperature fast."
+      },
+      "icon": "/assets/capabilities/turbo.svg"
     }
   }
 }

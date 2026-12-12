@@ -25,7 +25,7 @@ indoor units on a 2AMW35U4RRA multi-split outdoor unit, both with AEH-W4E1
 modules — the four curves produce no difference an occupant can notice, and the
 remote carries a single Sleep button rather than a selector. That is why the
 driver offers a per-device **Sleep mode** setting with three shapes: _Four
-profiles_ (`ac_sleep`, a picker), _Single on/off button_ (`ac_sleep_on`, which
+profiles_ (`ayla_sleep`, a picker), _Single on/off button_ (`ayla_sleep_on`, which
 writes `ONE`), or _None_ (the capability is removed). See `SLEEP_CAPABILITY` in
 `drivers/ayla/device.ts`.
 
