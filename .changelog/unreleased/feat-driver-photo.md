@@ -1,0 +1,1 @@
+- feat: show a Hisense wall unit on a white background when adding an air conditioner

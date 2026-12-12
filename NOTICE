@@ -7,8 +7,9 @@ Ported from cvladan/hassio-hacs-hisense-aircon
 
 The app and driver icon (assets/icon.svg, drivers/ayla/assets/icon.svg) is drawn for this
 app, with the Hisense wordmark from Wikimedia Commons (File:Hisense.svg, public domain as a
-text logo). The app's store images (assets/images/) and the driver's images
-(drivers/ayla/assets/images/) show Hisense's product photo of a wall unit.
+text logo). The app's store images (assets/images/) show Hisense's product picture of a
+wall unit on a teal wall, and the driver's images (drivers/ayla/assets/images/) show
+Hisense's product photo of a wall unit on white.
 
 Hisense and the Hisense logo are trademarks of their owner. Fujitsu, Beko, Westinghouse,
 Winia, Tornado, York, Denali and the other brands named in this app are trademarks of their
