@@ -1,4 +1,4 @@
 {
-  "versionFiles": [".homeycompose/app.json", "app.json", "package.json"],
+  "versionFiles": [".homeycompose/app.json", "package.json"],
   "pullRequests": { "draft": true }
 }
