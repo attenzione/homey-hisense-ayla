@@ -1,4 +1,7 @@
 {
+  "0.2.1": {
+    "en": "Adding an air conditioner now shows a clear photo of a Hisense wall unit."
+  },
   "0.2.0": {
     "en": "First App Store version: control Hisense and other Ayla-based air conditioners over your local network, with power, mode, temperature, fan speed in the unit's own steps, swing, louvre angle, quiet, eco, turbo, sleep, display, 8 °C heating, filter and fault alarms, and Flow cards. The device tile has one power toggle and a button for every other switch, and the app's icon and pictures now carry Hisense branding."
   },
