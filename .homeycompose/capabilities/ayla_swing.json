@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Swing"
+  },
+  "uiComponent": "button",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "desc": {
+    "en": "Sweep the louvres to spread the air around the room. Swing direction picks which way."
+  },
+  "icon": "/assets/capabilities/swing.svg"
+}

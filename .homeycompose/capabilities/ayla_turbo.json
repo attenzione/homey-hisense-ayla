@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Turbo"
+  },
+  "uiComponent": "button",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "desc": {
+    "en": "Run at full power to reach the target temperature fast."
+  },
+  "icon": "/assets/capabilities/turbo.svg"
+}

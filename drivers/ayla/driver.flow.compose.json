@@ -299,6 +299,24 @@
       "titleFormatted": {
         "en": "The unit !{{has|does not have}} a fault"
       }
+    },
+    {
+      "id": "turbo_is_on",
+      "title": {
+        "en": "Turbo !{{is|is not}} on"
+      },
+      "titleFormatted": {
+        "en": "Turbo !{{is|is not}} on"
+      }
+    },
+    {
+      "id": "swing_is_on",
+      "title": {
+        "en": "Swing !{{is|is not}} on"
+      },
+      "titleFormatted": {
+        "en": "Swing !{{is|is not}} on"
+      }
     }
   ],
   "actions": [
@@ -574,6 +592,38 @@
       ],
       "titleFormatted": {
         "en": "Set swing to [[swing]]"
+      }
+    },
+    {
+      "id": "set_turbo",
+      "title": {
+        "en": "Turn turbo"
+      },
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "Turbo"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "On"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ],
+      "titleFormatted": {
+        "en": "Turn turbo [[state]]"
       }
     },
     {

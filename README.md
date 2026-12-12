@@ -23,7 +23,7 @@ reports from other models are welcome.
 
 The protocol inverts the usual roles: the air conditioner is the client.
 
-```
+```text
 Homey                                        Air conditioner
   │  POST/PUT http://<ac>/local_reg.json           │
   │  {"ip": <homey>, "port": 8123, ...}  ─────────▶│   every ~10 s
@@ -76,9 +76,9 @@ knows which app the unit belongs to, so it only asks for the credentials.
 | Measured temperature              | `f_temp_in`                                          |                                                                        |
 | Humidity                          | `f_humidity`                                         | If the unit reports it                                                 |
 | Fan speed                         | `t_fan_speed`                                        | Standard `fan_mode` (auto/manual) + `fan_speed` slider                 |
-| Swing                             | `t_fan_power`, `t_fan_leftright`                     | Standard `oscillating` + `swing_mode` (vertical, horizontal, both)     |
+| Swing                             | `t_fan_power`, `t_fan_leftright`                     | Swing button + standard `swing_mode` (vertical, horizontal, both)      |
 | Louvre angle                      | `t_swing_angle`                                      | sweep, auto, angle 1–6                                                 |
-| Turbo                             | `t_temp_heatcold`                                    | Standard `power_boost`                                                 |
+| Turbo                             | `t_temp_heatcold`                                    | Button                                                                 |
 | Quiet, Eco, 8 °C heating, Display | `t_fan_mute`, `t_eco`, `t_temp_eight`, `t_backlight` |                                                                        |
 | Sleep mode                        | `t_sleep`                                            | Off, or one of four profiles — see below                               |
 | Filter alarm                      | `f_filterclean`                                      |                                                                        |
@@ -94,13 +94,17 @@ Wherever Homey has a standard capability for a control, the app uses it, so
 integrations that only understand standard ids can read and drive it. Louvre
 angle and the sleep profiles have no standard equivalent. Quiet, eco, display
 and 8 °C heating could only become `onoff.*` sub-capabilities, which lose their
-own icon on the device tile and get no Flow cards, so they stay custom. As of version 0.9.0, Homey's Matter Bridge exposes the unit as a room
+own icon on the device tile and get no Flow cards, so they stay custom. Swing
+and turbo have standard capabilities (`oscillating`, `power_boost`), but those
+default to toggles, and as tile buttons they show no icon, which an app cannot
+add. Power is the tile's one toggle and every other switch a button with its own
+icon, so swing and turbo are custom too, with their own Flow cards. As of version 0.9.0, Homey's Matter Bridge exposes the unit as a room
 air conditioner with mode, target and measured temperature, and humidity. It
 doesn't bridge any of the other controls, standard or custom.
 
-Flow cards cover mode/fan changes and faults as triggers, mode/fan/fault as
-conditions, and mode, fan speed, louvre angle, sleep, swing and a state refresh
-as actions.
+Flow cards cover mode/fan changes and faults as triggers, mode/fan/fault and
+whether turbo or swing is on as conditions, and mode, fan speed, louvre angle,
+sleep, swing, turbo and a state refresh as actions.
 
 Units that report a packed `t_control_value` register are driven through it
 automatically — several models only respond that way.

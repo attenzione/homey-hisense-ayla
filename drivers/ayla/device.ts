@@ -27,18 +27,18 @@ import {
  * and the 8 °C mode over LAN however they are encoded.
  */
 const OPTIONAL_CAPABILITIES: Readonly<Record<string, string>> = {
-  ac_swing_angle: 'has_swing_angle',
-  ac_quiet: 'has_quiet',
-  ac_eco: 'has_eco',
-  power_boost: 'has_turbo',
-  ac_display: 'has_display',
-  ac_eight_heat: 'has_eight_heat',
+  ayla_swing_angle: 'has_swing_angle',
+  ayla_quiet: 'has_quiet',
+  ayla_eco: 'has_eco',
+  ayla_turbo: 'has_turbo',
+  ayla_display: 'has_display',
+  ayla_eight_heat: 'has_eight_heat',
   measure_humidity: 'has_humidity',
 };
 
 /**
  * The louvre axes the unit has. Not capabilities of their own: one axis gives
- * `oscillating`, both add `swing_mode` to pick between them.
+ * `ayla_swing`, both add `swing_mode` to pick between them.
  */
 const SWING_SETTINGS: Readonly<Record<keyof SwingAxes, string>> = {
   vertical: 'has_swing_vertical',
@@ -47,8 +47,8 @@ const SWING_SETTINGS: Readonly<Record<keyof SwingAxes, string>> = {
 
 /** Sleep is three-way: four profiles, one button, or absent. */
 const SLEEP_CAPABILITY: Readonly<Record<string, string | null>> = {
-  modes: 'ac_sleep',
-  toggle: 'ac_sleep_on',
+  modes: 'ayla_sleep',
+  toggle: 'ayla_sleep_on',
   none: null,
 };
 
@@ -147,7 +147,7 @@ export default class AylaDevice extends Homey.Device {
       supported.add('fan_speed');
     }
     const axes = this.#swingAxes();
-    if (axes.length > 0) supported.add('oscillating');
+    if (axes.length > 0) supported.add('ayla_swing');
     if (axes.length > 1) supported.add('swing_mode');
     if (FAULT_PROPERTIES.some((property) => this.#protocol.schema.has(property))) {
       supported.add('alarm_problem');
@@ -354,7 +354,7 @@ export default class AylaDevice extends Homey.Device {
     if (mode) await this.#set('thermostat_mode', mode);
   }
 
-  /** Mirrors the two axis switches onto `oscillating` and `swing_mode`. */
+  /** Mirrors the two axis switches onto `ayla_swing` and `swing_mode`. */
   async #syncSwing(): Promise<void> {
     const axes = SWING_AXES[this.#protocol.family];
     const isOn = (property: string | undefined): boolean => {
@@ -363,7 +363,7 @@ export default class AylaDevice extends Homey.Device {
       return value === true || value === 1;
     };
     const { on, direction } = readSwing(isOn(axes.vertical), isOn(axes.horizontal));
-    await this.#set('oscillating', on);
+    await this.#set('ayla_swing', on);
     if (direction) await this.#set('swing_mode', direction);
   }
 
@@ -460,8 +460,8 @@ export default class AylaDevice extends Homey.Device {
       ));
     }
 
-    if (this.hasCapability('oscillating')) {
-      this.#onCapability('oscillating', (value: boolean) => this.#applySwing(value, this.#swingDirection()));
+    if (this.hasCapability('ayla_swing')) {
+      this.#onCapability('ayla_swing', (value: boolean) => this.#applySwing(value, this.#swingDirection()));
     }
     if (this.hasCapability('swing_mode')) {
       // Picking a direction means swinging that way, so it also switches swing on.
@@ -529,6 +529,15 @@ export default class AylaDevice extends Homey.Device {
 
   /** Flow action: set fan speed, louvre angle, sleep mode, ... */
   async setEnumCapability(capability: string, value: string): Promise<void> {
+    this.#writeBinding(capability, value);
+  }
+
+  /** Flow action: switch turbo on or off. */
+  async setTurbo(on: boolean): Promise<void> {
+    this.#writeBinding('ayla_turbo', on);
+  }
+
+  #writeBinding(capability: string, value: unknown): void {
     const binding = this.#bindings.find((entry) => entry.capability === capability);
     if (!binding?.write) throw new Error(this.homey.__('device.unsupported_capability', { capability }));
     this.#protocol.queueCommand(binding.property, binding.write(value, this.#context));

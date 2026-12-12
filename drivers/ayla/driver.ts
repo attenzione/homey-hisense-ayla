@@ -92,6 +92,14 @@ export default class AylaDriver extends Homey.Driver {
       ));
     flow.getConditionCard('has_fault')
       .registerRunListener(async ({ device }: { device: AylaDevice }) => device.hasAnyFault());
+    flow.getConditionCard('turbo_is_on')
+      .registerRunListener(async ({ device }: { device: AylaDevice }) => (
+        device.getCapabilityValue('ayla_turbo') === true
+      ));
+    flow.getConditionCard('swing_is_on')
+      .registerRunListener(async ({ device }: { device: AylaDevice }) => (
+        device.getCapabilityValue('ayla_swing') === true
+      ));
 
     flow.getActionCard('set_work_mode')
       .registerRunListener(async ({ device, mode }: { device: AylaDevice; mode: string }) => (
@@ -103,7 +111,7 @@ export default class AylaDriver extends Homey.Driver {
       ));
     flow.getActionCard('set_swing_angle')
       .registerRunListener(async ({ device, angle }: { device: AylaDevice; angle: string }) => (
-        device.setEnumCapability('ac_swing_angle', angle)
+        device.setEnumCapability('ayla_swing_angle', angle)
       ));
     flow.getActionCard('set_sleep')
       .registerRunListener(async ({ device, sleep }: { device: AylaDevice; sleep: string }) => (
@@ -114,6 +122,10 @@ export default class AylaDriver extends Homey.Driver {
         device: AylaDevice;
         swing: 'off' | 'vertical' | 'horizontal' | 'both';
       }) => device.setSwing(swing));
+    flow.getActionCard('set_turbo')
+      .registerRunListener(async ({ device, state }: { device: AylaDevice; state: 'on' | 'off' }) => (
+        device.setTurbo(state === 'on')
+      ));
     flow.getActionCard('refresh_state')
       .registerRunListener(async ({ device }: { device: AylaDevice }) => device.refreshState());
   }

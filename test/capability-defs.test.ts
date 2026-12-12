@@ -1,10 +1,13 @@
 /**
  * The custom capability definitions, which decide how the device tile looks.
  *
- * `uiComponent: "toggle"` makes Homey collapse several booleans into a single
- * "TURNED ON" dropdown, which buries them. `"button"` puts each one on the tile
- * as its own control — the same combination Homey's own `volume_mute` uses
- * (boolean, getable, setable, button).
+ * Power (`onoff`) is the tile's one toggle. A second toggle would make Homey
+ * collapse them into a single "TURNED ON" dropdown, which buries them, so every
+ * other switch is a `"button"`: its own control on the tile, the same
+ * combination Homey's own `volume_mute` uses (boolean, getable, setable,
+ * button). Swing and Turbo are custom rather than the standard `oscillating`
+ * and `power_boost`, because a standard capability shown as a button has no
+ * icon and an app cannot give it one.
  */
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -34,15 +37,29 @@ const defs = new Map(names.map((name) => [name, repoJson<CapabilityDef>(`${DIR}/
 
 /** Every writable switch belongs on the tile, not inside a dropdown. */
 const EXPECTED_BUTTONS = [
-  'ac_display',
-  'ac_eco',
-  'ac_eight_heat',
-  'ac_quiet',
+  'ayla_display',
+  'ayla_eco',
+  'ayla_eight_heat',
+  'ayla_quiet',
+  'ayla_sleep_on',
+  'ayla_swing',
+  'ayla_turbo',
 ];
+
+const compose = repoJson<{
+  capabilities: string[];
+  capabilitiesOptions: Record<string, { uiComponent?: string | null }>;
+}>('drivers/ayla/driver.compose.json');
 
 describe('custom capability definitions', () => {
   test('there are custom capabilities to check', () => {
-    expect(names.length, `found only ${names.join(', ')}`).toBeGreaterThanOrEqual(7);
+    expect(names.length, `found only ${names.join(', ')}`).toBeGreaterThanOrEqual(9);
+  });
+
+  test('every custom capability carries the app prefix', () => {
+    for (const name of names) {
+      expect(name, `${name}: custom capabilities are named ayla_*`).toMatch(/^ayla_[a-z0-9_]+$/);
+    }
   });
 
   test('writable switches render as buttons on the tile', () => {
@@ -61,17 +78,24 @@ describe('custom capability definitions', () => {
     }
   });
 
-  test('standard switches are pulled out of the dropdown onto the tile too', () => {
-    // Undocumented, but Homey honours `uiComponent` in capabilitiesOptions for
-    // system capabilities — confirmed on a live device's `ui.components`.
-    const compose = repoJson<{ capabilitiesOptions: Record<string, { uiComponent?: string }> }>(
-      'drivers/ayla/driver.compose.json',
-    );
-    for (const name of ['onoff', 'oscillating', 'power_boost']) {
-      expect(
-        compose.capabilitiesOptions[name]?.uiComponent,
-        `${name}: without "button" it lands in the collapsed "TURNED ON" dropdown`,
-      ).toBe('button');
+  test('power is the tile toggle', () => {
+    expect(compose.capabilitiesOptions.onoff?.uiComponent).toBe('toggle');
+  });
+
+  test('power is the only toggle, so Homey never folds switches into a dropdown', () => {
+    for (const [name, def] of defs) {
+      if (def.type !== 'boolean') continue;
+      expect(def.uiComponent, `${name}: a second toggle brings back the "TURNED ON" dropdown`)
+        .not.toBe('toggle');
+    }
+    for (const [name, options] of Object.entries(compose.capabilitiesOptions)) {
+      if (name === 'onoff') continue;
+      expect(options.uiComponent, `${name}: a second toggle brings back the "TURNED ON" dropdown`)
+        .not.toBe('toggle');
+    }
+    // Standard switches default to a toggle, and as buttons they get no icon.
+    for (const name of ['oscillating', 'power_boost']) {
+      expect(compose.capabilities, `${name}: use the ayla_ button instead`).not.toContain(name);
     }
   });
 
@@ -159,7 +183,7 @@ describe('custom capability definitions', () => {
       }
     }
     const declared = new Set(
-      repoJson<{ capabilities: string[] }>('drivers/ayla/driver.compose.json').capabilities,
+      compose.capabilities,
     );
     for (const { capability } of mapped) {
       expect(
@@ -170,7 +194,6 @@ describe('custom capability definitions', () => {
   });
 
   test('every custom capability is titled, described and declared by the driver', () => {
-    const compose = repoJson<{ capabilities: string[] }>('drivers/ayla/driver.compose.json');
     const declared = new Set(compose.capabilities);
     for (const [name, def] of defs) {
       expect(def.title?.en, `${name} needs an English title`).toBeTruthy();

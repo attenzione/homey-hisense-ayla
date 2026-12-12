@@ -50,7 +50,7 @@ function toWire(field: Field, property: string, family: DeviceFamily, value: unk
  * units whose remote works that way. The exact profile cannot survive a
  * round-trip, so only the on/off meaning is asserted.
  */
-const LOSSY_BINDINGS = new Set(['ac_sleep_on']);
+const LOSSY_BINDINGS = new Set(['ayla_sleep_on']);
 
 describe('capability bindings', () => {
   test('every binding points at a real property of its family', () => {
@@ -155,7 +155,7 @@ describe('capability bindings', () => {
   });
 
   test('enum pickers show an id for every readable wire value', () => {
-    const pickers = ['ac_sleep', 'ac_swing_angle'];
+    const pickers = ['ayla_sleep', 'ayla_swing_angle'];
     for (const capability of pickers) {
       const definition = repoJson<{ values: { id: string }[] }>(
         `.homeycompose/capabilities/${capability}.json`,
@@ -190,7 +190,7 @@ describe('swing', () => {
     }
   });
 
-  test('every axis combination round-trips through oscillating + swing_mode', () => {
+  test('every axis combination round-trips through ayla_swing + swing_mode', () => {
     for (const vertical of [false, true]) {
       for (const horizontal of [false, true]) {
         const { on, direction } = readSwing(vertical, horizontal);
