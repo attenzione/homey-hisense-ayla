@@ -10,10 +10,10 @@
     "local"
   ],
   "name": {
-    "en": "Hisense Air Conditioner (LAN)"
+    "en": "Hisense Air Conditioner"
   },
   "description": {
-    "en": "Control HiSense and Ayla air conditioners entirely over your local network."
+    "en": "Control Hisense and Ayla air conditioners entirely over your local network."
   },
   "brandColor": "#1C7778",
   "category": [
@@ -51,6 +51,16 @@
   "support": "https://github.com/attenzione/homey-hisense-ayla/issues",
   "bugs": {
     "url": "https://github.com/attenzione/homey-hisense-ayla/issues"
+  },
+  "contributing": {
+    "donate": {
+      "githubSponsors": {
+        "username": "attenzione"
+      },
+      "paypal": {
+        "username": "axeriano"
+      }
+    }
   },
   "flow": {
     "triggers": [
