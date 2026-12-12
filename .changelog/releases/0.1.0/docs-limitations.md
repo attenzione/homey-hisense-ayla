@@ -1,0 +1,1 @@
+- docs: collect the app's known issues and limitations in one page, linked from the README (#11)

@@ -1,4 +1,4 @@
-- chore: update dependencies (7)
+- chore: update dependencies (7) (#4, #5, #6, #8)
   - @types/homey (0.3.12 → 1.8.4)
   - @types/node (22.20.1 → 22.20.7)
   - eslint (10.8.1 → 10.16.0)
