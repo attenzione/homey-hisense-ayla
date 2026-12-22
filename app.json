@@ -13,7 +13,7 @@
     "en": "Hisense Air Conditioner"
   },
   "description": {
-    "en": "Control Hisense and Ayla air conditioners entirely over your local network."
+    "en": "Cool days, cosy nights, no remote in sight"
   },
   "brandColor": "#1C7778",
   "category": [
@@ -146,7 +146,7 @@
       {
         "id": "work_mode_changed",
         "title": {
-          "en": "The mode changed to"
+          "en": "The mode changed"
         },
         "args": [
           {
@@ -207,7 +207,7 @@
       {
         "id": "fan_speed_changed",
         "title": {
-          "en": "The fan speed changed to"
+          "en": "The fan speed changed"
         },
         "args": [
           {
@@ -442,7 +442,7 @@
       {
         "id": "set_work_mode",
         "title": {
-          "en": "Set the mode to"
+          "en": "Set the mode"
         },
         "args": [
           {
@@ -503,7 +503,7 @@
       {
         "id": "set_fan_speed",
         "title": {
-          "en": "Set the fan speed to"
+          "en": "Set the fan speed"
         },
         "args": [
           {
@@ -564,7 +564,7 @@
       {
         "id": "set_swing_angle",
         "title": {
-          "en": "Set the louvre angle to"
+          "en": "Set the louvre angle"
         },
         "args": [
           {
@@ -637,7 +637,7 @@
       {
         "id": "set_sleep",
         "title": {
-          "en": "Set sleep mode to"
+          "en": "Set sleep mode"
         },
         "args": [
           {
@@ -692,7 +692,7 @@
       {
         "id": "set_swing",
         "title": {
-          "en": "Set swing to"
+          "en": "Set swing"
         },
         "args": [
           {
@@ -741,7 +741,7 @@
       {
         "id": "set_turbo",
         "title": {
-          "en": "Turn turbo"
+          "en": "Turn turbo on or off"
         },
         "args": [
           {

@@ -5,11 +5,14 @@ Ported from cvladan/hassio-hacs-hisense-aircon
 (https://github.com/cvladan/hassio-hacs-hisense-aircon), itself a fork of deiger/AirCon
 (https://github.com/deiger/AirCon). Both are GPL-3.0.
 
-The app and driver icon (assets/icon.svg, drivers/ayla/assets/icon.svg) is drawn for this
-app, with the Hisense wordmark from Wikimedia Commons (File:Hisense.svg, public domain as a
-text logo). The app's store images (assets/images/) show Hisense's product picture of a
-wall unit on a teal wall, and the driver's images (drivers/ayla/assets/images/) show
-Hisense's product photo of a wall unit on white.
+The app icon (assets/icon.svg) is drawn for this app around the Hisense wordmark from
+Wikimedia Commons (File:Hisense.svg, public domain as a text logo). The driver icon
+(drivers/ayla/assets/icon.svg) is drawn for this app and carries no logo.
+
+The app's store images (assets/images/) are cropped from a still of Hisense's product video
+"Hisense Fresh Master" (https://www.youtube.com/watch?v=R82vLYdxhWs), and the driver's
+images (drivers/ayla/assets/images/) show Hisense's product photo of a wall unit on white.
+Both pictures belong to Hisense and are not covered by this app's licence.
 
 Hisense and the Hisense logo are trademarks of their owner. Fujitsu, Beko, Westinghouse,
 Winia, Tornado, York, Denali and the other brands named in this app are trademarks of their

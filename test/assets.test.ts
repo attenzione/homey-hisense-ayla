@@ -64,6 +64,14 @@ describe('store assets', () => {
     }
   });
 
+  test('the app and driver icons differ and use the full canvas Homey asks for', () => {
+    const [app, driver] = ['assets/icon.svg', 'drivers/ayla/assets/icon.svg']
+      .map((relative) => readFileSync(join(repoRoot(), relative), 'utf8'));
+    // Certification rejects a driver icon that repeats the app icon (guideline 1.6).
+    expect(driver).not.toBe(app);
+    for (const svg of [app, driver]) expect(svg).toContain('viewBox="0 0 960 960"');
+  });
+
   test('icons are square, which is what Homey scales them as', () => {
     for (const relative of ICONS) {
       const svg = readFileSync(join(repoRoot(), relative), 'utf8');
