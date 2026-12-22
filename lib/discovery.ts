@@ -8,16 +8,10 @@
 
 import { appCredentials, type TempType } from './app-registry.js';
 import { HttpError, requestJson } from './http.js';
+import { isUnitAddress } from './ip.js';
 
 const USER_AGENT = 'Dalvik/2.1.0 (Linux; U; Android 9.0; SM-G850F Build/LRX22G)';
 const TIMEOUT_MS = 15_000;
-
-/**
- * Ayla's certificates do not validate against the usual roots, so verification
- * is disabled for this one exchange. Only the vendor-account credentials travel
- * over it, and the LAN keys it returns are the whole point of the request.
- */
-const TLS = { rejectUnauthorized: false } as const;
 
 export interface DiscoveryCredentials {
   /** App code, e.g. 'hisense-eu'. */
@@ -56,6 +50,7 @@ export type DiscoveryErrorCode =
   | 'sign_in_failed'
   | 'no_devices'
   | 'no_mac'
+  | 'no_ip'
   | 'no_filter_match';
 
 /**
@@ -86,7 +81,8 @@ interface AylaDevice {
   device: {
     dsn: string;
     product_name: string;
-    lan_ip: string;
+    /** Not guaranteed: the cloud may have no address for a unit. */
+    lan_ip?: string | null;
     mac?: string;
     oem_model?: string;
     model?: string;
@@ -115,7 +111,6 @@ async function signIn(
     const response = await requestJson<SignInResponse>(`https://${userServer}/users/sign_in.json`, {
       method: 'POST',
       timeoutMs: TIMEOUT_MS,
-      ...TLS,
       headers: {
         Accept: 'application/json',
         Connection: 'Keep-Alive',
@@ -196,11 +191,15 @@ export class AylaCloud {
   async #get<T>(path: string): Promise<T> {
     return requestJson<T>(
       `https://${this.#devicesServer}${path}`,
-      { headers: this.#headers, timeoutMs: TIMEOUT_MS, ...TLS },
+      { headers: this.#headers, timeoutMs: TIMEOUT_MS },
     );
   }
 
-  /** Every device on the account, together with its LAN key. */
+  /**
+   * Every device on the account that has a usable address, with its LAN key.
+   * A unit without one is skipped, so an old or offline unit does not keep the
+   * others from being added.
+   */
   async devices(options: DiscoveryOptions = {}): Promise<DiscoveredDevice[]> {
     const devices = await this.#get<AylaDevice[]>('/apiv1/devices.json');
     if (!Array.isArray(devices) || devices.length === 0) {
@@ -208,32 +207,39 @@ export class AylaCloud {
     }
 
     const found: DiscoveredDevice[] = [];
+    const withoutAddress: string[] = [];
     for (const entry of devices) {
       const data = entry.device;
       if (options.deviceFilter && options.deviceFilter !== data.product_name) continue;
+
+      const ip = data.lan_ip;
+      if (!isUnitAddress(ip)) {
+        withoutAddress.push(data.product_name);
+        continue;
+      }
 
       const { lanip } = await this.#get<LanResponse>(`/apiv1/dsns/${data.dsn}/lan.json`);
 
       let mac = data.mac ?? null;
       if (!mac && options.resolveMac) {
         // Some accounts omit the MAC; fall back to a local ARP lookup.
-        mac = await options.resolveMac(data.lan_ip).catch(() => null);
+        mac = await options.resolveMac(ip).catch(() => null);
         if (mac === '00:00:00:00:00:00') mac = null;
       }
       if (!mac) {
         throw new DiscoveryError(
           'no_mac',
-          `The cloud did not report a MAC address for "${data.product_name}" (${data.lan_ip}) and `
+          `The cloud did not report a MAC address for "${data.product_name}" (${ip}) and `
             + 'it could not be resolved locally. Make sure the unit is powered on and on the same '
             + 'network.',
-          { params: { name: data.product_name, ip: data.lan_ip } },
+          { params: { name: data.product_name, ip } },
         );
       }
 
       found.push({
         name: data.product_name,
         dsn: data.dsn,
-        ip: data.lan_ip,
+        ip,
         mac: mac.replace(/:/g, '').toLowerCase(),
         model: data.oem_model ?? data.model ?? '',
         swVersion: data.sw_version,
@@ -248,6 +254,15 @@ export class AylaCloud {
       });
     }
 
+    if (found.length === 0 && withoutAddress.length > 0) {
+      const name = withoutAddress.join(', ');
+      throw new DiscoveryError(
+        'no_ip',
+        `The cloud did not report a valid IP address for ${name}. Make sure the unit is powered on `
+          + 'and connected to your network, then try again.',
+        { params: { name } },
+      );
+    }
     if (found.length === 0) {
       throw new DiscoveryError(
         'no_filter_match',

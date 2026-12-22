@@ -2,6 +2,7 @@ import Homey from 'homey';
 
 import type HisenseAylaApp from '#app';
 import { type DeviceConfig, type PropertyChange, ProtocolDevice } from '#lib/device.js';
+import { isUnitAddress } from '#lib/ip.js';
 import { FAULT_LABELS, FAULT_PROPERTIES, type PropertyValue } from '#lib/properties.js';
 import {
   type Binding,
@@ -225,11 +226,16 @@ export default class AylaDevice extends Homey.Device {
    * the address it was negotiated on. Toggling which controls the unit has only
    * needs the capability list rebuilt.
    */
-  override async onSettings({ changedKeys }: {
+  override async onSettings({ newSettings, changedKeys }: {
     oldSettings: Record<string, unknown>;
     newSettings: Record<string, unknown>;
     changedKeys: string[];
   }): Promise<void> {
+    // Throwing makes Homey discard the change and show the message.
+    if (changedKeys.includes('ip') && !isUnitAddress(newSettings.ip)) {
+      throw new Error(this.homey.__('pair.bad_ip'));
+    }
+
     // Homey applies the new settings after this handler resolves, so both
     // branches have to read them on a timer rather than right now.
     if (changedKeys.some((key) => CONTROL_SETTINGS.includes(key))) {

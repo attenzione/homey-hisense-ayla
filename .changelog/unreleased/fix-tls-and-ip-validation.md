@@ -1,0 +1,4 @@
+- fix: verify the Ayla cloud's certificates when signing in, so nobody in between can read the account password or LAN keys
+- fix: accept only a valid IPv4 address for an air conditioner
+  - manual pairing and the device settings refuse anything else and show an example
+  - finding units through the cloud skips a unit without a valid address, instead of adding it with an unusable one

@@ -10,10 +10,10 @@
   },
   "pair": {
     "missing_credentials": "Pick an app and fill in your email address and password.",
-    "not_in_account": "This unit is not in that account. Check the app code and credentials.",
+    "not_in_account": "This unit is not in that account, or the account has no IP address for it. Check the app code and credentials, and that the unit is powered on.",
     "only_humidifiers": "Only humidifiers were found, which this app does not support yet.",
     "bad_mac": "Enter a MAC address with 12 hexadecimal characters.",
-    "bad_ip": "Enter the IP address of the air conditioner.",
+    "bad_ip": "Enter the IP address of the air conditioner, such as 192.168.1.50.",
     "bad_key": "Enter the LAN key (lanip_key).",
     "bad_key_id": "The LAN key ID must be a whole number.",
     "discovery": {
@@ -21,6 +21,7 @@
       "sign_in_failed": "Could not sign in to the Ayla cloud: __message__",
       "no_devices": "No devices are configured in this vendor app account.",
       "no_mac": "The cloud did not report a MAC address for \"__name__\" (__ip__) and it could not be resolved locally. Make sure the unit is powered on and on the same network.",
+      "no_ip": "The cloud did not report a valid IP address for __name__. Make sure the unit is powered on and connected to your network, then try again.",
       "no_filter_match": "No device matched the name filter \"__filter__\"."
     },
     "start": {
