@@ -1,0 +1,5 @@
+- feat: give the app a new App Store page, with a tagline, a living room photo and its own device icon
+  - the device icon shows an angled wall unit, and the app icon carries a larger Hisense logo
+  - the store text is two short paragraphs instead of a feature list
+  - Flow cards that take a choice have complete titles, such as "Set the mode"
+  - tests hold the description, the readme and the icons to the App Store guidelines
