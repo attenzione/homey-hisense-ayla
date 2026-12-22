@@ -1,9 +1,9 @@
 /**
  * Small promise wrapper around node:http / node:https.
  *
- * Deliberately not `fetch`: the Ayla cloud presents certificates that fail
- * normal verification, and relaxing TLS per-request is not portable across the
- * Node versions Homey ships.
+ * Deliberately not `fetch`: it pools sockets, which the air conditioners do not
+ * survive (see `AGENTS`). TLS certificates are always verified, and there is no
+ * option to turn that off: account credentials travel over these requests.
  */
 
 import http from 'node:http';
@@ -17,8 +17,6 @@ export interface JsonRequestOptions {
   /** Serialised as JSON when present. */
   body?: unknown;
   timeoutMs?: number;
-  /** Set false to accept the Ayla servers' certificates. */
-  rejectUnauthorized?: boolean;
 }
 
 export interface HttpResponse<T = unknown> {
@@ -74,7 +72,6 @@ export function request<T = unknown>(
     headers = {},
     body,
     timeoutMs = DEFAULT_TIMEOUT_MS,
-    rejectUnauthorized = true,
   } = options;
 
   const target = new URL(url);
@@ -93,7 +90,6 @@ export function request<T = unknown>(
           ...(payload ? { 'Content-Type': 'application/json', 'Content-Length': String(payload.length) } : {}),
           ...headers,
         },
-        rejectUnauthorized,
       },
       (res) => {
         // The Ayla requests advertise gzip support, so honour a compressed reply.

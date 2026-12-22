@@ -2,6 +2,7 @@ import Homey from 'homey';
 
 import { appCredentials, appList } from '#lib/app-registry.js';
 import { AylaCloud, type DiscoveredDevice, DiscoveryError } from '#lib/discovery.js';
+import { isUnitAddress } from '#lib/ip.js';
 import { familyForModel } from '#lib/properties.js';
 import type AylaDevice from './device.js';
 
@@ -281,7 +282,8 @@ export default class AylaDriver extends Homey.Driver {
   #fromManual(input: ManualEntry): DiscoveredDevice {
     const mac = String(input.mac ?? '').replace(/[^0-9a-fA-F]/g, '').toLowerCase();
     if (mac.length !== 12) throw new Error(this.homey.__('pair.bad_mac'));
-    if (!input.ip?.trim()) throw new Error(this.homey.__('pair.bad_ip'));
+    const ip = String(input.ip ?? '').trim();
+    if (!isUnitAddress(ip)) throw new Error(this.homey.__('pair.bad_ip'));
     if (!input.lanipKey?.trim()) throw new Error(this.homey.__('pair.bad_key'));
     const lanipKeyId = Number(input.lanipKeyId);
     if (!Number.isInteger(lanipKeyId)) throw new Error(this.homey.__('pair.bad_key_id'));
@@ -292,7 +294,7 @@ export default class AylaDriver extends Homey.Driver {
     return {
       name: input.name?.trim() || 'Air Conditioner',
       dsn: '',
-      ip: input.ip.trim(),
+      ip,
       mac,
       model: input.model?.trim() || 'AEH-W4E1',
       lanipKey: input.lanipKey.trim(),
