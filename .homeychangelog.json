@@ -1,4 +1,7 @@
 {
+  "0.3.0": {
+    "en": "Signing in to your air conditioner's account now checks that Homey is talking to the real server, and only valid IP addresses are accepted for a unit. The app also has a new look, with its own icon for the air conditioner."
+  },
   "0.2.1": {
     "en": "Adding an air conditioner now shows a clear photo of a Hisense wall unit."
   },
