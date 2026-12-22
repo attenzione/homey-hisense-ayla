@@ -1,0 +1,4 @@
+- chore: update dependencies (3)
+  - @dprint/typescript (0.104.1 → 0.104.2)
+  - dprint (0.66.3 → 0.67.1)
+  - typescript-eslint (8.75.0 → 8.76.0)
