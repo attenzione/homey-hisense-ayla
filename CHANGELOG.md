@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.2.2] - 2026-12-22
+
+- fix: verify the Ayla cloud's certificates when signing in, so nobody in between can read the account password or LAN keys (#25)
+- fix: accept only a valid IPv4 address for an air conditioner (#25)
+- feat: give the app a new App Store page, with a tagline, a living room photo and its own device icon (#24)
+- chore: update eslint (10.16.0 → 10.17.0) (#23)
+
 ## [0.2.1] - 2026-12-12
 
 - feat: show a Hisense wall unit on a white background when adding an air conditioner (#21)
