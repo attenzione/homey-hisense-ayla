@@ -427,7 +427,7 @@ export default class AylaDevice extends Homey.Device {
   async #set(capability: string, value: unknown): Promise<void> {
     if (!this.hasCapability(capability)) return;
     if (this.getCapabilityValue(capability) === value) return;
-    await this.setCapabilityValue(capability, value as never).catch((err: unknown) => this.error(err));
+    await this.setCapabilityValue(capability, value).catch((err: unknown) => this.error(err));
     await this.#triggerFor(capability, value);
   }
 
