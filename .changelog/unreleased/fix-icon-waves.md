@@ -1,0 +1,1 @@
+- fix: draw the airflow waves on the device icon closer together and further to the right
