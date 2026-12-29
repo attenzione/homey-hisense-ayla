@@ -1,0 +1,4 @@
+- chore: update dependencies (3)
+  - dprint (0.67.1 → 0.67.2)
+  - homey (4.6.4 → 4.8.0)
+  - typescript-eslint (8.76.0 → 8.77.0)
