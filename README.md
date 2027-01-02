@@ -2,6 +2,8 @@
 
 Control Hisense air conditioners with **AEH-W4B1** or **AEH-W4E1** WiFi modules — plus Fujitsu FGLair units and other Ayla-based rebrands — entirely over your local network from Homey Pro or a Homey Self-Hosted Server.
 
+**[Install it from the Homey App Store](https://homey.app/a/in.semar.hisense-ayla/)**
+
 The app speaks the reverse-engineered **Ayla Networks LAN protocol**. After a one-time cloud sign-in to read each unit's local key, the air conditioner never has to reach the internet again.
 
 Works with units sold as Hisense, Beko, Westinghouse, Winia, Tornado, York, Denali, Fujitsu and others. **Not** affiliated with any of them.
