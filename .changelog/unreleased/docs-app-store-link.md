@@ -1,0 +1,1 @@
+- docs: link the README to the app's Homey App Store page
